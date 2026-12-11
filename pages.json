@@ -1,0 +1,40 @@
+{
+  "hinweis": "Schalter je Seite. an = sichtbar und verlinkt. bald = im Menü als «Bald» angezeigt, nicht anklickbar. aus = gebaut und gespeichert, aber nirgends verlinkt. Seiten, die hier fehlen, sind an. preise-sperre: an = Preise erst nach E-Mail sichtbar.",
+  "kern": { "preise": "an", "anfrage": "an", "login": "an", "demo": "aus", "kunden": "aus" },
+  "plattform": {
+    "plattform": "an", "ratings": "an", "berichte": "an",
+    "services": "aus", "release-notes": "aus", "touren": "aus",
+    "vendor": "an", "surface": "an", "people": "an", "trust": "an", "flow": "an"
+  },
+  "funktionen": {
+    "bewertungen": "an", "fragebogen": "an", "monitor": "an",
+    "ki-pruefung": "aus", "onboarding": "aus", "behebung": "aus", "programm": "aus",
+    "asm": "an", "bedrohungen": "an", "markenschutz": "aus",
+    "schatten-ki": "an", "richtlinien": "an", "hinweise": "aus",
+    "trust-center": "an", "sicherheitsprofil": "an",
+    "fragebogen-ki": "aus", "bibliothek": "aus", "freigaben": "aus", "unterauftragnehmer": "aus", "trust-pro": "aus",
+    "sichtbarkeit": "an", "erledigung": "an", "integrationen": "aus"
+  },
+  "loesungen": {
+    "loesungen": "an", "ki-sicherheit": "an", "leitfaden": "an",
+    "finanz": "an", "technologie": "an", "gesundheit": "an", "bildung": "an", "industrie": "an", "handel": "an"
+  },
+  "ressourcen": {
+    "ressourcen": "an", "methodik": "an", "beispielbericht": "an", "glossar": "an",
+    "blog": "aus", "labs": "aus", "events": "aus"
+  },
+  "compliance": {
+    "iso-27001": "an", "nis2": "an", "revdsg": "an", "dsgvo": "an",
+    "nist-csf": "aus", "bsi-grundschutz": "aus", "dora": "aus", "tisax": "aus", "nox-fragebogen": "aus"
+  },
+  "tools": {
+    "tools": "an", "ki-richtlinie": "an", "vorlagen": "an", "check": "an", "mail-check": "an",
+    "webscan": "bald", "flaechen-scan": "bald", "darkweb-scan": "bald", "pqc-check": "bald", "sicherheitsberichte": "bald"
+  },
+  "unternehmen": {
+    "ueber-uns": "an", "karriere": "an", "kontakt": "an", "sicherheit": "an",
+    "partner": "aus", "support": "aus", "presse": "aus"
+  },
+  "schalter": { "preise-sperre": "aus" },
+  "recht": { "impressum": "an", "datenschutz": "an", "agb": "aus" }
+}
