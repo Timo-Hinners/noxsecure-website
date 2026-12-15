@@ -1,0 +1,40 @@
+[
+  {
+    "file": "timo-hinners.webp",
+    "name": "Timo Hinners",
+    "function": "Gründer",
+    "email": "timo@hinners.ch",
+    "placeholder": true,
+    "note": "Frei erfundenes Platzhalter-Bild, nicht das echte Aussehen"
+  },
+  {
+    "file": "lea-meier.webp",
+    "name": "Lea Meier",
+    "function": "Partner und Vertrieb",
+    "email": "lea.m@noxsecure.com"
+  },
+  {
+    "file": "jonas-keller.webp",
+    "name": "Jonas Keller",
+    "function": "Security Engineer",
+    "email": "jonas.k@noxsecure.com"
+  },
+  {
+    "file": "thomas-frei.webp",
+    "name": "Thomas Frei",
+    "function": "Security Engineer",
+    "email": "thomas.f@noxsecure.com"
+  },
+  {
+    "file": "nina-brunner.webp",
+    "name": "Nina Brunner",
+    "function": "Frontend-Entwicklung",
+    "email": "nina.b@noxsecure.com"
+  },
+  {
+    "file": "sandra-huber.webp",
+    "name": "Sandra Huber",
+    "function": "Content und Redaktion",
+    "email": "sandra.h@noxsecure.com"
+  }
+]
