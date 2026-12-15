@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// Builds the static Nox blog from Supabase (or a local fixture) into the website repo.
+//   node tools/blog/build.mjs                 → reads Supabase, writes into the repo root
+//   OUT_DIR=/tmp/x BLOG_FIXTURE=posts.json node tools/blog/build.mjs   → local test
+// Env: SUPABASE_URL, SUPABASE_KEY (publishable, public), OUT_DIR (default: repo root), BLOG_FIXTURE (optional).
+// Writes: blog/index.html, blog/<slug>/index.html, blog/blog.css, blog/rss.xml, sitemap.xml, robots.txt.
+// The blog/ folder is rebuilt completely, so paused or deleted posts disappear.
+import { readFile, writeFile, mkdir, rm, copyFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { renderMarkdown, slugify } from "./md.mjs";
+import { indexPage, postPage, rss, sitemap, robots } from "./template.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const OUT = resolve(process.env.OUT_DIR || join(here, "..", ".."));
+const SB_URL = (process.env.SUPABASE_URL || "https://lkbsfctauvbzpyspkcdw.supabase.co").replace(/\/$/, "");
+const SB_KEY = process.env.SUPABASE_KEY || "";
+
+async function loadPosts() {
+  if (process.env.BLOG_FIXTURE) return JSON.parse(await readFile(process.env.BLOG_FIXTURE, "utf8"));
+  if (!SB_KEY) throw new Error("SUPABASE_KEY fehlt");
+  const now = new Date().toISOString();
+  const cols = "slug,title,description,keywords,topic,category,body_md,image_url,image_alt,reading_min,publish_at,updated_at,status";
+  const url = `${SB_URL}/rest/v1/blog_posts?select=${cols}&status=eq.scheduled&publish_at=lte.${encodeURIComponent(now)}&order=publish_at.desc&limit=1000`;
+  const r = await fetch(url, { headers: { apikey: SB_KEY, Accept: "application/json" } });
+  if (!r.ok) throw new Error(`Supabase ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  return await r.json();
+}
+
+function clean(raw) {
+  const now = Date.now();
+  const seen = new Set();
+  return raw
+    .filter((p) => p && p.title && p.body_md && p.publish_at && new Date(p.publish_at).getTime() <= now && (p.status ?? "scheduled") === "scheduled")
+    .map((p) => {
+      let slug = slugify(p.slug || p.title);
+      while (seen.has(slug)) slug += "-2";
+      seen.add(slug);
+      const rendered = renderMarkdown(p.body_md);
+      const description = String(p.description || "").trim() || rendered.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 157) + "…";
+      return { ...p, slug, description, keywords: Array.isArray(p.keywords) ? p.keywords.filter(Boolean) : [], rendered,
+        reading_min: p.reading_min || Math.max(1, Math.round(rendered.words / 200)) };
+    })
+    .sort((a, b) => new Date(b.publish_at) - new Date(a.publish_at));
+}
+
+function related(post, all) {
+  const kw = new Set((post.keywords || []).map((k) => k.toLowerCase()));
+  return all.filter((p) => p.slug !== post.slug)
+    .map((p) => ({ p, score: (p.category && p.category === post.category ? 2 : 0) + (p.keywords || []).filter((k) => kw.has(k.toLowerCase())).length }))
+    .sort((a, b) => b.score - a.score || new Date(b.p.publish_at) - new Date(a.p.publish_at))
+    .slice(0, 3).map((x) => x.p);
+}
+
+async function main() {
+  const posts = clean(await loadPosts());   // throws before anything is written, so a failed fetch never wipes the blog
+  const blogDir = join(OUT, "blog");
+  await rm(blogDir, { recursive: true, force: true });
+  await mkdir(blogDir, { recursive: true });
+  await copyFile(join(here, "blog.css"), join(blogDir, "blog.css"));
+  await writeFile(join(blogDir, "index.html"), indexPage(posts));
+  for (const p of posts) {
+    await mkdir(join(blogDir, p.slug), { recursive: true });
+    await writeFile(join(blogDir, p.slug, "index.html"), postPage(p, p.rendered, related(p, posts)));
+  }
+  await writeFile(join(blogDir, "rss.xml"), rss(posts));
+  await writeFile(join(OUT, "sitemap.xml"), sitemap(posts));
+  await writeFile(join(OUT, "robots.txt"), robots());
+  console.log(`Blog gebaut: ${posts.length} Artikel → ${blogDir}`);
+}
+
+main().catch((e) => { console.error(e.message || e); process.exit(1); });

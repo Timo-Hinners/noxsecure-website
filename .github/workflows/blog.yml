@@ -1,0 +1,55 @@
+name: Blog veröffentlichen
+
+# Jeden Morgen um 07:30 Zürcher Zeit. GitHub rechnet in UTC: 05:30 UTC (Sommerzeit) und 06:30 UTC (Winterzeit).
+# Läuft beide Male; es wird nur committet, wenn sich etwas geändert hat.
+on:
+  schedule:
+    - cron: "30 5 * * *"
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [blog-publish]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://lkbsfctauvbzpyspkcdw.supabase.co
+      # Öffentlicher Publishable Key (darf im Repo stehen). Lesen ist per RLS auf veröffentlichte Artikel beschränkt.
+      SUPABASE_KEY: sb_publishable_gl7UfEaqKEReOfCXU927Ug_BMTL5jZQ
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Blog bauen
+        run: node tools/blog/build.mjs
+
+      - name: Änderungen committen
+        id: commit
+        run: |
+          git add -A blog sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git -c user.name="Nox Blog Bot" -c user.email="blog-bot@noxsecure.com" commit -q -m "Blog: Veröffentlichung $(TZ=Europe/Zurich date +'%d.%m.%Y %H:%M')"
+            git push -q
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: GitHub Pages neu bauen
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages-Build wird ohnehin durch den Push ausgelöst."

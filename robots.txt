@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /team/
+
+Sitemap: https://noxsecure.com/sitemap.xml

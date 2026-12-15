@@ -21,7 +21,7 @@
   },
   "ressourcen": {
     "ressourcen": "an", "methodik": "an", "beispielbericht": "an", "glossar": "an",
-    "blog": "aus", "labs": "aus", "events": "aus"
+    "blog": "an", "labs": "aus", "events": "aus"
   },
   "compliance": {
     "iso-27001": "an", "nis2": "an", "revdsg": "an", "dsgvo": "an",
