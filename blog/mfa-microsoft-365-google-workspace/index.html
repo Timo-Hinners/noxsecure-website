@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFA für KMU: Microsoft 365 und Google absichern | Nox Security</title>
+<meta name="description" content="Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.">
+<link rel="canonical" href="https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MFA für KMU: Microsoft 365 und Google absichern | Nox Security">
+<meta property="og:description" content="Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.">
+<meta property="og:url" content="https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/mfa-microsoft-365-google-workspace.jpg">
+<meta property="og:image:alt" content="Hand hält einen kleinen schwarzen Sicherheitsschlüssel neben einem zugeklappten Laptop auf einem Holztisch">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MFA für KMU: Microsoft 365 und Google absichern | Nox Security">
+<meta name="twitter:description" content="Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/mfa-microsoft-365-google-workspace.jpg">
+<meta property="article:published_time" content="2026-12-15T20:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T20:45:10.810Z">
+<meta property="article:section" content="Konten und Zugänge">
+<meta property="article:tag" content="MFA">
+<meta property="article:tag" content="Zwei-Faktor-Authentifizierung">
+<meta property="article:tag" content="Microsoft 365">
+<meta property="article:tag" content="Google Workspace">
+<meta property="article:tag" content="Passwortmanager">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MFA für KMU: Microsoft 365 und Google absichern","description":"Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.","image":["https://noxsecure.com/img/blog/mfa-microsoft-365-google-workspace.jpg"],"datePublished":"2026-12-15T20:10:00.000Z","dateModified":"2026-12-15T20:45:10.810Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/"},"inLanguage":"de-CH","keywords":"MFA, Zwei-Faktor-Authentifizierung, Microsoft 365, Google Workspace, Passwortmanager","articleSection":"Konten und Zugänge","wordCount":875}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"MFA für KMU: Microsoft 365 und Google absichern","item":"https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+<nav aria-label="Hauptnavigation"><a href="/#plattform">Plattform</a><a href="/#preise">Preise</a><a href="/blog/" aria-current="page">Blog</a><a href="/#ueber-uns">Über uns</a><a href="/#kontakt">Kontakt</a></nav>
+<a class="btn btn--s" href="/#check">Kostenlos prüfen</a>
+</div></header>
+<main>
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Konten und Zugänge</span></div>
+<header class="ahead"><div class="in"><div class="eyebrow">Konten und Zugänge</div><h1>MFA für KMU: Microsoft 365 und Google absichern</h1><p class="lead">Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.</p><div class="meta"><span class="cat">Konten und Zugänge</span><i>·</i><time datetime="2026-12-15T20:10:00.000Z">15. Dez. 2026</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="hero"><img src="/img/blog/mfa-microsoft-365-google-workspace.jpg" alt="Hand hält einen kleinen schwarzen Sicherheitsschlüssel neben einem zugeklappten Laptop auf einem Holztisch" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="prose">
+<p>Die meisten Angriffe auf KMU beginnen nicht mit raffinierter Technik, sondern mit einem gestohlenen Passwort. Wer Zugriff auf ein E-Mail-Konto hat, liest Rechnungen mit, verschickt Zahlungsaufforderungen im Namen der Firma und setzt Passwörter anderer Dienste zurück. Die wirksamste Gegenmassnahme ist seit Jahren bekannt: <strong>MFA</strong>, die Anmeldung mit einem zweiten Faktor. Dieser Beitrag zeigt, wie Sie MFA in Microsoft 365 und Google Workspace sauber einführen und welche Grundregeln für Passwörter dazugehören.</p>
+<h2 id="warum-ein-passwort-allein-nicht-reicht">Warum ein Passwort allein nicht reicht</h2>
+<p>Passwörter gehen auf viele Arten verloren: durch Phishing-Seiten, durch Datenlecks bei anderen Diensten, wenn dasselbe Passwort mehrfach verwendet wird, oder schlicht durch Erraten. Ein Angreifer, der Ihr Passwort kennt, kann sich ohne MFA von überall auf der Welt anmelden, und niemand merkt es.</p>
+<p>Mit MFA braucht es zusätzlich etwas, das nur Sie besitzen: eine App auf dem Handy, einen Sicherheitsschlüssel oder einen Passkey. Microsoft hat schon 2019 festgehalten, dass MFA über 99,9 Prozent der Angriffe auf Konten verhindert, die auf gestohlenen oder erratenen Zugangsdaten beruhen (<a href="https://www.microsoft.com/en-us/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/" rel="noopener" target="_blank">Microsoft Security Blog</a>). Kaum eine andere Massnahme bringt so viel Schutz für so wenig Aufwand.</p>
+<h2 id="welche-faktoren-sich-eignen">Welche Faktoren sich eignen</h2>
+<p>Nicht jeder zweite Faktor ist gleich stark. Von schwach zu stark:</p>
+<ul><li><strong>SMS-Code:</strong> besser als nichts, aber anfällig, etwa wenn die Telefonnummer auf eine fremde SIM-Karte übertragen wird.</li><li><strong>Authenticator-App mit Code oder Bestätigung:</strong> der solide Standard für die meisten Mitarbeitenden. Wichtig: Bestätigungen nur annehmen, wenn man sich gerade selbst anmeldet.</li><li><strong>Passkeys und Sicherheitsschlüssel:</strong> am stärksten, weil sie auf gefälschten Anmeldeseiten gar nicht funktionieren. Ideal für Geschäftsleitung, Buchhaltung und Administratoren.</li></ul>
+<p>Eine bewährte Regel für KMU: App-Bestätigung für alle, Sicherheitsschlüssel oder Passkeys für alle Konten mit besonderen Rechten.</p>
+<h2 id="mfa-in-microsoft-365-einschalten">MFA in Microsoft 365 einschalten</h2>
+<p>Microsoft bietet für kleinere Umgebungen die sogenannten <strong>Sicherheitsstandards</strong> an. Sie schalten MFA für alle Benutzer ein und blockieren veraltete Anmeldeverfahren, die MFA umgehen würden. Microsoft beschreibt die Einstellung in der <a href="https://learn.microsoft.com/entra/fundamentals/security-defaults" rel="noopener" target="_blank">Dokumentation zu den Sicherheitsstandards</a>.</p>
+<p>So gehen Sie vor:</p>
+<ol><li><strong>Ankündigen:</strong> Informieren Sie das Team einige Tage vorher, was sich ändert und dass eine App installiert werden muss.</li><li><strong>Administratoren zuerst:</strong> Konten mit Admin-Rechten sofort absichern, am besten mit Sicherheitsschlüssel.</li><li><strong>Sicherheitsstandards aktivieren</strong> oder, falls Ihr IT-Partner mit Richtlinien für bedingten Zugriff arbeitet, eine entsprechende Richtlinie für alle Benutzer einrichten.</li><li><strong>Notfallzugang einplanen:</strong> ein separat geschütztes Administratorkonto, das nur im Notfall genutzt wird, damit Sie sich nie selbst aussperren.</li><li><strong>Nachkontrollieren:</strong> Gibt es Konten, die MFA noch nicht eingerichtet haben? Gemeinsam genutzte Postfächer sollten keine eigene Anmeldung haben.</li></ol>
+<h2 id="mfa-in-google-workspace-einschalten">MFA in Google Workspace einschalten</h2>
+<p>In Google Workspace heisst die Funktion <strong>Bestätigung in zwei Schritten</strong>. Administratoren können sie für die ganze Organisation erzwingen und eine Übergangsfrist setzen, in der Mitarbeitende sie selbst einrichten. Google erklärt die Schritte in der <a href="https://support.google.com/a/answer/175197" rel="noopener" target="_blank">Hilfe für Administratoren</a>.</p>
+<p>Auch hier gilt: zuerst die Administratoren, dann alle. Setzen Sie eine kurze Frist, etwa zwei Wochen, und prüfen Sie danach in der Verwaltungskonsole, wer noch fehlt.</p>
+<h2 id="die-passwort-grundregeln-dazu">Die Passwort-Grundregeln dazu</h2>
+<p>MFA macht Passwörter nicht überflüssig. Diese Regeln gehören dazu:</p>
+<ul><li><strong>Ein Passwortmanager für alle.</strong> Niemand kann sich Dutzende gute Passwörter merken. Ein Firmen-Passwortmanager macht lange, einmalige Passwörter einfach.</li><li><strong>Kein Passwort zweimal.</strong> Das ist wichtiger als jede Komplexitätsregel. Ein Leck bei einem anderen Dienst darf nicht Ihr Firmenkonto öffnen.</li><li><strong>Lieber lang als kompliziert.</strong> Mehrere Wörter ergeben ein starkes, merkbares Passwort.</li><li><strong>Kein Zwangswechsel ohne Anlass.</strong> Regelmässige Pflichtwechsel führen zu schwachen Mustern. Wechseln Sie, wenn es einen Grund gibt, etwa nach einem Vorfall.</li><li><strong>Austritte sofort umsetzen.</strong> Verlässt jemand die Firma, werden die Konten am selben Tag gesperrt.</li></ul>
+<h2 id="so-erklaeren-sie-es-dem-team">So erklären Sie es dem Team</h2>
+<p>Die Technik ist meist schnell eingerichtet. Ob MFA im Alltag funktioniert, hängt davon ab, wie Sie es einführen. Drei Punkte helfen:</p>
+<ul><li><strong>Den Grund nennen, nicht nur die Regel.</strong> «Wir schützen damit unsere Kundendaten und unsere Rechnungen» überzeugt mehr als «Die IT will das so».</li><li><strong>Eine kurze Anleitung bereitstellen.</strong> Eine Seite mit Screenshots oder ein kurzer gemeinsamer Termin, in dem alle die App gleichzeitig einrichten, spart viele Einzelfragen.</li><li><strong>Ansprechperson benennen.</strong> Wer nicht weiterkommt, soll wissen, an wen er sich wenden kann, statt die Einrichtung aufzuschieben.</li></ul>
+<p>Rechnen Sie damit, dass die ersten Tage etwas Unterstützung brauchen. Danach wird die Bestätigung beim Anmelden schnell zur Gewohnheit. Viele Dienste merken sich vertrauenswürdige Geräte, sodass die Abfrage im Büroalltag nur gelegentlich erscheint.</p>
+<p>Für Mitarbeitende ohne Firmenhandy gibt es Alternativen: Sicherheitsschlüssel, die am Schlüsselbund hängen, oder Passkeys auf dem Arbeitsrechner. Klären Sie diese Fälle vor dem Stichtag, damit niemand ausgesperrt wird.</p>
+<h2 id="was-nach-der-einfuehrung-zu-tun-bleibt">Was nach der Einführung zu tun bleibt</h2>
+<p>Mit dem Einschalten ist es nicht ganz getan:</p>
+<ul><li><strong>Bestätigungs-Müdigkeit vermeiden:</strong> Angreifer schicken manchmal Dutzende Anmeldeanfragen, in der Hoffnung, dass jemand genervt bestätigt. Schulen Sie das Team: Unerwartete Anfragen immer ablehnen und melden.</li><li><strong>Wiederherstellung regeln:</strong> Was passiert, wenn ein Handy verloren geht? Legen Sie fest, wer Konten zurücksetzen darf und wie sich die Person dabei ausweist.</li><li><strong>Andere Dienste nicht vergessen:</strong> Buchhaltung, Bank, Domainverwaltung, Hosting und Social-Media-Konten brauchen ebenfalls MFA. Gerade der Zugang zur Domainverwaltung ist ein Schlüssel zu allem anderen.</li></ul>
+<p>Wie gut Ihre Firma von aussen geschützt ist, etwa beim E-Mail-Versand, zeigt der kostenlose <a href="https://noxsecure.com/#check">Schnell-Check</a>. Was ein solcher Blick von aussen sieht und was nicht, erklärt unsere <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<h2 id="fazit">Fazit</h2>
+<p>MFA ist die wirksamste Einzelmassnahme gegen gestohlene Zugangsdaten, und sie ist in Microsoft 365 und Google Workspace in kurzer Zeit eingerichtet. Beginnen Sie mit den Administratoren, setzen Sie eine klare Frist für alle und ergänzen Sie einen Passwortmanager. Wer dann noch unerwartete Anmeldeanfragen konsequent ablehnt, hat die häufigste Angriffsart gegen KMU weitgehend ausgebremst.</p>
+<ul class="tags" aria-label="Stichworte"><li>MFA</li><li>Zwei-Faktor-Authentifizierung</li><li>Microsoft 365</li><li>Google Workspace</li><li>Passwortmanager</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#warum-ein-passwort-allein-nicht-reicht">Warum ein Passwort allein nicht reicht</a></li><li><a href="#welche-faktoren-sich-eignen">Welche Faktoren sich eignen</a></li><li><a href="#mfa-in-microsoft-365-einschalten">MFA in Microsoft 365 einschalten</a></li><li><a href="#mfa-in-google-workspace-einschalten">MFA in Google Workspace einschalten</a></li><li><a href="#die-passwort-grundregeln-dazu">Die Passwort-Grundregeln dazu</a></li><li><a href="#so-erklaeren-sie-es-dem-team">So erklären Sie es dem Team</a></li><li><a href="#was-nach-der-einfuehrung-zu-tun-bleibt">Was nach der Einführung zu tun bleibt</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="cta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/cyberangriff-kmu-erste-24-stunden/" data-cat="notfall-und-meldepflicht"><div class="pic"><img src="/img/blog/cyberangriff-kmu-erste-24-stunden.jpg" alt="Besprechungsraum am Abend mit Tisch, Laptop, Telefon, roter Mappe und Notizblock" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Notfall und Meldepflicht</span><i>·</i><time datetime="2026-12-15T20:20:00.000Z">15. Dez. 2026</time></div><h3>Cyberangriff im KMU: Die ersten 24 Stunden</h3><p>Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.</p></div></a><a class="card" href="/blog/wordpress-sicher-updates/" data-cat="website-sicherheit"><div class="pic"><img src="/img/blog/wordpress-sicher-updates.jpg" alt="Holztisch mit zugeklapptem Laptop, Kaffeetasse und Notizbuch mit leeren Kästchen im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-15T20:15:00.000Z">15. Dez. 2026</time></div><h3>WordPress sicher halten: Updates ohne Stress</h3><p>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</p></div></a><a class="card" href="/blog/offene-ports-vergessene-subdomains/" data-cat="angriffsfläche"><div class="pic"><img src="/img/blog/offene-ports-vergessene-subdomains.jpg" alt="Netzwerk-Switch und Patchpanel in einem Serverschrank, einige Ports belegt, ein loses Kabel hängt herunter" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Angriffsfläche</span><i>·</i><time datetime="2026-12-15T20:05:00.000Z">15. Dez. 2026</time></div><h3>Offene Ports und vergessene Subdomains finden</h3><p>Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.</p></div></a></div></div></section>
+</main>
+<footer><div class="wrap">
+<a class="logo" href="/" aria-label="Nox – Startseite" style="font-size:17px"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+<span>Nox Security · Der Blick von aussen</span>
+<nav aria-label="Rechtliches"><a href="/blog/rss.xml">RSS</a><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a></nav>
+</div></footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+</body>
+</html>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://noxsecure.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://noxsecure.com/blog/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/blog/</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/blog/cyberangriff-kmu-erste-24-stunden/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/cyberangriff-kmu-erste-24-stunden.jpg</image:loc><image:title>Cyberangriff im KMU: Die ersten 24 Stunden</image:title></image:image></url>
+<url><loc>https://noxsecure.com/blog/wordpress-sicher-updates/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/wordpress-sicher-updates.jpg</image:loc><image:title>WordPress sicher halten: Updates ohne Stress</image:title></image:image></url>
+<url><loc>https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/mfa-microsoft-365-google-workspace.jpg</image:loc><image:title>MFA für KMU: Microsoft 365 und Google absichern</image:title></image:image></url>
+<url><loc>https://noxsecure.com/blog/offene-ports-vergessene-subdomains/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/offene-ports-vergessene-subdomains.jpg</image:loc><image:title>Offene Ports und vergessene Subdomains finden</image:title></image:image></url>
+<url><loc>https://noxsecure.com/blog/sicherheits-rating-blick-von-aussen/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/sicherheits-rating-blick-von-aussen.jpg</image:loc><image:title>Sicherheits-Rating: Was der Blick von aussen zeigt</image:title></image:image></url>
 </urlset>

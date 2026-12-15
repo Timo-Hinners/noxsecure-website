@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offene Ports und vergessene Subdomains finden | Nox Security</title>
+<meta name="description" content="Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.">
+<link rel="canonical" href="https://noxsecure.com/blog/offene-ports-vergessene-subdomains/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Offene Ports und vergessene Subdomains finden | Nox Security">
+<meta property="og:description" content="Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.">
+<meta property="og:url" content="https://noxsecure.com/blog/offene-ports-vergessene-subdomains/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/offene-ports-vergessene-subdomains.jpg">
+<meta property="og:image:alt" content="Netzwerk-Switch und Patchpanel in einem Serverschrank, einige Ports belegt, ein loses Kabel hängt herunter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Offene Ports und vergessene Subdomains finden | Nox Security">
+<meta name="twitter:description" content="Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/offene-ports-vergessene-subdomains.jpg">
+<meta property="article:published_time" content="2026-12-15T20:05:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T20:45:10.810Z">
+<meta property="article:section" content="Angriffsfläche">
+<meta property="article:tag" content="offene Ports">
+<meta property="article:tag" content="Subdomains">
+<meta property="article:tag" content="Subdomain-Übernahme">
+<meta property="article:tag" content="Angriffsfläche">
+<meta property="article:tag" content="DNS">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Offene Ports und vergessene Subdomains finden","description":"Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.","image":["https://noxsecure.com/img/blog/offene-ports-vergessene-subdomains.jpg"],"datePublished":"2026-12-15T20:05:00.000Z","dateModified":"2026-12-15T20:45:10.810Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/offene-ports-vergessene-subdomains/"},"inLanguage":"de-CH","keywords":"offene Ports, Subdomains, Subdomain-Übernahme, Angriffsfläche, DNS","articleSection":"Angriffsfläche","wordCount":912}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"Offene Ports und vergessene Subdomains finden","item":"https://noxsecure.com/blog/offene-ports-vergessene-subdomains/"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+<nav aria-label="Hauptnavigation"><a href="/#plattform">Plattform</a><a href="/#preise">Preise</a><a href="/blog/" aria-current="page">Blog</a><a href="/#ueber-uns">Über uns</a><a href="/#kontakt">Kontakt</a></nav>
+<a class="btn btn--s" href="/#check">Kostenlos prüfen</a>
+</div></header>
+<main>
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Angriffsfläche</span></div>
+<header class="ahead"><div class="in"><div class="eyebrow">Angriffsfläche</div><h1>Offene Ports und vergessene Subdomains finden</h1><p class="lead">Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.</p><div class="meta"><span class="cat">Angriffsfläche</span><i>·</i><time datetime="2026-12-15T20:05:00.000Z">15. Dez. 2026</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="hero"><img src="/img/blog/offene-ports-vergessene-subdomains.jpg" alt="Netzwerk-Switch und Patchpanel in einem Serverschrank, einige Ports belegt, ein loses Kabel hängt herunter" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="prose">
+<p>Jeder Dienst, der aus dem Internet erreichbar ist, ist eine mögliche Tür in Ihre Firma. Die meisten dieser Türen kennen Sie: die Website, den Mailserver, vielleicht den Webshop. Gefährlich sind die anderen: <strong>offene Ports</strong> für Dienste, die nie öffentlich sein sollten, und <strong>vergessene Subdomains</strong>, die auf etwas zeigen, das es längst nicht mehr gibt. Dieser Beitrag zeigt, wie diese Lücken entstehen und wie Sie sie finden und schliessen.</p>
+<h2 id="was-ein-offener-port-ist">Was ein offener Port ist</h2>
+<p>Ein Server bietet seine Dienste über nummerierte Zugänge an, die Ports. Eine Website läuft üblicherweise über Port 443, unverschlüsselt über Port 80. Daneben gibt es Ports für Fernzugriff, Datenbanken, Dateiablagen oder Verwaltungsoberflächen. Ein Port ist «offen», wenn ein Dienst dahinter auf Verbindungen aus dem Internet wartet.</p>
+<p>Offen sein sollte nur, was für Kunden und Partner wirklich nötig ist. In der Praxis sieht man oft mehr:</p>
+<ul><li><strong>Fernwartung</strong> (etwa Remote Desktop auf Port 3389 oder VNC), die der IT-Partner einmal für einen schnellen Einsatz geöffnet hat,</li><li><strong>Datenbanken</strong>, die direkt aus dem Internet erreichbar sind statt nur vom eigenen Server,</li><li><strong>Verwaltungsseiten</strong> von Routern, Kameras, NAS-Speichern oder Druckern,</li><li><strong>Testsysteme</strong>, die neben der echten Website weiterlaufen.</li></ul>
+<p>Solche Dienste werden ständig automatisiert abgesucht. Sobald eine Schwachstelle in einer verbreiteten Software bekannt wird, prüfen Angreifer innert kurzer Zeit das ganze Internet nach verwundbaren Systemen. Ein vergessener Zugang muss also nicht gezielt gefunden werden. Er wird mitgefunden.</p>
+<h2 id="wie-subdomains-in-vergessenheit-geraten">Wie Subdomains in Vergessenheit geraten</h2>
+<p>Subdomains sind Adressen unterhalb Ihrer Hauptdomain, etwa <code>shop.ihrefirma.ch</code> oder <code>test.ihrefirma.ch</code>. Sie entstehen schnell: für eine Kampagne, ein neues Tool, einen Testlauf mit der Agentur. Verschwinden tun sie selten, denn niemand ist dafür zuständig, den DNS-Eintrag wieder zu löschen.</p>
+<p>Daraus entstehen zwei typische Probleme:</p>
+<ol><li><strong>Alte Systeme laufen weiter.</strong> Eine Testseite mit einer veralteten CMS-Version ist unter <code>alt.ihrefirma.ch</code> noch erreichbar, ohne Updates, ohne dass es jemand weiss.</li><li><strong>Einträge zeigen ins Leere.</strong> Der Dienst wurde gekündigt, der DNS-Eintrag aber nicht gelöscht. Zeigt er auf einen Cloud-Dienst, kann unter Umständen jemand anderes genau diese Adresse dort neu registrieren und dann Inhalte unter Ihrem Namen ausliefern. Man spricht von einer <strong>Subdomain-Übernahme</strong>. Microsoft beschreibt das Risiko und die Gegenmassnahmen ausführlich in seiner <a href="https://learn.microsoft.com/azure/security/fundamentals/subdomain-takeover" rel="noopener" target="_blank">Dokumentation zu Subdomain-Übernahmen</a>.</li></ol>
+<p>Eine übernommene Subdomain ist besonders heikel, weil sie echt wirkt: Die Adresse gehört ja tatsächlich Ihnen. Für Phishing ist das ideal.</p>
+<h2 id="so-finden-sie-ihre-angriffsflaeche">So finden Sie Ihre Angriffsfläche</h2>
+<p>Sie brauchen kein Spezialwissen, um sich einen ersten Überblick zu verschaffen.</p>
+<p><strong>Subdomains auflisten:</strong> Fragen Sie Ihren Domain- oder DNS-Anbieter nach einer Liste aller Einträge Ihrer Domain. Ergänzend helfen öffentliche Protokolle: Jedes TLS-Zertifikat wird in sogenannten <a href="https://certificate.transparency.dev/" rel="noopener" target="_blank">Certificate-Transparency-Logs</a> eingetragen. Dort tauchen auch Subdomains auf, die längst vergessen sind, weil für sie einmal ein Zertifikat ausgestellt wurde.</p>
+<p><strong>Für jede Subdomain klären:</strong></p>
+<ul><li>Wofür ist sie da, und wer ist zuständig?</li><li>Läuft dort noch etwas, und ist es aktuell?</li><li>Zeigt der Eintrag auf einen Dienst, den Sie noch nutzen?</li></ul>
+<p><strong>Erreichbare Dienste prüfen:</strong> Lassen Sie Ihren IT-Partner auflisten, welche Ports auf Ihren öffentlichen Adressen offen sind. Für jeden offenen Port sollte es eine klare Antwort auf die Frage geben: Wer braucht das von aussen, und warum?</p>
+<p>Eine externe Prüfung wie der <a href="https://noxsecure.com/#check">Schnell-Check</a> zeigt einen Teil dieser Angriffsfläche ohne Aufwand auf Ihrer Seite.</p>
+<h2 id="so-schliessen-sie-die-luecken">So schliessen Sie die Lücken</h2>
+<p>Die meisten Befunde lassen sich mit einfachen Massnahmen beheben:</p>
+<ul><li><strong>Fernzugriff nur über VPN.</strong> Fernwartung, Datenbanken und Verwaltungsseiten gehören nicht direkt ins Internet. Ein VPN oder ein Zugang mit Zwei-Faktor-Anmeldung ist der Standard.</li><li><strong>Ungenutztes abschalten.</strong> Testsysteme und alte Seiten nicht nur verstecken, sondern löschen.</li><li><strong>DNS-Einträge aufräumen.</strong> Wird ein Dienst gekündigt, gehört das Löschen des DNS-Eintrags zum selben Schritt. Am besten ausdrücklich in die Checkliste für Kündigungen aufnehmen.</li><li><strong>Zuständigkeit festlegen.</strong> Eine Person führt die Liste aller Subdomains und Dienste. Neue Einträge nur mit kurzer Notiz: wofür, für wen, bis wann.</li><li><strong>Standardpasswörter ändern.</strong> Router, Kameras und NAS-Speicher werden oft mit Werkspasswort betrieben. Das gehört zu den ersten Dingen, die Angreifer ausprobieren.</li></ul>
+<h2 id="ein-typisches-muster">Ein typisches Muster</h2>
+<p>Viele Lücken entstehen nicht durch Nachlässigkeit, sondern durch ganz normale Abläufe. Ein Beispiel, wie es so oder ähnlich in vielen Betrieben vorkommt: Für eine Messe richtet die Agentur eine eigene Aktionsseite unter einer Subdomain ein, gehostet bei einem Baukasten-Anbieter. Nach der Messe wird das Abo beim Anbieter gekündigt. Den DNS-Eintrag löscht niemand, weil niemand daran denkt und weil die Agentur keinen Zugriff auf die Domainverwaltung hat.</p>
+<p>Monate später zeigt die Subdomain immer noch auf den Anbieter, dort ist die Adresse aber wieder frei. Wer sie dort registriert, kann unter Ihrer Subdomain eigene Inhalte zeigen. Niemand im Betrieb merkt etwas, denn die Hauptwebsite funktioniert ja.</p>
+<p>Die Lehre daraus: Wer eine Subdomain anlegt, legt gleichzeitig fest, wer sie wieder löscht. Und bei jeder Kündigung eines Online-Dienstes gehört die Frage dazu: Zeigt noch ein Eintrag unserer Domain dorthin?</p>
+<h2 id="warum-regelmaessiges-pruefen-noetig-ist">Warum regelmässiges Prüfen nötig ist</h2>
+<p>Die Angriffsfläche ist kein Zustand, sondern verändert sich laufend. Ein Dienstleister öffnet einen Port für einen Einsatz und vergisst, ihn wieder zu schliessen. Die Marketingagentur richtet eine Kampagnenseite ein. Ein Tool wird gekündigt, der Eintrag bleibt. Was im Frühling sauber war, kann im Herbst wieder offen sein.</p>
+<p>Darum lohnt sich ein fester Rhythmus, zum Beispiel vierteljährlich, und eine Prüfung nach jedem Wechsel von Dienstleister, Hoster oder Website. Eine laufende Überwachung meldet neue Subdomains und Dienste automatisch. Wie Nox dabei vorgeht, steht auf unserer Seite zur <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<h2 id="fazit">Fazit</h2>
+<p>Offene Ports und vergessene Subdomains gehören zu den häufigsten Einstiegen, weil niemand an sie denkt. Die Lösung ist einfach, aber sie braucht Ordnung: eine Liste aller öffentlichen Dienste und Adressen, eine zuständige Person und ein fester Rhythmus zum Nachprüfen. Was niemand von aussen braucht, kommt hinter ein VPN oder wird abgeschaltet. Und wer einen Dienst kündigt, löscht den DNS-Eintrag gleich mit.</p>
+<ul class="tags" aria-label="Stichworte"><li>offene Ports</li><li>Subdomains</li><li>Subdomain-Übernahme</li><li>Angriffsfläche</li><li>DNS</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#was-ein-offener-port-ist">Was ein offener Port ist</a></li><li><a href="#wie-subdomains-in-vergessenheit-geraten">Wie Subdomains in Vergessenheit geraten</a></li><li><a href="#so-finden-sie-ihre-angriffsflaeche">So finden Sie Ihre Angriffsfläche</a></li><li><a href="#so-schliessen-sie-die-luecken">So schliessen Sie die Lücken</a></li><li><a href="#ein-typisches-muster">Ein typisches Muster</a></li><li><a href="#warum-regelmaessiges-pruefen-noetig-ist">Warum regelmässiges Prüfen nötig ist</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="cta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/sicherheits-rating-blick-von-aussen/" data-cat="grundlagen"><div class="pic"><img src="/img/blog/sicherheits-rating-blick-von-aussen.jpg" alt="Moderne Glasfassade eines Bürogebäudes in der Abenddämmerung, von der gegenüberliegenden Strassenseite aus gesehen" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Grundlagen</span><i>·</i><time datetime="2026-12-15T20:00:00.000Z">15. Dez. 2026</time></div><h3>Sicherheits-Rating: Was der Blick von aussen zeigt</h3><p>Was ein externes Sicherheits-Rating über Ihre Firma zeigt, wo seine Grenzen liegen und wie Sie Note und Befunde sinnvoll nutzen.</p></div></a><a class="card" href="/blog/cyberangriff-kmu-erste-24-stunden/" data-cat="notfall-und-meldepflicht"><div class="pic"><img src="/img/blog/cyberangriff-kmu-erste-24-stunden.jpg" alt="Besprechungsraum am Abend mit Tisch, Laptop, Telefon, roter Mappe und Notizblock" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Notfall und Meldepflicht</span><i>·</i><time datetime="2026-12-15T20:20:00.000Z">15. Dez. 2026</time></div><h3>Cyberangriff im KMU: Die ersten 24 Stunden</h3><p>Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.</p></div></a><a class="card" href="/blog/wordpress-sicher-updates/" data-cat="website-sicherheit"><div class="pic"><img src="/img/blog/wordpress-sicher-updates.jpg" alt="Holztisch mit zugeklapptem Laptop, Kaffeetasse und Notizbuch mit leeren Kästchen im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-15T20:15:00.000Z">15. Dez. 2026</time></div><h3>WordPress sicher halten: Updates ohne Stress</h3><p>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</p></div></a></div></div></section>
+</main>
+<footer><div class="wrap">
+<a class="logo" href="/" aria-label="Nox – Startseite" style="font-size:17px"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+<span>Nox Security · Der Blick von aussen</span>
+<nav aria-label="Rechtliches"><a href="/blog/rss.xml">RSS</a><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a></nav>
+</div></footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+</body>
+</html>

@@ -6,6 +6,51 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-
+<lastBuildDate>Tue, 15 Dec 2026 20:20:00 GMT</lastBuildDate>
+<item>
+<title>Cyberangriff im KMU: Die ersten 24 Stunden</title>
+<link>https://noxsecure.com/blog/cyberangriff-kmu-erste-24-stunden/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/cyberangriff-kmu-erste-24-stunden/</guid>
+<pubDate>Tue, 15 Dec 2026 20:20:00 GMT</pubDate>
+<description>Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.</description>
+<category>Notfall und Meldepflicht</category>
+<enclosure url="https://noxsecure.com/img/blog/cyberangriff-kmu-erste-24-stunden.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>WordPress sicher halten: Updates ohne Stress</title>
+<link>https://noxsecure.com/blog/wordpress-sicher-updates/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/wordpress-sicher-updates/</guid>
+<pubDate>Tue, 15 Dec 2026 20:15:00 GMT</pubDate>
+<description>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</description>
+<category>Website-Sicherheit</category>
+<enclosure url="https://noxsecure.com/img/blog/wordpress-sicher-updates.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>MFA für KMU: Microsoft 365 und Google absichern</title>
+<link>https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/</guid>
+<pubDate>Tue, 15 Dec 2026 20:10:00 GMT</pubDate>
+<description>Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.</description>
+<category>Konten und Zugänge</category>
+<enclosure url="https://noxsecure.com/img/blog/mfa-microsoft-365-google-workspace.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>Offene Ports und vergessene Subdomains finden</title>
+<link>https://noxsecure.com/blog/offene-ports-vergessene-subdomains/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/offene-ports-vergessene-subdomains/</guid>
+<pubDate>Tue, 15 Dec 2026 20:05:00 GMT</pubDate>
+<description>Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.</description>
+<category>Angriffsfläche</category>
+<enclosure url="https://noxsecure.com/img/blog/offene-ports-vergessene-subdomains.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>Sicherheits-Rating: Was der Blick von aussen zeigt</title>
+<link>https://noxsecure.com/blog/sicherheits-rating-blick-von-aussen/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/sicherheits-rating-blick-von-aussen/</guid>
+<pubDate>Tue, 15 Dec 2026 20:00:00 GMT</pubDate>
+<description>Was ein externes Sicherheits-Rating über Ihre Firma zeigt, wo seine Grenzen liegen und wie Sie Note und Befunde sinnvoll nutzen.</description>
+<category>Grundlagen</category>
+<enclosure url="https://noxsecure.com/img/blog/sicherheits-rating-blick-von-aussen.jpg" type="image/jpeg" length="0"/>
+</item>
 </channel>
 </rss>
