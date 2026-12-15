@@ -38,7 +38,7 @@ jobs:
       - name: Änderungen committen
         id: commit
         run: |
-          git add -A blog sitemap.xml robots.txt
+          mkdir -p img/blog && git add -A blog img/blog sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
             echo "changed=false" >> "$GITHUB_OUTPUT"

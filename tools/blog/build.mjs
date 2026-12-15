@@ -5,7 +5,7 @@
 // Env: SUPABASE_URL, SUPABASE_KEY (publishable, public), OUT_DIR (default: repo root), BLOG_FIXTURE (optional).
 // Writes: blog/index.html, blog/<slug>/index.html, blog/blog.css, blog/rss.xml, sitemap.xml, robots.txt.
 // The blog/ folder is rebuilt completely, so paused or deleted posts disappear.
-import { readFile, writeFile, mkdir, rm, copyFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, copyFile, access } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMarkdown, slugify } from "./md.mjs";
@@ -52,8 +52,25 @@ function related(post, all) {
     .slice(0, 3).map((x) => x.p);
 }
 
+
+// Pictures live on noxsecure.com: an image from elsewhere (e.g. the generator's CDN) is downloaded once into /img/blog/
+async function localImage(p) {
+  const u = String(p.image_url || "");
+  if (!/^https?:\/\//i.test(u) || /^https:\/\/(www\.)?noxsecure\.com\//i.test(u) || process.env.BLOG_FIXTURE) return p;
+  const ext = (u.match(/\.(png|webp|jpe?g)(\?|$)/i)?.[1] || "jpg").toLowerCase().replace("jpeg", "jpg");
+  const rel = `/img/blog/${p.slug}.${ext}`, file = join(OUT, rel);
+  try { await access(file); return { ...p, image_url: rel }; } catch { /* not downloaded yet */ }
+  try {
+    const r = await fetch(u);
+    if (!r.ok) throw new Error(String(r.status));
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, Buffer.from(await r.arrayBuffer()));
+    return { ...p, image_url: rel };
+  } catch (e) { console.warn(`Bild für ${p.slug} nicht geladen (${e.message}), externe Adresse bleibt`); return p; }
+}
+
 async function main() {
-  const posts = clean(await loadPosts());   // throws before anything is written, so a failed fetch never wipes the blog
+  const posts = await Promise.all(clean(await loadPosts()).map(localImage));   // throws before anything is written, so a failed fetch never wipes the blog
   const blogDir = join(OUT, "blog");
   await rm(blogDir, { recursive: true, force: true });
   await mkdir(blogDir, { recursive: true });
