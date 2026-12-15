@@ -49,13 +49,20 @@ img{max-width:100%;height:auto;display:block}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-left:1px solid var(--line)}
 .card{display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;padding:0 0 26px;background:#fff;transition:background .2s}
 .card:hover{background:var(--bg2)}
-.card .pic{aspect-ratio:16/10;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line)}
+.card .pic{aspect-ratio:16/9;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line)}
 .card .pic img{width:100%;height:100%;object-fit:cover}
 .card .tx{padding:20px 22px 0;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:500;margin:0}
-.card p{font-size:15px;color:var(--muted);margin:0}
+.card p{font-size:15px;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card[hidden]{display:none}
 .list{padding:clamp(32px,4vw,52px) 0 clamp(56px,7vw,96px)}
-.list h2.sh{font-size:clamp(22px,2vw,28px);letter-spacing:-.025em;font-weight:500;margin:0 0 22px}
+.list h2.sh{font-size:clamp(22px,2vw,28px);letter-spacing:-.025em;font-weight:500;margin:0}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:0 0 22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13.5px;height:34px;padding:0 14px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;border-radius:0;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{color:var(--ink);border-color:var(--soft)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.list .none{color:var(--muted);margin:18px 0 0}
 .list .grid{border-top:1px solid var(--line)}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:1fr}}
 @media (max-width:620px){.grid{grid-template-columns:1fr}}
@@ -117,3 +124,4 @@ footer .wrap{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:center}
 footer nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:620px){.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}

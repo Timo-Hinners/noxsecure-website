@@ -72,13 +72,22 @@ const footer = () => `
 `;
 
 const cardMeta = (p) => `<div class="meta">${p.category ? `<span class="cat">${esc(p.category)}</span><i>·</i>` : ""}<time datetime="${isoDate(p.publish_at)}">${fmtDate(p.publish_at)}</time></div>`;
-const metaLine = (p) => `<div class="meta">${p.category ? `<span class="cat">${esc(p.category)}</span><i>·</i>` : ""}<time datetime="${isoDate(p.publish_at)}">${fmtDate(p.publish_at)}</time><i>·</i><span>${p.reading_min} Min. Lesezeit</span></div>`;
+const metaLine = (p, author = false) => `<div class="meta">${p.category ? `<span class="cat">${esc(p.category)}</span><i>·</i>` : ""}<time datetime="${isoDate(p.publish_at)}">${fmtDate(p.publish_at)}</time><i>·</i><span>${p.reading_min} Min. Lesezeit</span>${author ? `<i>·</i><span>Von ${BRAND}</span>` : ""}</div>`;
 
 const pic = (p, sizes, eager = false) => p.image_url
   ? `<div class="pic"><img src="${esc(p.image_url)}" alt="${esc(p.image_alt || "")}" width="1600" height="900" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" sizes="${sizes}"></div>`
   : `<div class="pic"></div>`;
 
-const card = (p) => `<a class="card" href="/blog/${esc(p.slug)}/">${pic(p, "(max-width:620px) 100vw, 33vw")}<div class="tx">${cardMeta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div></a>`;
+const catKey = (c) => String(c || "").toLowerCase().replace(/[^a-z0-9äöü]+/g, "-");
+const card = (p) => `<a class="card" href="/blog/${esc(p.slug)}/" data-cat="${esc(catKey(p.category))}">${pic(p, "(max-width:620px) 100vw, 33vw")}<div class="tx">${cardMeta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div></a>`;
+
+/** category chips: plain buttons, a few lines of script filter the grid; without script all cards stay visible */
+function chips(list) {
+  const cats = [...new Map(list.filter((p) => p.category).map((p) => [catKey(p.category), p.category])).entries()];
+  if (cats.length < 2) return "";
+  return `<div class="chips" role="group" aria-label="Nach Kategorie filtern"><button type="button" class="chip on" data-f="" aria-pressed="true">Alle</button>${cats.map(([k, c]) => `<button type="button" class="chip" data-f="${esc(k)}" aria-pressed="false">${esc(c)}</button>`).join("")}</div>`;
+}
+const FILTER_JS = `<script>(()=>{const g=document.querySelector("[data-grid]");if(!g)return;const n=document.querySelector(".list .none");document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});let v=0;g.querySelectorAll(".card").forEach(c=>{const s=!f||c.dataset.cat===f;c.hidden=!s;v+=s});n.hidden=!!v}))})()</script>`;
 
 export function indexPage(posts) {
   const title = "Blog – Cybersicherheit für KMU | Nox Security";
@@ -94,7 +103,7 @@ export function indexPage(posts) {
   const [first, ...rest] = posts;
   const body = posts.length
     ? `<a class="feat" href="/blog/${esc(first.slug)}/">${pic(first, "(max-width:980px) 100vw, 56vw", true)}<div>${metaLine(first)}<h2>${esc(first.title)}</h2><p>${esc(first.description)}</p><span class="more">Artikel lesen →</span></div></a>
-${rest.length ? `<section class="list" aria-labelledby="alle"><h2 class="sh" id="alle">Alle Artikel</h2><div class="grid">${rest.map(card).join("")}</div></section>` : `<div class="list"></div>`}`
+${rest.length ? `<section class="list" aria-labelledby="alle"><div class="lhead"><h2 class="sh" id="alle">Alle Artikel</h2>${chips(rest)}</div><div class="grid" data-grid>${rest.map(card).join("")}</div><p class="none" hidden>In dieser Kategorie gibt es noch keine weiteren Artikel.</p></section>${FILTER_JS}` : `<div class="list"></div>`}`
     : `<section class="empty"><div><h2>Bald erscheinen hier Artikel.</h2><p>Jeden Morgen ein kurzer, praxisnaher Beitrag zu Cybersicherheit für KMU. Bis dahin: Wie steht Ihre Domain von aussen da?</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section><div class="list"></div>`;
   return head({ title, description, canonical, image: posts[0]?.image_url, ld }) + header() + `
 <main class="wrap">
@@ -127,7 +136,7 @@ ${p.updated_at ? `<meta property="article:modified_time" content="${isoDate(p.up
 <article>
 <div class="wrap">
 <div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a>${p.category ? `<span aria-hidden="true">›</span><span>${esc(p.category)}</span>` : ""}</div>
-<header class="ahead"><div class="in"><div class="eyebrow">${esc(p.category || "Blog")}</div><h1>${esc(p.title)}</h1><p class="lead">${esc(p.description)}</p>${metaLine(p)}</div></header>
+<header class="ahead"><div class="in"><div class="eyebrow">${esc(p.category || "Blog")}</div><h1>${esc(p.title)}</h1><p class="lead">${esc(p.description)}</p>${metaLine(p, true)}</div></header>
 ${p.image_url ? `<figure class="hero"><img src="${esc(p.image_url)}" alt="${esc(p.image_alt || "")}" width="1600" height="900" fetchpriority="high" decoding="async"></figure>` : ""}
 <div class="abody${showToc ? "" : " notoc"}">
 <div class="prose">
