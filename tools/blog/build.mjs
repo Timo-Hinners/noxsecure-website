@@ -9,7 +9,8 @@ import { readFile, writeFile, mkdir, rm, copyFile, access } from "node:fs/promis
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderMarkdown, slugify } from "./md.mjs";
-import { indexPage, postPage, rss, sitemap, robots } from "./template.mjs";
+import { createHash } from "node:crypto";
+import { indexPage, postPage, rss, sitemap, robots, setChrome } from "./template.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(process.env.OUT_DIR || join(here, "..", ".."));
@@ -69,7 +70,25 @@ async function localImage(p) {
   } catch (e) { console.warn(`Bild für ${p.slug} nicht geladen (${e.message}), externe Adresse bleibt`); return p; }
 }
 
+// The blog wears the website's own header, mega menus, mobile menu and footer: taken from index.html in this repo on every build,
+// so a change to the site navigation reaches the blog the next morning without touching these files.
+const REPO = resolve(join(here, "..", ".."));
+const hash10 = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 10);
+async function loadChrome() {
+  const html = await readFile(join(REPO, "index.html"), "utf8");
+  const cut = (from, to) => { const a = html.indexOf(from), b = html.indexOf(to, a); if (a < 0 || b < 0) throw new Error(`index.html: ${from} nicht gefunden`); return html.slice(a, b + to.length); };
+  const site = (s) => s.replace(/href="#start"/g, 'href="/"').replace(/href="#([^"]*)"/g, 'href="/#$1"');   // works without script too
+  const header = site(cut('<header class="nav" id="nav">', '<div class="scrim" id="scrim"></div>'))
+    .replace('data-menu="ressourcen" aria-expanded="false"', 'data-menu="ressourcen" aria-expanded="false" class="cur"');
+  const footer = site(cut("<footer>", "</footer>")).replace(/(<div class="f-bot">[\s\S]*?<nav[^>]*>[\s\S]*?)(<\/nav>)/, '$1<a href="/blog/rss.xml">RSS</a>$2');
+  const appV = (html.match(/app\.js\?v=([0-9a-f]+)/) || [])[1] || "";
+  let cssV = ""; try { cssV = hash10(await readFile(join(REPO, "site.css"))); } catch { throw new Error("site.css fehlt im Repo (wird von der Website-Build erzeugt)"); }
+  const blogV = hash10(await readFile(join(here, "blog.css")));
+  setChrome({ header, footer, appV, cssV, blogV });
+}
+
 async function main() {
+  await loadChrome();
   const posts = await Promise.all(clean(await loadPosts()).map(localImage));   // throws before anything is written, so a failed fetch never wipes the blog
   const blogDir = join(OUT, "blog");
   await rm(blogDir, { recursive: true, force: true });

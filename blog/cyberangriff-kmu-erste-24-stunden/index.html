@@ -32,24 +32,47 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cyberangriff im KMU: Die ersten 24 Stunden","description":"Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.","image":["https://noxsecure.com/img/blog/cyberangriff-kmu-erste-24-stunden.jpg"],"datePublished":"2026-12-15T20:20:00.000Z","dateModified":"2026-12-15T20:45:10.810Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/cyberangriff-kmu-erste-24-stunden/"},"inLanguage":"de-CH","keywords":"Cyberangriff, Notfallplan, Meldepflicht, BACS, Datenschutzgesetz","articleSection":"Notfall und Meldepflicht","wordCount":877}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"Cyberangriff im KMU: Die ersten 24 Stunden","item":"https://noxsecure.com/blog/cyberangriff-kmu-erste-24-stunden/"}]}</script>
 </head>
-<body>
-<header class="nav"><div class="wrap">
-<a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
-<nav aria-label="Hauptnavigation"><a href="/#plattform">Plattform</a><a href="/#preise">Preise</a><a href="/blog/" aria-current="page">Blog</a><a href="/#ueber-uns">Über uns</a><a href="/#kontakt">Kontakt</a></nav>
-<a class="btn btn--s" href="/#check">Kostenlos prüfen</a>
-</div></header>
-<main>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
 <article>
 <div class="wrap">
 <div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Notfall und Meldepflicht</span></div>
-<header class="ahead"><div class="in"><div class="eyebrow">Notfall und Meldepflicht</div><h1>Cyberangriff im KMU: Die ersten 24 Stunden</h1><p class="lead">Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.</p><div class="meta"><span class="cat">Notfall und Meldepflicht</span><i>·</i><time datetime="2026-12-15T20:20:00.000Z">15. Dez. 2026</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
-<figure class="hero"><img src="/img/blog/cyberangriff-kmu-erste-24-stunden.jpg" alt="Besprechungsraum am Abend mit Tisch, Laptop, Telefon, roter Mappe und Notizblock" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<header class="ahead"><div class="in"><div class="beyebrow">Notfall und Meldepflicht</div><h1>Cyberangriff im KMU: Die ersten 24 Stunden</h1><p class="blead">Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.</p><div class="meta"><span class="cat">Notfall und Meldepflicht</span><i>·</i><time datetime="2026-12-15T20:20:00.000Z">15. Dez. 2026</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/cyberangriff-kmu-erste-24-stunden.jpg" alt="Besprechungsraum am Abend mit Tisch, Laptop, Telefon, roter Mappe und Notizblock" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
 <div class="abody">
-<div class="prose">
+<div class="bprose">
 <p>Ein Bildschirm zeigt eine Lösegeldforderung, ein Kunde meldet eine seltsame Rechnung «von Ihnen», oder das E-Mail-Konto der Buchhaltung verschickt plötzlich Mails, die niemand geschrieben hat. Bei einem <strong>Cyberangriff im KMU</strong> entscheiden die ersten Stunden darüber, wie gross der Schaden wird. Dieser Beitrag zeigt, was Sie sofort tun, wen Sie informieren müssen und wie Sie sich heute schon vorbereiten.</p>
 <h2 id="die-ersten-minuten-ruhe-bewahren-eindaemmen">Die ersten Minuten: Ruhe bewahren, eindämmen</h2>
 <p>Der erste Impuls ist oft, alles sofort zu löschen oder neu aufzusetzen. Das zerstört Spuren, die später helfen. Besser:</p>
@@ -83,16 +106,24 @@
 </div>
 <aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#die-ersten-minuten-ruhe-bewahren-eindaemmen">Die ersten Minuten: Ruhe bewahren, eindämmen</a></li><li><a href="#die-ersten-stunden-die-richtigen-leute-holen">Die ersten Stunden: die richtigen Leute holen</a></li><li><a href="#meldepflichten-wer-muss-was-melden">Meldepflichten: Wer muss was melden?</a></li><li><a href="#kommunikation-offen-aber-ueberlegt">Kommunikation: offen, aber überlegt</a></li><li><a href="#nach-dem-vorfall-aufraeumen-und-lernen">Nach dem Vorfall: aufräumen und lernen</a></li><li><a href="#was-sie-besser-lassen">Was Sie besser lassen</a></li><li><a href="#vorbereitung-der-notfallplan-auf-einer-seite">Vorbereitung: der Notfallplan auf einer Seite</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
 </div>
-<section class="cta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
 </div>
 </article>
-<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/wordpress-sicher-updates/" data-cat="website-sicherheit"><div class="pic"><img src="/img/blog/wordpress-sicher-updates.jpg" alt="Holztisch mit zugeklapptem Laptop, Kaffeetasse und Notizbuch mit leeren Kästchen im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-15T20:15:00.000Z">15. Dez. 2026</time></div><h3>WordPress sicher halten: Updates ohne Stress</h3><p>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</p></div></a><a class="card" href="/blog/mfa-microsoft-365-google-workspace/" data-cat="konten-und-zugänge"><div class="pic"><img src="/img/blog/mfa-microsoft-365-google-workspace.jpg" alt="Hand hält einen kleinen schwarzen Sicherheitsschlüssel neben einem zugeklappten Laptop auf einem Holztisch" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Konten und Zugänge</span><i>·</i><time datetime="2026-12-15T20:10:00.000Z">15. Dez. 2026</time></div><h3>MFA für KMU: Microsoft 365 und Google absichern</h3><p>Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.</p></div></a><a class="card" href="/blog/offene-ports-vergessene-subdomains/" data-cat="angriffsfläche"><div class="pic"><img src="/img/blog/offene-ports-vergessene-subdomains.jpg" alt="Netzwerk-Switch und Patchpanel in einem Serverschrank, einige Ports belegt, ein loses Kabel hängt herunter" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Angriffsfläche</span><i>·</i><time datetime="2026-12-15T20:05:00.000Z">15. Dez. 2026</time></div><h3>Offene Ports und vergessene Subdomains finden</h3><p>Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.</p></div></a></div></div></section>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/wordpress-sicher-updates/" data-cat="website-sicherheit"><div class="bimg"><img src="/img/blog/wordpress-sicher-updates.jpg" alt="Holztisch mit zugeklapptem Laptop, Kaffeetasse und Notizbuch mit leeren Kästchen im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-15T20:15:00.000Z">15. Dez. 2026</time></div><h3>WordPress sicher halten: Updates ohne Stress</h3><p>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</p></div></a><a class="card" href="/blog/mfa-microsoft-365-google-workspace/" data-cat="konten-und-zugänge"><div class="bimg"><img src="/img/blog/mfa-microsoft-365-google-workspace.jpg" alt="Hand hält einen kleinen schwarzen Sicherheitsschlüssel neben einem zugeklappten Laptop auf einem Holztisch" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Konten und Zugänge</span><i>·</i><time datetime="2026-12-15T20:10:00.000Z">15. Dez. 2026</time></div><h3>MFA für KMU: Microsoft 365 und Google absichern</h3><p>Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.</p></div></a><a class="card" href="/blog/offene-ports-vergessene-subdomains/" data-cat="angriffsfläche"><div class="bimg"><img src="/img/blog/offene-ports-vergessene-subdomains.jpg" alt="Netzwerk-Switch und Patchpanel in einem Serverschrank, einige Ports belegt, ein loses Kabel hängt herunter" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Angriffsfläche</span><i>·</i><time datetime="2026-12-15T20:05:00.000Z">15. Dez. 2026</time></div><h3>Offene Ports und vergessene Subdomains finden</h3><p>Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.</p></div></a></div></div></section>
 </main>
-<footer><div class="wrap">
-<a class="logo" href="/" aria-label="Nox – Startseite" style="font-size:17px"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
-<span>Nox Security · Der Blick von aussen</span>
-<nav aria-label="Rechtliches"><a href="/blog/rss.xml">RSS</a><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a></nav>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
 <script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=01e1273823"></script>
 </body>
 </html>

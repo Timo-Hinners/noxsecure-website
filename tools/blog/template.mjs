@@ -47,26 +47,25 @@ ${extra}<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="
 <link rel="icon" href="${FAVICON}">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css${CHROME.cssV ? "?v=" + CHROME.cssV : ""}">
+<link rel="stylesheet" href="/blog/blog.css${CHROME.blogV ? "?v=" + CHROME.blogV : ""}">
 ${ld.map(ldJson).join("\n")}
 </head>
-<body>`;
+<body data-menu="ressourcen">`;
 }
 
+/** Header, mega menus, mobile menu and footer are the website's own (index.html), set by build.mjs via setChrome().
+ *  app.js runs in shell mode on these pages: it fills the menus and footer exactly like on the site. */
+let CHROME = { header: "", footer: "", appV: "", cssV: "", blogV: "" };
+export function setChrome(c) { CHROME = { ...CHROME, ...c }; }
 const header = () => `
-<header class="nav"><div class="wrap">
-<a class="logo" href="/" aria-label="Nox – Startseite">${LOGO}nox</a>
-<nav aria-label="Hauptnavigation"><a href="/#plattform">Plattform</a><a href="/#preise">Preise</a><a href="/blog/" aria-current="page">Blog</a><a href="/#ueber-uns">Über uns</a><a href="/#kontakt">Kontakt</a></nav>
-<a class="btn btn--s" href="/#check">Kostenlos prüfen</a>
-</div></header>`;
+${CHROME.header}`;
 
 const footer = () => `
-<footer><div class="wrap">
-<a class="logo" href="/" aria-label="Nox – Startseite" style="font-size:17px">${LOGO}nox</a>
-<span>Nox Security · Der Blick von aussen</span>
-<nav aria-label="Rechtliches"><a href="/blog/rss.xml">RSS</a><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a></nav>
-</div></footer>
+${CHROME.footer}
 <script>(()=>{try{var n=navigator;if(!/^(www\.)?noxsecure\.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js${CHROME.appV ? "?v=" + CHROME.appV : ""}"></script>
 </body>
 </html>
 `;
@@ -75,19 +74,19 @@ const cardMeta = (p) => `<div class="meta">${p.category ? `<span class="cat">${e
 const metaLine = (p, author = false) => `<div class="meta">${p.category ? `<span class="cat">${esc(p.category)}</span><i>·</i>` : ""}<time datetime="${isoDate(p.publish_at)}">${fmtDate(p.publish_at)}</time><i>·</i><span>${p.reading_min} Min. Lesezeit</span>${author ? `<i>·</i><span>Von ${BRAND}</span>` : ""}</div>`;
 
 const pic = (p, sizes, eager = false) => p.image_url
-  ? `<div class="pic"><img src="${esc(p.image_url)}" alt="${esc(p.image_alt || "")}" width="1600" height="900" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" sizes="${sizes}"></div>`
-  : `<div class="pic"></div>`;
+  ? `<div class="bimg"><img src="${esc(p.image_url)}" alt="${esc(p.image_alt || "")}" width="1600" height="900" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" sizes="${sizes}"></div>`
+  : `<div class="bimg"></div>`;
 
 const catKey = (c) => String(c || "").toLowerCase().replace(/[^a-z0-9äöü]+/g, "-");
 const card = (p) => `<a class="card" href="/blog/${esc(p.slug)}/" data-cat="${esc(catKey(p.category))}">${pic(p, "(max-width:620px) 100vw, 33vw")}<div class="tx">${cardMeta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div></a>`;
 
-/** category chips: plain buttons, a few lines of script filter the grid; without script all cards stay visible */
+/** category filter: square buttons over the whole list (featured article included); without script everything stays visible */
 function chips(list) {
   const cats = [...new Map(list.filter((p) => p.category).map((p) => [catKey(p.category), p.category])).entries()];
   if (cats.length < 2) return "";
-  return `<div class="chips" role="group" aria-label="Nach Kategorie filtern"><button type="button" class="chip on" data-f="" aria-pressed="true">Alle</button>${cats.map(([k, c]) => `<button type="button" class="chip" data-f="${esc(k)}" aria-pressed="false">${esc(c)}</button>`).join("")}</div>`;
+  return `<div class="bchips" role="group" aria-label="Nach Kategorie filtern"><button type="button" class="bchip" data-f="" aria-pressed="true">Alle</button>${cats.map(([k, c]) => `<button type="button" class="bchip" data-f="${esc(k)}" aria-pressed="false">${esc(c)}</button>`).join("")}</div>`;
 }
-const FILTER_JS = `<script>(()=>{const g=document.querySelector("[data-grid]");if(!g)return;const n=document.querySelector(".list .none");document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});let v=0;g.querySelectorAll(".card").forEach(c=>{const s=!f||c.dataset.cat===f;c.hidden=!s;v+=s});n.hidden=!!v}))})()</script>`;
+const FILTER_JS = `<script>(()=>{const g=document.querySelector("[data-grid]"),ft=document.querySelector(".blog .feat"),n=document.querySelector(".blog .list .none"),bs=[...document.querySelectorAll(".blog .bchip")];if(!g||!bs.length)return;const fc=ft&&ft.cloneNode(true);if(fc){fc.className="card";fc.removeAttribute("aria-labelledby");const t=fc.querySelector("h2");if(t){const h=document.createElement("h3");h.textContent=t.textContent;t.replaceWith(h)}const m=fc.querySelector(".bmore");if(m)m.remove();const w=fc.querySelector(".bimg").nextElementSibling;if(w)w.className="tx";fc.dataset.cat=ft.dataset.cat||"";fc.hidden=true;fc.dataset.dup="1";g.prepend(fc)}bs.forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));if(ft)ft.hidden=!!f;let v=0;g.querySelectorAll(".card").forEach(c=>{const s=c.dataset.dup?!!f&&c.dataset.cat===f:!f||c.dataset.cat===f;c.hidden=!s;v+=s});if(n)n.hidden=!!v}))})()</script>`;
 
 export function indexPage(posts) {
   const title = "Blog – Cybersicherheit für KMU | Nox Security";
@@ -102,13 +101,13 @@ export function indexPage(posts) {
   ];
   const [first, ...rest] = posts;
   const body = posts.length
-    ? `<a class="feat" href="/blog/${esc(first.slug)}/">${pic(first, "(max-width:980px) 100vw, 56vw", true)}<div>${metaLine(first)}<h2>${esc(first.title)}</h2><p>${esc(first.description)}</p><span class="more">Artikel lesen →</span></div></a>
-${rest.length ? `<section class="list" aria-labelledby="alle"><div class="lhead"><h2 class="sh" id="alle">Alle Artikel</h2>${chips(rest)}</div><div class="grid" data-grid>${rest.map(card).join("")}</div><p class="none" hidden>In dieser Kategorie gibt es noch keine weiteren Artikel.</p></section>${FILTER_JS}` : `<div class="list"></div>`}`
+    ? `<a class="feat" href="/blog/${esc(first.slug)}/" data-cat="${esc(catKey(first.category))}">${pic(first, "(max-width:980px) 100vw, 56vw", true)}<div>${metaLine(first)}<h2>${esc(first.title)}</h2><p>${esc(first.description)}</p><span class="bmore">Artikel lesen →</span></div></a>
+${rest.length ? `<section class="list" aria-labelledby="alle"><div class="lhead"><h2 class="sh" id="alle">Alle Artikel</h2>${chips(posts)}</div><div class="grid" data-grid>${rest.map(card).join("")}</div><p class="none" hidden>In dieser Kategorie gibt es noch keine weiteren Artikel.</p></section>${FILTER_JS}` : `<div class="list"></div>`}`
     : `<section class="empty"><div><h2>Bald erscheinen hier Artikel.</h2><p>Jeden Morgen ein kurzer, praxisnaher Beitrag zu Cybersicherheit für KMU. Bis dahin: Wie steht Ihre Domain von aussen da?</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section><div class="list"></div>`;
   return head({ title, description, canonical, image: posts[0]?.image_url, ld }) + header() + `
-<main class="wrap">
+<main class="wrap blog">
 <div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><span>Blog</span></div>
-<section class="bhero"><div class="eyebrow">Blog</div><h1>Sicherheit, verständlich erklärt.</h1><p>Kurze, praxisnahe Artikel zu Cybersicherheit, E-Mail-Schutz und Lieferanten-Risiko. Geschrieben für KMU in der Schweiz, Deutschland und Österreich.</p></section>
+<section class="bhero"><div class="beyebrow">Blog</div><h1>Sicherheit, verständlich erklärt.</h1><p>Kurze, praxisnahe Artikel zu Cybersicherheit, E-Mail-Schutz und Lieferanten-Risiko. Geschrieben für KMU in der Schweiz, Deutschland und Österreich.</p></section>
 ${body}
 </main>` + footer();
 }
@@ -132,20 +131,20 @@ ${p.updated_at ? `<meta property="article:modified_time" content="${isoDate(p.up
   const showToc = rendered.toc.length >= 3;
   const toc = showToc ? `<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol>${rendered.toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></aside>` : "";
   return head({ title, description: p.description, canonical, image: p.image_url, imageAlt: p.image_alt, type: "article", extra, ld }) + header() + `
-<main>
+<main class="blog">
 <article>
 <div class="wrap">
 <div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a>${p.category ? `<span aria-hidden="true">›</span><span>${esc(p.category)}</span>` : ""}</div>
-<header class="ahead"><div class="in"><div class="eyebrow">${esc(p.category || "Blog")}</div><h1>${esc(p.title)}</h1><p class="lead">${esc(p.description)}</p>${metaLine(p, true)}</div></header>
-${p.image_url ? `<figure class="hero"><img src="${esc(p.image_url)}" alt="${esc(p.image_alt || "")}" width="1600" height="900" fetchpriority="high" decoding="async"></figure>` : ""}
+<header class="ahead"><div class="in"><div class="beyebrow">${esc(p.category || "Blog")}</div><h1>${esc(p.title)}</h1><p class="blead">${esc(p.description)}</p>${metaLine(p, true)}</div></header>
+${p.image_url ? `<figure class="bfig"><img src="${esc(p.image_url)}" alt="${esc(p.image_alt || "")}" width="1600" height="900" fetchpriority="high" decoding="async"></figure>` : ""}
 <div class="abody${showToc ? "" : " notoc"}">
-<div class="prose">
+<div class="bprose">
 ${rendered.html}
 ${(p.keywords || []).length ? `<ul class="tags" aria-label="Stichworte">${p.keywords.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
 </div>
 ${toc}
 </div>
-<section class="cta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
 </div>
 </article>
 ${related.length ? `<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid">${related.map(card).join("")}</div></div></section>` : ""}
