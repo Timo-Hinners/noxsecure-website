@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Tue, 15 Dec 2026 20:20:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>Sicherheits-Header: Was jede KMU-Website braucht</title>
+<link>https://noxsecure.com/blog/sicherheits-header-kmu-website/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/sicherheits-header-kmu-website/</guid>
+<pubDate>Wed, 16 Dec 2026 06:30:00 GMT</pubDate>
+<description>Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.</description>
+<category>Website-Sicherheit</category>
+<enclosure url="https://noxsecure.com/img/blog/sicherheits-header-kmu-website.jpg" type="image/jpeg" length="0"/>
+</item>
 <item>
 <title>Cyberangriff im KMU: Die ersten 24 Stunden</title>
 <link>https://noxsecure.com/blog/cyberangriff-kmu-erste-24-stunden/</link>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicherheits-Header: Was jede KMU-Website braucht | Nox Security</title>
+<meta name="description" content="Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.">
+<link rel="canonical" href="https://noxsecure.com/blog/sicherheits-header-kmu-website/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sicherheits-Header: Was jede KMU-Website braucht | Nox Security">
+<meta property="og:description" content="Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.">
+<meta property="og:url" content="https://noxsecure.com/blog/sicherheits-header-kmu-website/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/sicherheits-header-kmu-website.jpg">
+<meta property="og:image:alt" content="Eingang eines modernen Bürogebäudes mit Stahltür und Kartenleser neben einer Glasfassade">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sicherheits-Header: Was jede KMU-Website braucht | Nox Security">
+<meta name="twitter:description" content="Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/sicherheits-header-kmu-website.jpg">
+<meta property="article:published_time" content="2026-12-16T06:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T20:46:13.713Z">
+<meta property="article:section" content="Website-Sicherheit">
+<meta property="article:tag" content="Sicherheits-Header">
+<meta property="article:tag" content="HTTP Security Header">
+<meta property="article:tag" content="HSTS">
+<meta property="article:tag" content="Content-Security-Policy">
+<meta property="article:tag" content="Website-Sicherheit KMU">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sicherheits-Header: Was jede KMU-Website braucht","description":"Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.","image":["https://noxsecure.com/img/blog/sicherheits-header-kmu-website.jpg"],"datePublished":"2026-12-16T06:30:00.000Z","dateModified":"2026-12-16T06:30:00.000Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/sicherheits-header-kmu-website/"},"inLanguage":"de-CH","keywords":"Sicherheits-Header, HTTP Security Header, HSTS, Content-Security-Policy, Website-Sicherheit KMU","articleSection":"Website-Sicherheit","wordCount":778}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"Sicherheits-Header: Was jede KMU-Website braucht","item":"https://noxsecure.com/blog/sicherheits-header-kmu-website/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Website-Sicherheit</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">Website-Sicherheit</div><h1>Sicherheits-Header: Was jede KMU-Website braucht</h1><p class="blead">Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.</p><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-16T06:30:00.000Z">16. Dez. 2026</time><i>·</i><span>4 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/sicherheits-header-kmu-website.jpg" alt="Eingang eines modernen Bürogebäudes mit Stahltür und Kartenleser neben einer Glasfassade" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p><strong>Sicherheits-Header</strong> sind kurze Anweisungen, die Ihr Webserver bei jedem Seitenaufruf an den Browser mitschickt. Sie kosten kaum Aufwand, verhindern aber eine ganze Reihe bekannter Angriffe: eingeschleuste Skripte, gefälschte Einbettungen Ihrer Seite oder unverschlüsselte Verbindungen. Trotzdem fehlen sie auf vielen KMU-Websites. Dieser Beitrag zeigt die sechs wichtigsten Header, was sie tun und wie Sie sie sicher einführen.</p>
+<h2 id="was-sicherheits-header-leisten-und-was-nicht">Was Sicherheits-Header leisten und was nicht</h2>
+<p>Ein Header ersetzt keine aktuelle Software und kein gutes Passwort. Er ist eine zusätzliche Schicht: Selbst wenn auf Ihrer Website eine Lücke existiert, erschweren die richtigen Header deren Ausnutzung. Ausserdem sind sie von aussen sichtbar. Wer Ihre Seite prüft, ob Kunde, Versicherung oder Angreifer, sieht sofort, ob Grundlagen gepflegt werden.</p>
+<p>Eine gute Übersicht mit Empfehlungen pflegt das Open Web Application Security Project im <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html" rel="noopener" target="_blank">OWASP HTTP Headers Cheat Sheet</a>. Die folgenden sechs Header decken das Wichtigste ab.</p>
+<h2 id="1-strict-transport-security-hsts">1. Strict-Transport-Security (HSTS)</h2>
+<p>HSTS sagt dem Browser: Diese Website nur noch verschlüsselt über HTTPS aufrufen, auch wenn jemand <code>http://</code> eintippt oder auf einen alten Link klickt. Damit fällt eine ganze Klasse von Angriffen weg, bei denen Verbindungen unterwegs auf unverschlüsseltes HTTP umgelenkt werden.</p>
+<pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code></pre>
+<p>Starten Sie mit einer kurzen Dauer, etwa <code>max-age=86400</code> (ein Tag), und erhöhen Sie, wenn alles funktioniert. <code>includeSubDomains</code> setzen Sie erst, wenn wirklich jede Subdomain HTTPS kann.</p>
+<h2 id="2-content-security-policy-csp">2. Content-Security-Policy (CSP)</h2>
+<p>Die CSP ist der wirksamste und zugleich anspruchsvollste Header. Sie legt fest, von welchen Quellen Skripte, Bilder, Schriften und Formulare geladen werden dürfen. Schleust jemand ein fremdes Skript ein, führt der Browser es nicht aus.</p>
+<p>Ein Einstieg für einfache Websites:</p>
+<pre><code>Content-Security-Policy: default-src &#39;self&#39;; img-src &#39;self&#39; data:; frame-ancestors &#39;self&#39;</code></pre>
+<p>Viele Seiten laden Inhalte von Drittanbietern, etwa Karten, Videos oder Analysewerkzeuge. Diese Quellen müssen in der CSP stehen. Testen Sie deshalb zuerst mit <code>Content-Security-Policy-Report-Only</code>: Der Browser meldet Verstösse, blockiert aber noch nichts.</p>
+<h2 id="3-x-content-type-options">3. X-Content-Type-Options</h2>
+<p>Ein kurzer Header mit grosser Wirkung:</p>
+<pre><code>X-Content-Type-Options: nosniff</code></pre>
+<p>Er verhindert, dass der Browser den Dateityp selbst errät. Ohne ihn könnte eine hochgeladene Datei, die wie ein Bild aussieht, als Skript ausgeführt werden. Diesen Header können Sie praktisch immer gefahrlos setzen.</p>
+<h2 id="4-schutz-vor-einbettung-clickjacking">4. Schutz vor Einbettung (Clickjacking)</h2>
+<p>Beim Clickjacking wird Ihre Seite unsichtbar in eine fremde Seite eingebettet, und Besucher klicken unwissentlich auf Ihre Buttons. Dagegen hilft die CSP-Anweisung <code>frame-ancestors &#39;self&#39;</code> oder, für ältere Browser, zusätzlich:</p>
+<pre><code>X-Frame-Options: SAMEORIGIN</code></pre>
+<h2 id="5-referrer-policy">5. Referrer-Policy</h2>
+<p>Klickt jemand auf Ihrer Seite einen Link zu einer anderen Website, schickt der Browser standardmässig mit, woher er kommt. Darin können Pfade mit internen Angaben stehen. Eine vernünftige Einstellung:</p>
+<pre><code>Referrer-Policy: strict-origin-when-cross-origin</code></pre>
+<p>Andere Websites sehen so nur Ihre Domain, nicht die genaue Seite.</p>
+<h2 id="6-permissions-policy">6. Permissions-Policy</h2>
+<p>Moderne Browser können auf Kamera, Mikrofon oder Standort zugreifen. Braucht Ihre Website das nicht, schalten Sie es ab:</p>
+<pre><code>Permissions-Policy: camera=(), microphone=(), geolocation=()</code></pre>
+<p>Selbst wenn ein fremdes Skript den Weg auf Ihre Seite findet, kann es diese Funktionen dann nicht anfordern.</p>
+<h2 id="so-fuehren-sie-die-header-ohne-risiko-ein">So führen Sie die Header ohne Risiko ein</h2>
+<ol><li><strong>Ist-Zustand prüfen:</strong> Welche Header sendet Ihre Seite heute? Der kostenlose <a href="https://noxsecure.com/#check">Schnell-Check</a> zeigt es zusammen mit TLS und E-Mail-Schutz.</li><li><strong>Einfache Header zuerst:</strong> <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code> und <code>X-Frame-Options</code> sind unkritisch.</li><li><strong>HSTS mit kurzer Dauer starten</strong> und schrittweise verlängern.</li><li><strong>CSP im Report-Only-Modus testen</strong>, Meldungen ein bis zwei Wochen sammeln, dann scharf schalten.</li><li><strong>Nach jedem grösseren Website-Update erneut prüfen.</strong> Neue Plugins oder eingebettete Dienste brauchen oft eine Anpassung der CSP.</li></ol>
+<p>Wo Sie die Header setzen, hängt vom Hosting ab: in der Serverkonfiguration (Apache, Nginx), in einer <code>.htaccess</code>-Datei, im Content-Management-System über ein Sicherheits-Plugin oder in den Einstellungen Ihres CDN. Ihr Webdesigner oder Hoster kann das meist in kurzer Zeit erledigen.</p>
+<h2 id="ein-beispiel-so-sieht-ein-sauberer-satz-aus">Ein Beispiel: so sieht ein sauberer Satz aus</h2>
+<p>Für eine typische KMU-Website ohne viele fremde Dienste kann ein vollständiger Satz so aussehen:</p>
+<pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src &#39;self&#39;; img-src &#39;self&#39; data:; frame-ancestors &#39;self&#39;; form-action &#39;self&#39;
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()</code></pre>
+<p>Nutzt Ihre Seite eingebettete Videos, eine Karte oder ein externes Buchungstool, ergänzen Sie die jeweilige Quelle in der CSP, zum Beispiel unter <code>frame-src</code> oder <code>script-src</code>. Die Report-Only-Phase zeigt Ihnen genau, welche Quellen fehlen.</p>
+<h2 id="woran-sie-merken-dass-etwas-nicht-stimmt">Woran Sie merken, dass etwas nicht stimmt</h2>
+<p>Nach dem Scharfschalten der CSP lohnt ein kurzer Rundgang über die eigene Seite: Laden alle Bilder? Funktionieren Kontaktformular, Karte, Cookie-Hinweis und Videos? Öffnen Sie dazu die Entwicklerwerkzeuge des Browsers (Taste F12). Blockierte Inhalte erscheinen dort als Meldung in der Konsole, mit der Angabe, welche Quelle gefehlt hat. So lässt sich jede Lücke in wenigen Minuten schliessen.</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Bremsen Header die Website?</strong> Nein. Es sind wenige Zeilen Text pro Anfrage.</p>
+<p><strong>Kann etwas kaputtgehen?</strong> Bei HSTS und CSP ja, wenn man zu streng startet. Darum die schrittweise Einführung.</p>
+<p><strong>Reicht ein Sicherheits-Plugin?</strong> Oft setzt es die einfachen Header gut. Die CSP sollten Sie trotzdem an Ihre Seite anpassen, Standardwerte passen selten genau.</p>
+<h2 id="fazit">Fazit</h2>
+<p>Sechs Header, ein paar Zeilen Konfiguration und ein schrittweises Vorgehen: Mehr braucht es nicht, um eine KMU-Website gegen eine Reihe verbreiteter Angriffe deutlich besser aufzustellen. Starten Sie mit den unkritischen Headern, führen Sie HSTS und CSP mit Testphase ein, und prüfen Sie nach jedem Update erneut. Wie Nox Header und andere Merkmale bewertet, erklärt die <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<ul class="tags" aria-label="Stichworte"><li>Sicherheits-Header</li><li>HTTP Security Header</li><li>HSTS</li><li>Content-Security-Policy</li><li>Website-Sicherheit KMU</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#was-sicherheits-header-leisten-und-was-nicht">Was Sicherheits-Header leisten und was nicht</a></li><li><a href="#1-strict-transport-security-hsts">1. Strict-Transport-Security (HSTS)</a></li><li><a href="#2-content-security-policy-csp">2. Content-Security-Policy (CSP)</a></li><li><a href="#3-x-content-type-options">3. X-Content-Type-Options</a></li><li><a href="#4-schutz-vor-einbettung-clickjacking">4. Schutz vor Einbettung (Clickjacking)</a></li><li><a href="#5-referrer-policy">5. Referrer-Policy</a></li><li><a href="#6-permissions-policy">6. Permissions-Policy</a></li><li><a href="#so-fuehren-sie-die-header-ohne-risiko-ein">So führen Sie die Header ohne Risiko ein</a></li><li><a href="#ein-beispiel-so-sieht-ein-sauberer-satz-aus">Ein Beispiel: so sieht ein sauberer Satz aus</a></li><li><a href="#woran-sie-merken-dass-etwas-nicht-stimmt">Woran Sie merken, dass etwas nicht stimmt</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/wordpress-sicher-updates/" data-cat="website-sicherheit"><div class="bimg"><img src="/img/blog/wordpress-sicher-updates.jpg" alt="Holztisch mit zugeklapptem Laptop, Kaffeetasse und Notizbuch mit leeren Kästchen im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-15T20:15:00.000Z">15. Dez. 2026</time></div><h3>WordPress sicher halten: Updates ohne Stress</h3><p>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</p></div></a><a class="card" href="/blog/cyberangriff-kmu-erste-24-stunden/" data-cat="notfall-und-meldepflicht"><div class="bimg"><img src="/img/blog/cyberangriff-kmu-erste-24-stunden.jpg" alt="Besprechungsraum am Abend mit Tisch, Laptop, Telefon, roter Mappe und Notizblock" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Notfall und Meldepflicht</span><i>·</i><time datetime="2026-12-15T20:20:00.000Z">15. Dez. 2026</time></div><h3>Cyberangriff im KMU: Die ersten 24 Stunden</h3><p>Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.</p></div></a><a class="card" href="/blog/mfa-microsoft-365-google-workspace/" data-cat="konten-und-zugänge"><div class="bimg"><img src="/img/blog/mfa-microsoft-365-google-workspace.jpg" alt="Hand hält einen kleinen schwarzen Sicherheitsschlüssel neben einem zugeklappten Laptop auf einem Holztisch" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Konten und Zugänge</span><i>·</i><time datetime="2026-12-15T20:10:00.000Z">15. Dez. 2026</time></div><h3>MFA für KMU: Microsoft 365 und Google absichern</h3><p>Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=01e1273823"></script>
+</body>
+</html>
