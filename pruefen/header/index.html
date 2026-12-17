@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security-Header-Check: HSTS, CSP und mehr prüfen | Nox Security</title>
+<meta name="description" content="Sicherheits-Header Ihrer Website kostenlos prüfen: HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer- und Permissions-Policy.">
+<link rel="canonical" href="https://noxsecure.com/pruefen/header/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Security-Header-Check: HSTS, CSP und mehr prüfen | Nox Security">
+<meta property="og:description" content="Sicherheits-Header Ihrer Website kostenlos prüfen: HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer- und Permissions-Policy.">
+<meta property="og:url" content="https://noxsecure.com/pruefen/header/">
+<meta property="og:image" content="https://noxsecure.com/img/laptop.jpg">
+<meta property="og:image:alt" content="Security-Header-Check: HSTS, CSP und mehr prüfen | Nox Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security-Header-Check: HSTS, CSP und mehr prüfen | Nox Security">
+<meta name="twitter:description" content="Sicherheits-Header Ihrer Website kostenlos prüfen: HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer- und Permissions-Policy.">
+<meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=c7af33d648">
+<script src="/pruefen/pruefen.js?v=905f6d2b68" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Header-Check von Nox Security","url":"https://noxsecure.com/pruefen/header/","description":"Sicherheits-Header Ihrer Website kostenlos prüfen: HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer- und Permissions-Policy.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche Sicherheits-Header braucht eine Website?","acceptedAnswer":{"@type":"Answer","text":"Mindestens Strict-Transport-Security, X-Content-Type-Options: nosniff und einen Schutz vor Einbettung (X-Frame-Options oder frame-ancestors). Dazu empfohlen: eine Content-Security-Policy, eine Referrer-Policy und eine Permissions-Policy."}},{"@type":"Question","name":"Kann ein Sicherheits-Header meine Website kaputt machen?","acceptedAnswer":{"@type":"Answer","text":"Die meisten nicht. Eine zu strenge Content-Security-Policy kann aber Skripte, Schriften oder eingebettete Inhalte blockieren. Testen Sie sie zuerst im Report-Only-Modus."}},{"@type":"Question","name":"Wie setze ich Header in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Über die .htaccess-Datei, ein Sicherheits-Plugin oder die Einstellungen Ihres Hosters. Viele Schweizer Hoster bieten die wichtigsten Header direkt an."}},{"@type":"Question","name":"Was ist HSTS?","acceptedAnswer":{"@type":"Answer","text":"HTTP Strict Transport Security. Der Header weist Browser an, Ihre Seite für eine bestimmte Zeit nur noch über HTTPS aufzurufen, auch wenn jemand http:// eintippt."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Gratis prüfen","item":"https://noxsecure.com/pruefen/"},{"@type":"ListItem","position":3,"name":"Header-Check","item":"https://noxsecure.com/pruefen/header/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog pz">
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>Header-Check</span></div>
+<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>Sicherheits-Header prüfen</h1><p>Prüft die HTTP-Sicherheits-Header Ihrer Startseite: HSTS, Content-Security-Policy, Schutz vor Einbettung und weitere. Mit Note und den fehlenden Zeilen zum Kopieren.</p>
+<form class="pf" data-tool="header" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-tools" novalidate>
+<label class="pf-l" for="pf-d">Domain</label>
+<div class="pf-row"><input id="pf-d" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"><button class="btn btn--p" type="submit">Jetzt prüfen</button></div>
+<p class="pf-n">Kostenlos, ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist.</p>
+</form>
+<div class="pr" id="pr" aria-live="polite" hidden></div>
+</section>
+<div class="pbody">
+<article class="bprose">
+<h2>Was Sicherheits-Header sind</h2>
+<p>Bei jedem Aufruf schickt Ihr Webserver neben der Seite selbst eine Reihe unsichtbarer Zusatzangaben mit, die HTTP-Header. Einige davon sind Anweisungen an den Browser, wie er Ihre Seite schützen soll. Sie kosten nichts, sind schnell gesetzt und schliessen ganze Klassen von Angriffen aus. Trotzdem fehlen sie auf vielen Firmenwebsites.</p>
+
+<h2>Die wichtigsten Header</h2>
+<ul>
+<li><b>Strict-Transport-Security (HSTS)</b>: Der Browser merkt sich, dass Ihre Seite nur verschlüsselt aufgerufen werden darf. Ein Angreifer im selben WLAN kann die Verbindung dann nicht mehr auf unverschlüsseltes HTTP herunterstufen. Empfohlen: <code>max-age=31536000; includeSubDomains</code>.</li>
+<li><b>Content-Security-Policy (CSP)</b>: Legt fest, von wo Skripte, Bilder, Schriften und Formulare geladen werden dürfen. Gelingt es einem Angreifer, fremden Code in eine Seite einzuschleusen (Cross-Site-Scripting), verhindert eine gute CSP, dass er ausgeführt wird.</li>
+<li><b>X-Frame-Options oder frame-ancestors</b>: Verhindert, dass fremde Seiten Ihre Seite unsichtbar einbetten und Besucher zu ungewollten Klicks verleiten (Clickjacking).</li>
+<li><b>X-Content-Type-Options: nosniff</b>: Der Browser rät nicht, welcher Dateityp gemeint ist, und führt so keine als Bild getarnten Skripte aus.</li>
+<li><b>Referrer-Policy</b>: Bestimmt, wie viel der aufgerufenen Adresse an andere Seiten weitergegeben wird, wenn ein Besucher einem Link folgt. Wichtig, wenn Adressen Suchbegriffe, Kundennummern oder Token enthalten.</li>
+<li><b>Permissions-Policy</b>: Sperrt Browser-Funktionen wie Kamera, Mikrofon oder Standort für Ihre Seite und eingebettete Inhalte.</li>
+</ul>
+<p>Zusätzlich zeigt der Check, ob Ihr Server Versionsnummern verrät, etwa <code>Server: Apache/2.4.41</code> oder <code>X-Powered-By: PHP/7.4</code>. Solche Angaben helfen Angreifern, gezielt nach bekannten Lücken zu suchen.</p>
+
+<h2>So setzen Sie die Header</h2>
+<p>Wo Sie die Header setzen, hängt von Ihrer Website ab:</p>
+<ul>
+<li><b>Apache</b> (viele Shared-Hostings): in der Datei <code>.htaccess</code> mit <code>Header always set …</code>.</li>
+<li><b>nginx</b>: mit <code>add_header … always;</code> in der Serverkonfiguration.</li>
+<li><b>WordPress</b>: über ein Sicherheits-Plugin oder beim Hoster. Viele Hoster bieten die wichtigsten Header als Schalter an.</li>
+<li><b>Cloudflare</b>: über Transform Rules (Response Header).</li>
+<li><b>Baukästen</b> wie Wix, Squarespace oder Jimdo: Hier lassen sich Header oft nicht selbst setzen. Fragen Sie den Anbieter.</li>
+</ul>
+<p>Die meisten Header lassen sich gefahrlos sofort setzen. Die Content-Security-Policy ist die Ausnahme: Ist sie zu streng, fehlen plötzlich Schriften, Karten oder das Cookie-Banner. Testen Sie sie zuerst mit <code>Content-Security-Policy-Report-Only</code>. Dann meldet der Browser Verstösse nur, ohne etwas zu blockieren.</p>
+
+<h2>Was die Note bedeutet</h2>
+<p>HSTS und CSP zählen am meisten, weil sie die grössten Risiken abdecken. Danach folgen der Schutz vor Einbettung, nosniff, Referrer- und Permissions-Policy. Eine Seite mit Note A setzt alle wichtigen Header sinnvoll. Geprüft wird die Startseite nach allen Weiterleitungen, so wie ein Besucher sie sieht.</p>
+<h2>Häufige Fragen</h2>
+<div class="pzfaq"><details><summary>Welche Sicherheits-Header braucht eine Website?</summary><p>Mindestens Strict-Transport-Security, X-Content-Type-Options: nosniff und einen Schutz vor Einbettung (X-Frame-Options oder frame-ancestors). Dazu empfohlen: eine Content-Security-Policy, eine Referrer-Policy und eine Permissions-Policy.</p></details><details><summary>Kann ein Sicherheits-Header meine Website kaputt machen?</summary><p>Die meisten nicht. Eine zu strenge Content-Security-Policy kann aber Skripte, Schriften oder eingebettete Inhalte blockieren. Testen Sie sie zuerst im Report-Only-Modus.</p></details><details><summary>Wie setze ich Header in WordPress?</summary><p>Über die .htaccess-Datei, ein Sicherheits-Plugin oder die Einstellungen Ihres Hosters. Viele Schweizer Hoster bieten die wichtigsten Header direkt an.</p></details><details><summary>Was ist HSTS?</summary><p>HTTP Strict Transport Security. Der Header weist Browser an, Ihre Seite für eine bestimmte Zeit nur noch über HTTPS aufzurufen, auch wenn jemand http:// eintippt.</p></details></div>
+</article>
+<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/dmarc/">DMARC-Check<span>Schutz vor gefälschten Absendern</span></a><a href="/pruefen/spf/">SPF-Check<span>Welche Server senden dürfen</span></a><a href="/pruefen/dkim/">DKIM-Check<span>Signatur ausgehender E-Mails</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Alles auf einmal prüfen</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS in einem Durchgang und gibt eine Gesamtnote von A bis F. Den vollständigen Bericht erhalten Sie per E-Mail.</p></div><a class="btn" href="/#check">Schnell-Check starten</a></section>
+</div>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Passende Artikel</h2><div class="grid"><a class="card" href="/blog/sicherheits-header-kmu-website/"><div class="bimg"><img src="/img/blog/sicherheits-header-kmu-website.jpg" alt="Eingang eines modernen Bürogebäudes mit Stahltür und Kartenleser neben einer Glasfassade" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>Sicherheits-Header: Was jede KMU-Website braucht</h3><p>Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.</p></div></a><a class="card" href="/blog/wordpress-sicher-updates/"><div class="bimg"><img src="/img/blog/wordpress-sicher-updates.jpg" alt="Holztisch mit zugeklapptem Laptop, Kaffeetasse und Notizbuch mit leeren Kästchen im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>WordPress sicher halten: Updates ohne Stress</h3><p>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>

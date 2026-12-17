@@ -9,4 +9,10 @@
 <url><loc>https://noxsecure.com/blog/mfa-microsoft-365-google-workspace/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/mfa-microsoft-365-google-workspace.jpg</image:loc><image:title>MFA für KMU: Microsoft 365 und Google absichern</image:title></image:image></url>
 <url><loc>https://noxsecure.com/blog/offene-ports-vergessene-subdomains/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/offene-ports-vergessene-subdomains.jpg</image:loc><image:title>Offene Ports und vergessene Subdomains finden</image:title></image:image></url>
 <url><loc>https://noxsecure.com/blog/sicherheits-rating-blick-von-aussen/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/sicherheits-rating-blick-von-aussen.jpg</image:loc><image:title>Sicherheits-Rating: Was der Blick von aussen zeigt</image:title></image:image></url>
+<url><loc>https://noxsecure.com/pruefen/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/pruefen/dmarc/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/pruefen/spf/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/pruefen/dkim/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/pruefen/ssl/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/pruefen/header/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

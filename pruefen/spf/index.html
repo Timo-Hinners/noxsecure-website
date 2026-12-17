@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPF-Check: SPF-Eintrag prüfen und Fehler finden | Nox Security</title>
+<meta name="description" content="SPF-Eintrag kostenlos prüfen: Abschluss mit -all oder ~all, Anzahl DNS-Abfragen (Limit 10), doppelte Einträge und veraltete Mechanismen.">
+<link rel="canonical" href="https://noxsecure.com/pruefen/spf/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SPF-Check: SPF-Eintrag prüfen und Fehler finden | Nox Security">
+<meta property="og:description" content="SPF-Eintrag kostenlos prüfen: Abschluss mit -all oder ~all, Anzahl DNS-Abfragen (Limit 10), doppelte Einträge und veraltete Mechanismen.">
+<meta property="og:url" content="https://noxsecure.com/pruefen/spf/">
+<meta property="og:image" content="https://noxsecure.com/img/laptop.jpg">
+<meta property="og:image:alt" content="SPF-Check: SPF-Eintrag prüfen und Fehler finden | Nox Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPF-Check: SPF-Eintrag prüfen und Fehler finden | Nox Security">
+<meta name="twitter:description" content="SPF-Eintrag kostenlos prüfen: Abschluss mit -all oder ~all, Anzahl DNS-Abfragen (Limit 10), doppelte Einträge und veraltete Mechanismen.">
+<meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=c7af33d648">
+<script src="/pruefen/pruefen.js?v=905f6d2b68" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SPF-Check von Nox Security","url":"https://noxsecure.com/pruefen/spf/","description":"SPF-Eintrag kostenlos prüfen: Abschluss mit -all oder ~all, Anzahl DNS-Abfragen (Limit 10), doppelte Einträge und veraltete Mechanismen.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was bedeutet SPF?","acceptedAnswer":{"@type":"Answer","text":"SPF steht für Sender Policy Framework. Es ist ein DNS-Eintrag, der festlegt, welche Server E-Mails im Namen Ihrer Domain verschicken dürfen."}},{"@type":"Question","name":"Was ist besser: -all oder ~all?","acceptedAnswer":{"@type":"Answer","text":"-all ist strenger und lehnt fremde Server klar ab. ~all markiert sie nur. Stellen Sie auf -all um, sobald alle eigenen Absender im Eintrag stehen. Zusammen mit DMARC p=reject ist auch ~all meist ausreichend."}},{"@type":"Question","name":"Was passiert bei mehr als 10 DNS-Abfragen?","acceptedAnswer":{"@type":"Answer","text":"Der SPF-Eintrag wird ungültig (permerror). Empfänger können Ihre E-Mails dann als nicht geprüft oder verdächtig einstufen."}},{"@type":"Question","name":"Darf ich zwei SPF-Einträge haben?","acceptedAnswer":{"@type":"Answer","text":"Nein. Eine Domain darf genau einen TXT-Eintrag haben, der mit v=spf1 beginnt. Mehrere Einträge machen SPF ungültig."}},{"@type":"Question","name":"Wie lange dauert eine Änderung?","acceptedAnswer":{"@type":"Answer","text":"Meist wenige Minuten, je nach Gültigkeitsdauer (TTL) des Eintrags bis zu einem Tag."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Gratis prüfen","item":"https://noxsecure.com/pruefen/"},{"@type":"ListItem","position":3,"name":"SPF-Check","item":"https://noxsecure.com/pruefen/spf/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog pz">
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>SPF-Check</span></div>
+<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>SPF-Check</h1><p>Prüft, ob Ihr SPF-Eintrag gültig und streng genug ist: der Abschluss mit all, das Limit von 10 DNS-Abfragen, doppelte Einträge und veraltete Mechanismen.</p>
+<form class="pf" data-tool="spf" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-tools" novalidate>
+<label class="pf-l" for="pf-d">Domain</label>
+<div class="pf-row"><input id="pf-d" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"><button class="btn btn--p" type="submit">Jetzt prüfen</button></div>
+<p class="pf-n">Kostenlos, ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist.</p>
+</form>
+<div class="pr" id="pr" aria-live="polite" hidden></div>
+</section>
+<div class="pbody">
+<article class="bprose">
+<h2>Wozu SPF da ist</h2>
+<p>Mit SPF (Sender Policy Framework) veröffentlichen Sie eine Liste der Server, die E-Mails im Namen Ihrer Domain verschicken dürfen. Ein empfangender Mailserver schaut beim Eingang nach: Kommt diese E-Mail von einem Server auf der Liste? Wenn nicht, ist sie verdächtig.</p>
+<p>SPF ist ein einzelner TXT-Eintrag direkt auf Ihrer Domain. Er beginnt immer mit <code>v=spf1</code>, nennt dann die erlaubten Absender und endet mit einer Regel für alle anderen.</p>
+
+<h2>Wie ein SPF-Eintrag aufgebaut ist</h2>
+<p>Ein typischer Eintrag für eine Firma mit Microsoft 365 und einem Newsletter-Dienst sieht so aus:</p>
+<pre><code>v=spf1 include:spf.protection.outlook.com include:_spf.newsletter-anbieter.example -all</code></pre>
+<ul>
+<li><b>include:</b> übernimmt die Liste eines Anbieters. Jeder Dienst, der in Ihrem Namen sendet, braucht einen solchen Verweis.</li>
+<li><b>a</b> und <b>mx</b> erlauben die Server hinter Ihrer Website oder Ihren Mailservern.</li>
+<li><b>ip4:</b> und <b>ip6:</b> erlauben einzelne Adressen, etwa einen eigenen Server.</li>
+<li><b>-all</b> am Schluss heisst: Alle anderen sind nicht erlaubt.</li>
+</ul>
+
+<h2>-all, ~all, ?all oder +all?</h2>
+<ul>
+<li><b>-all</b> (Fail): Fremde Server werden klar abgelehnt. Das ist das Ziel.</li>
+<li><b>~all</b> (Softfail): Fremde Server werden nur markiert. Zusammen mit einer strengen DMARC-Richtlinie ist das in der Praxis oft ausreichend, für sich allein aber schwach.</li>
+<li><b>?all</b> (Neutral): SPF macht keine Aussage. Kaum besser als kein Eintrag.</li>
+<li><b>+all</b>: Jeder Server der Welt darf in Ihrem Namen senden. Ein schwerer Fehler, der sofort behoben werden sollte.</li>
+</ul>
+
+<h2>Das Limit von 10 DNS-Abfragen</h2>
+<p>Damit SPF-Prüfungen schnell bleiben, darf ein Eintrag höchstens 10 weitere DNS-Abfragen auslösen. Jedes include, a, mx, exists und redirect zählt, und zwar inklusive der Einträge, auf die ein include seinerseits verweist. Wer mehrere Dienste nutzt (Microsoft 365, ein CRM, ein Newsletter-Tool, ein Ticketsystem), überschreitet das Limit schnell. Dann ist der ganze SPF-Eintrag ungültig, und Empfänger behandeln ihn als Fehler.</p>
+<p>Der Check zählt alle Abfragen über alle Ebenen. Liegen Sie bei 9 oder 10, wird es knapp: Ein weiterer Dienst genügt, und SPF bricht. Abhilfe schaffen das Entfernen nicht mehr genutzter Dienste oder das Versenden einzelner Dienste über eine eigene Subdomain.</p>
+
+<h2>Häufige Fehler</h2>
+<ul>
+<li><b>Zwei SPF-Einträge</b>: Erlaubt ist genau einer. Bei zwei Einträgen schlägt SPF fehl. Alle Angaben gehören in einen Eintrag.</li>
+<li><b>Vergessene Dienste</b>: Rechnungen aus der Buchhaltung, Formulare der Website oder der Online-Shop senden oft auch in Ihrem Namen.</li>
+<li><b>ptr</b>: veraltet, langsam und von manchen Empfängern ignoriert.</li>
+<li><b>Verweise ins Leere</b>: Ein include auf einen Dienst, den es nicht mehr gibt, kostet Abfragen und kann Fehler auslösen.</li>
+</ul>
+<p>SPF allein schützt nicht die Absenderadresse, die Ihre Kunden im Mailprogramm sehen. Dafür braucht es zusätzlich <a href="/pruefen/dmarc/">DMARC</a>.</p>
+<h2>Häufige Fragen</h2>
+<div class="pzfaq"><details><summary>Was bedeutet SPF?</summary><p>SPF steht für Sender Policy Framework. Es ist ein DNS-Eintrag, der festlegt, welche Server E-Mails im Namen Ihrer Domain verschicken dürfen.</p></details><details><summary>Was ist besser: -all oder ~all?</summary><p>-all ist strenger und lehnt fremde Server klar ab. ~all markiert sie nur. Stellen Sie auf -all um, sobald alle eigenen Absender im Eintrag stehen. Zusammen mit DMARC p=reject ist auch ~all meist ausreichend.</p></details><details><summary>Was passiert bei mehr als 10 DNS-Abfragen?</summary><p>Der SPF-Eintrag wird ungültig (permerror). Empfänger können Ihre E-Mails dann als nicht geprüft oder verdächtig einstufen.</p></details><details><summary>Darf ich zwei SPF-Einträge haben?</summary><p>Nein. Eine Domain darf genau einen TXT-Eintrag haben, der mit v=spf1 beginnt. Mehrere Einträge machen SPF ungültig.</p></details><details><summary>Wie lange dauert eine Änderung?</summary><p>Meist wenige Minuten, je nach Gültigkeitsdauer (TTL) des Eintrags bis zu einem Tag.</p></details></div>
+</article>
+<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/dmarc/">DMARC-Check<span>Schutz vor gefälschten Absendern</span></a><a href="/pruefen/dkim/">DKIM-Check<span>Signatur ausgehender E-Mails</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a><a href="/pruefen/header/">Header-Check<span>Schutz im Browser der Besucher</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Alles auf einmal prüfen</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS in einem Durchgang und gibt eine Gesamtnote von A bis F. Den vollständigen Bericht erhalten Sie per E-Mail.</p></div><a class="btn" href="/#check">Schnell-Check starten</a></section>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>

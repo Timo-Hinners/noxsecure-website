@@ -3,7 +3,7 @@
 //   node tools/blog/build.mjs                 → reads Supabase, writes into the repo root
 //   OUT_DIR=/tmp/x BLOG_FIXTURE=posts.json node tools/blog/build.mjs   → local test
 // Env: SUPABASE_URL, SUPABASE_KEY (publishable, public), OUT_DIR (default: repo root), BLOG_FIXTURE (optional).
-// Writes: blog/index.html, blog/<slug>/index.html, blog/blog.css, blog/rss.xml, sitemap.xml, robots.txt.
+// Writes: blog/index.html, blog/<slug>/index.html, blog/blog.css, blog/rss.xml, pruefen/** (free checks), sitemap.xml, robots.txt.
 // The blog/ folder is rebuilt completely, so paused or deleted posts disappear.
 import { readFile, writeFile, mkdir, rm, copyFile, access } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { renderMarkdown, slugify } from "./md.mjs";
 import { createHash } from "node:crypto";
 import { indexPage, postPage, rss, sitemap, robots, setChrome } from "./template.mjs";
+import { buildTools } from "../pruefen/render.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(process.env.OUT_DIR || join(here, "..", ".."));
@@ -100,9 +101,10 @@ async function main() {
     await writeFile(join(blogDir, p.slug, "index.html"), postPage(p, p.rendered, related(p, posts)));
   }
   await writeFile(join(blogDir, "rss.xml"), rss(posts));
-  await writeFile(join(OUT, "sitemap.xml"), sitemap(posts));
+  const toolUrls = await buildTools(OUT, posts);   // /pruefen/: the free single checks, rebuilt with the blog so they link the newest articles
+  await writeFile(join(OUT, "sitemap.xml"), sitemap(posts, toolUrls));
   await writeFile(join(OUT, "robots.txt"), robots());
-  console.log(`Blog gebaut: ${posts.length} Artikel → ${blogDir}`);
+  console.log(`Blog gebaut: ${posts.length} Artikel → ${blogDir}; Prüfseiten: ${toolUrls.length}`);
 }
 
 main().catch((e) => { console.error(e.message || e); process.exit(1); });

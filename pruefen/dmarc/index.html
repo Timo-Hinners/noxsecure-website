@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMARC-Check: DMARC-Eintrag kostenlos prüfen | Nox Security</title>
+<meta name="description" content="Prüfen Sie kostenlos den DMARC-Eintrag Ihrer Domain: Richtlinie, Berichte, Subdomains. Mit Note und einem konkreten Vorschlag für den nächsten Schritt.">
+<link rel="canonical" href="https://noxsecure.com/pruefen/dmarc/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DMARC-Check: DMARC-Eintrag kostenlos prüfen | Nox Security">
+<meta property="og:description" content="Prüfen Sie kostenlos den DMARC-Eintrag Ihrer Domain: Richtlinie, Berichte, Subdomains. Mit Note und einem konkreten Vorschlag für den nächsten Schritt.">
+<meta property="og:url" content="https://noxsecure.com/pruefen/dmarc/">
+<meta property="og:image" content="https://noxsecure.com/img/laptop.jpg">
+<meta property="og:image:alt" content="DMARC-Check: DMARC-Eintrag kostenlos prüfen | Nox Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DMARC-Check: DMARC-Eintrag kostenlos prüfen | Nox Security">
+<meta name="twitter:description" content="Prüfen Sie kostenlos den DMARC-Eintrag Ihrer Domain: Richtlinie, Berichte, Subdomains. Mit Note und einem konkreten Vorschlag für den nächsten Schritt.">
+<meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=c7af33d648">
+<script src="/pruefen/pruefen.js?v=905f6d2b68" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DMARC-Check von Nox Security","url":"https://noxsecure.com/pruefen/dmarc/","description":"Prüfen Sie kostenlos den DMARC-Eintrag Ihrer Domain: Richtlinie, Berichte, Subdomains. Mit Note und einem konkreten Vorschlag für den nächsten Schritt.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was ist DMARC einfach erklärt?","acceptedAnswer":{"@type":"Answer","text":"DMARC ist ein DNS-Eintrag, der empfangenden Mailservern sagt, was mit E-Mails passieren soll, die vorgeben, von Ihrer Domain zu kommen, aber die Prüfung mit SPF und DKIM nicht bestehen: zustellen, in den Spam legen oder ablehnen."}},{"@type":"Question","name":"Reicht p=none?","acceptedAnswer":{"@type":"Answer","text":"Nein. p=none beobachtet nur und hält keine Fälschung auf. Es ist der richtige Start, aber nach einigen Wochen sollte die Richtlinie auf quarantine und später auf reject wechseln."}},{"@type":"Question","name":"Kann DMARC meine eigenen E-Mails blockieren?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn ein Dienst in Ihrem Namen sendet, der weder in SPF steht noch mit DKIM signiert. Deshalb zuerst mit p=none und Berichten starten und erst verschärfen, wenn alle eigenen Absender sauber durchkommen."}},{"@type":"Question","name":"Brauche ich DMARC, wenn ich SPF habe?","acceptedAnswer":{"@type":"Answer","text":"Ja. SPF allein prüft nicht die Adresse, die der Empfänger sieht, und gibt keine Anweisung für Fälschungen. Erst DMARC verbindet SPF und DKIM mit der sichtbaren Absenderadresse."}},{"@type":"Question","name":"Ist der Check kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Er liest nur den öffentlichen DNS-Eintrag Ihrer Domain. Es braucht kein Konto und keine Installation."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Gratis prüfen","item":"https://noxsecure.com/pruefen/"},{"@type":"ListItem","position":3,"name":"DMARC-Check","item":"https://noxsecure.com/pruefen/dmarc/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog pz">
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>DMARC-Check</span></div>
+<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>DMARC-Check</h1><p>Zeigt, ob Ihre Domain gegen gefälschte Absender geschützt ist: Richtlinie, Anteil, Subdomains und Berichte. Mit Note und einem fertigen Vorschlag für Ihren DNS-Eintrag.</p>
+<form class="pf" data-tool="dmarc" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-tools" novalidate>
+<label class="pf-l" for="pf-d">Domain</label>
+<div class="pf-row"><input id="pf-d" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"><button class="btn btn--p" type="submit">Jetzt prüfen</button></div>
+<p class="pf-n">Kostenlos, ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist.</p>
+</form>
+<div class="pr" id="pr" aria-live="polite" hidden></div>
+</section>
+<div class="pbody">
+<article class="bprose">
+<h2>Was DMARC macht</h2>
+<p>Jede E-Mail trägt eine Absenderadresse, und die lässt sich so leicht ändern wie die Absenderzeile auf einem Briefumschlag. Betrüger nutzen das: Eine Rechnung von «buchhaltung@ihre-firma.ch», die gar nicht von Ihnen stammt, wirkt für Kunden und Lieferanten echt. DMARC ist der DNS-Eintrag, mit dem Sie empfangenden Mailservern sagen, wie sie mit solchen Fälschungen umgehen sollen.</p>
+<p>DMARC baut auf zwei anderen Verfahren auf. <a href="/pruefen/spf/">SPF</a> legt fest, welche Server im Namen Ihrer Domain senden dürfen. <a href="/pruefen/dkim/">DKIM</a> signiert ausgehende E-Mails mit einem Schlüssel. DMARC verbindet beides mit der sichtbaren Absenderadresse und gibt eine klare Anweisung, falls eine E-Mail die Prüfung nicht besteht.</p>
+
+<h2>Die drei Richtlinien</h2>
+<ul>
+<li><b>p=none</b>: nur beobachten. Gefälschte E-Mails werden normal zugestellt, Sie erhalten aber Berichte. Gut für den Einstieg, schützt aber nicht.</li>
+<li><b>p=quarantine</b>: Was die Prüfung nicht besteht, landet im Spam-Ordner. Ein grosser Schritt, den die meisten Firmen ohne Probleme gehen können.</li>
+<li><b>p=reject</b>: Fälschungen werden abgelehnt und kommen gar nicht erst an. Das ist das Ziel.</li>
+</ul>
+<p>Grosse Anbieter wie Google und Yahoo verlangen seit 2024 von Massenversendern einen DMARC-Eintrag. Auch für kleinere Firmen verbessert er die Zustellbarkeit: E-Mails von Domains mit sauberem DMARC landen seltener im Spam.</p>
+
+<h2>Was der Check prüft</h2>
+<ul>
+<li><b>Vorhanden und eindeutig</b>: Unter _dmarc.ihre-domain gibt es genau einen gültigen Eintrag. Zwei Einträge machen DMARC wirkungslos.</li>
+<li><b>Richtlinie</b>: none, quarantine oder reject.</li>
+<li><b>Anteil (pct)</b>: Gilt die Richtlinie für alle E-Mails oder nur für einen Teil?</li>
+<li><b>Subdomains (sp)</b>: Eine strenge Hauptrichtlinie nützt wenig, wenn Subdomains wie rechnung.ihre-domain frei fälschbar bleiben.</li>
+<li><b>Berichte (rua)</b>: Ohne Sammelberichte sehen Sie nicht, wer in Ihrem Namen sendet, weder Betrüger noch vergessene eigene Dienste.</li>
+</ul>
+
+<h2>So führen Sie DMARC ohne Risiko ein</h2>
+<p>Der häufigste Fehler ist, sofort auf reject zu stellen. Dann landen plötzlich auch echte E-Mails im Nichts, etwa Rechnungen aus der Buchhaltungssoftware oder Newsletter eines externen Dienstes, die nicht im SPF stehen. Besser in drei Schritten:</p>
+<ol>
+<li><b>Beobachten (zwei bis vier Wochen)</b>: p=none mit rua-Adresse. Die Berichte zeigen alle Dienste, die in Ihrem Namen senden.</li>
+<li><b>Lücken schliessen</b>: Jeden legitimen Absender in SPF aufnehmen oder DKIM dafür einschalten.</li>
+<li><b>Verschärfen</b>: erst p=quarantine, nach einigen ruhigen Wochen p=reject.</li>
+</ol>
+<p>Die Berichte kommen als XML-Dateien. Lesbar werden sie mit einem DMARC-Auswertungsdienst. Für eine kleine Firma reicht meist ein kostenloser Tarif.</p>
+
+<h2>Wo trage ich DMARC ein?</h2>
+<p>DMARC ist ein TXT-Eintrag im DNS Ihrer Domain, Name <code>_dmarc</code>. Sie setzen ihn dort, wo Ihre DNS-Einträge verwaltet werden: beim Domainanbieter (zum Beispiel Hostpoint, Infomaniak, Cyon, Strato oder IONOS), bei Cloudflare oder bei Ihrer IT. Änderungen gelten meist innert Minuten, spätestens nach einem Tag.</p>
+<p>Der Vorschlag im Ergebnis oben ist ein Ausgangspunkt. Ersetzen Sie die Berichtsadresse durch ein Postfach, das tatsächlich gelesen wird, oder durch die Adresse Ihres Auswertungsdienstes.</p>
+<h2>Häufige Fragen</h2>
+<div class="pzfaq"><details><summary>Was ist DMARC einfach erklärt?</summary><p>DMARC ist ein DNS-Eintrag, der empfangenden Mailservern sagt, was mit E-Mails passieren soll, die vorgeben, von Ihrer Domain zu kommen, aber die Prüfung mit SPF und DKIM nicht bestehen: zustellen, in den Spam legen oder ablehnen.</p></details><details><summary>Reicht p=none?</summary><p>Nein. p=none beobachtet nur und hält keine Fälschung auf. Es ist der richtige Start, aber nach einigen Wochen sollte die Richtlinie auf quarantine und später auf reject wechseln.</p></details><details><summary>Kann DMARC meine eigenen E-Mails blockieren?</summary><p>Ja, wenn ein Dienst in Ihrem Namen sendet, der weder in SPF steht noch mit DKIM signiert. Deshalb zuerst mit p=none und Berichten starten und erst verschärfen, wenn alle eigenen Absender sauber durchkommen.</p></details><details><summary>Brauche ich DMARC, wenn ich SPF habe?</summary><p>Ja. SPF allein prüft nicht die Adresse, die der Empfänger sieht, und gibt keine Anweisung für Fälschungen. Erst DMARC verbindet SPF und DKIM mit der sichtbaren Absenderadresse.</p></details><details><summary>Ist der Check kostenlos?</summary><p>Ja. Er liest nur den öffentlichen DNS-Eintrag Ihrer Domain. Es braucht kein Konto und keine Installation.</p></details></div>
+</article>
+<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/spf/">SPF-Check<span>Welche Server senden dürfen</span></a><a href="/pruefen/dkim/">DKIM-Check<span>Signatur ausgehender E-Mails</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a><a href="/pruefen/header/">Header-Check<span>Schutz im Browser der Besucher</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Alles auf einmal prüfen</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS in einem Durchgang und gibt eine Gesamtnote von A bis F. Den vollständigen Bericht erhalten Sie per E-Mail.</p></div><a class="btn" href="/#check">Schnell-Check starten</a></section>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>

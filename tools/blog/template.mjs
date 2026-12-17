@@ -173,13 +173,14 @@ ${items}
 `;
 }
 
-export function sitemap(posts) {
+export function sitemap(posts, extra = []) {
   const day = (iso) => new Date(iso).toISOString().slice(0, 10);
   const latest = posts[0] ? day(posts[0].updated_at && new Date(posts[0].updated_at) > new Date(posts[0].publish_at) ? posts[0].updated_at : posts[0].publish_at) : null;
   const urls = [
     { loc: `${SITE}/`, freq: "weekly", prio: "1.0" },
     { loc: `${SITE}/blog/`, freq: "daily", prio: "0.8", mod: latest },
     ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, freq: "monthly", prio: "0.7", mod: day(p.updated_at && new Date(p.updated_at) > new Date(p.publish_at) ? p.updated_at : p.publish_at), img: absUrl(p.image_url), imgTitle: p.title })),
+    ...extra,   // other static pages built alongside the blog (the free checks under /pruefen/): {loc, freq, prio, mod?}
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -194,3 +195,6 @@ Disallow: /team/
 
 Sitemap: ${SITE}/sitemap.xml
 `;
+
+/** shared page parts for other static pages built alongside the blog (the free checks under /pruefen/) */
+export { head as pageHead, header as pageHeader, footer as pageFooter, ldJson, absUrl, PUBLISHER };

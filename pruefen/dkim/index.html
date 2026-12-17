@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DKIM-Check: DKIM-Schlüssel und Selektor prüfen | Nox Security</title>
+<meta name="description" content="DKIM kostenlos prüfen: Sucht unter gängigen Selektoren nach Ihrem DKIM-Schlüssel und zeigt Schlüsseltyp und Länge. Eigener Selektor möglich.">
+<link rel="canonical" href="https://noxsecure.com/pruefen/dkim/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DKIM-Check: DKIM-Schlüssel und Selektor prüfen | Nox Security">
+<meta property="og:description" content="DKIM kostenlos prüfen: Sucht unter gängigen Selektoren nach Ihrem DKIM-Schlüssel und zeigt Schlüsseltyp und Länge. Eigener Selektor möglich.">
+<meta property="og:url" content="https://noxsecure.com/pruefen/dkim/">
+<meta property="og:image" content="https://noxsecure.com/img/laptop.jpg">
+<meta property="og:image:alt" content="DKIM-Check: DKIM-Schlüssel und Selektor prüfen | Nox Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DKIM-Check: DKIM-Schlüssel und Selektor prüfen | Nox Security">
+<meta name="twitter:description" content="DKIM kostenlos prüfen: Sucht unter gängigen Selektoren nach Ihrem DKIM-Schlüssel und zeigt Schlüsseltyp und Länge. Eigener Selektor möglich.">
+<meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=c7af33d648">
+<script src="/pruefen/pruefen.js?v=905f6d2b68" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DKIM-Check von Nox Security","url":"https://noxsecure.com/pruefen/dkim/","description":"DKIM kostenlos prüfen: Sucht unter gängigen Selektoren nach Ihrem DKIM-Schlüssel und zeigt Schlüsseltyp und Länge. Eigener Selektor möglich.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was bedeutet DKIM?","acceptedAnswer":{"@type":"Answer","text":"DKIM steht für DomainKeys Identified Mail. Ausgehende E-Mails werden digital signiert, und Empfänger prüfen die Signatur mit dem öffentlichen Schlüssel aus Ihrem DNS."}},{"@type":"Question","name":"Warum findet der Check meinen DKIM-Schlüssel nicht?","acceptedAnswer":{"@type":"Answer","text":"Weil Selektoren nicht öffentlich auflistbar sind. Der Check probiert gängige Namen. Nutzt Ihr Anbieter einen eigenen Namen, finden Sie ihn in den Kopfzeilen einer gesendeten E-Mail nach s= und können ihn oben eintragen."}},{"@type":"Question","name":"Reichen 1024 Bit?","acceptedAnswer":{"@type":"Answer","text":"Nicht mehr. 1024-Bit-RSA gilt als veraltet. Stellen Sie bei Ihrem Anbieter auf 2048 Bit um."}},{"@type":"Question","name":"Brauche ich DKIM, wenn ich SPF habe?","acceptedAnswer":{"@type":"Answer","text":"Ja. SPF bricht bei Weiterleitungen, DKIM nicht. Für eine strenge DMARC-Richtlinie ist DKIM deshalb sehr wichtig."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Gratis prüfen","item":"https://noxsecure.com/pruefen/"},{"@type":"ListItem","position":3,"name":"DKIM-Check","item":"https://noxsecure.com/pruefen/dkim/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog pz">
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>DKIM-Check</span></div>
+<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>DKIM-Check</h1><p>Sucht den öffentlichen DKIM-Schlüssel Ihrer Domain unter gängigen Selektoren oder unter Ihrem eigenen und bewertet Typ und Schlüssellänge.</p>
+<form class="pf" data-tool="dkim" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-tools" novalidate>
+<label class="pf-l" for="pf-d">Domain</label>
+<div class="pf-row"><input id="pf-d" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"><input name="selector" type="text" autocapitalize="off" spellcheck="false" placeholder="Selektor (optional)" maxlength="63" aria-label="DKIM-Selektor, optional"><button class="btn btn--p" type="submit">Jetzt prüfen</button></div>
+<p class="pf-n">Kostenlos, ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist.</p>
+</form>
+<div class="pr" id="pr" aria-live="polite" hidden></div>
+</section>
+<div class="pbody">
+<article class="bprose">
+<h2>Was DKIM ist</h2>
+<p>DKIM (DomainKeys Identified Mail) versieht jede ausgehende E-Mail mit einer digitalen Signatur. Ihr Mailanbieter signiert die E-Mail mit einem geheimen Schlüssel, und der passende öffentliche Schlüssel steht im DNS Ihrer Domain. Der Empfänger rechnet nach: Passt die Signatur, stammt die E-Mail wirklich von Ihrem Mailsystem und wurde unterwegs nicht verändert.</p>
+<p>Anders als <a href="/pruefen/spf/">SPF</a> übersteht DKIM auch Weiterleitungen. Für <a href="/pruefen/dmarc/">DMARC</a> ist DKIM deshalb oft der verlässlichere der beiden Bausteine.</p>
+
+<h2>Was ist ein Selektor?</h2>
+<p>Eine Domain kann mehrere DKIM-Schlüssel haben, etwa einen für Microsoft 365 und einen für den Newsletter-Dienst. Jeder Schlüssel hat einen Namen, den Selektor. Der Schlüssel liegt im DNS unter <code>selektor._domainkey.ihre-domain</code>.</p>
+<p>Selektoren sind nicht öffentlich aufgelistet. Der Check probiert deshalb die gängigen Namen grosser Anbieter durch (zum Beispiel selector1 und selector2 bei Microsoft, google bei Google Workspace, k1 bei Mailchimp). Viele Anbieter nutzen aber eigene Namen. Wird nichts gefunden, heisst das nicht sicher, dass DKIM fehlt.</p>
+
+<h2>So finden Sie Ihren Selektor</h2>
+<ol>
+<li>Senden Sie sich selbst eine E-Mail von Ihrer Firmenadresse an ein anderes Postfach.</li>
+<li>Öffnen Sie dort die Originalnachricht oder die Kopfzeilen (in Gmail: «Original anzeigen», in Outlook: «Nachrichtenquelle anzeigen»).</li>
+<li>Suchen Sie die Zeile <code>DKIM-Signature</code>. Der Wert nach <code>s=</code> ist der Selektor, der nach <code>d=</code> die signierende Domain.</li>
+</ol>
+<p>Tragen Sie den Selektor oben ein und prüfen Sie erneut.</p>
+
+<h2>Was der Check bewertet</h2>
+<ul>
+<li><b>Schlüssel vorhanden</b>: Es gibt unter dem Selektor einen veröffentlichten Schlüssel.</li>
+<li><b>Schlüsseltyp</b>: RSA ist Standard, Ed25519 ist moderner und kürzer.</li>
+<li><b>Schlüssellänge</b>: RSA mit 2048 Bit gilt heute als Standard. 1024 Bit ist veraltet und sollte ersetzt werden. Kürzere Schlüssel lassen sich mit vertretbarem Aufwand brechen.</li>
+<li><b>Widerrufen</b>: Ein leerer Schlüssel (p=) bedeutet, dass der Selektor zurückgezogen wurde. Das ist normal nach einem Schlüsselwechsel, solange ein neuer Selektor aktiv ist.</li>
+</ul>
+
+<h2>DKIM einrichten</h2>
+<p>In Microsoft 365 und Google Workspace schalten Sie DKIM in der Verwaltungsoberfläche ein. Der Anbieter zeigt Ihnen ein oder zwei DNS-Einträge (meist CNAME oder TXT), die Sie beim Domainanbieter hinterlegen. Danach aktivieren Sie das Signieren. Für jeden weiteren Dienst, der in Ihrem Namen sendet, wiederholen Sie das. Fast alle Newsletter-, CRM- und Buchhaltungsdienste bieten eine solche Einrichtung an.</p>
+<p>Wechseln Sie Schlüssel regelmässig, etwa einmal im Jahr. Viele Anbieter erledigen das automatisch über zwei abwechselnde Selektoren.</p>
+
+<h2>DKIM, SPF und DMARC zusammen</h2>
+<p>Keiner der drei Einträge schützt allein. SPF sagt, welche Server senden dürfen, DKIM beweist, dass eine E-Mail unverändert von Ihrem System stammt, und DMARC entscheidet, was mit E-Mails geschieht, die beides nicht bestehen. Erst zusammen machen sie es Betrügern schwer, mit Ihrer Absenderadresse zu arbeiten. Prüfen Sie deshalb auch <a href="/pruefen/spf/">SPF</a> und <a href="/pruefen/dmarc/">DMARC</a>, oder alles auf einmal mit dem <a href="/#check">Schnell-Check</a>.</p>
+<h2>Häufige Fragen</h2>
+<div class="pzfaq"><details><summary>Was bedeutet DKIM?</summary><p>DKIM steht für DomainKeys Identified Mail. Ausgehende E-Mails werden digital signiert, und Empfänger prüfen die Signatur mit dem öffentlichen Schlüssel aus Ihrem DNS.</p></details><details><summary>Warum findet der Check meinen DKIM-Schlüssel nicht?</summary><p>Weil Selektoren nicht öffentlich auflistbar sind. Der Check probiert gängige Namen. Nutzt Ihr Anbieter einen eigenen Namen, finden Sie ihn in den Kopfzeilen einer gesendeten E-Mail nach s= und können ihn oben eintragen.</p></details><details><summary>Reichen 1024 Bit?</summary><p>Nicht mehr. 1024-Bit-RSA gilt als veraltet. Stellen Sie bei Ihrem Anbieter auf 2048 Bit um.</p></details><details><summary>Brauche ich DKIM, wenn ich SPF habe?</summary><p>Ja. SPF bricht bei Weiterleitungen, DKIM nicht. Für eine strenge DMARC-Richtlinie ist DKIM deshalb sehr wichtig.</p></details></div>
+</article>
+<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/dmarc/">DMARC-Check<span>Schutz vor gefälschten Absendern</span></a><a href="/pruefen/spf/">SPF-Check<span>Welche Server senden dürfen</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a><a href="/pruefen/header/">Header-Check<span>Schutz im Browser der Besucher</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Alles auf einmal prüfen</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS in einem Durchgang und gibt eine Gesamtnote von A bis F. Den vollständigen Bericht erhalten Sie per E-Mail.</p></div><a class="btn" href="/#check">Schnell-Check starten</a></section>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>
