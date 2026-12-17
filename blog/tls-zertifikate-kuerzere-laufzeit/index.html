@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLS-Zertifikate laufen kürzer: So bleiben Sie bereit | Nox Security</title>
+<meta name="description" content="TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.">
+<link rel="canonical" href="https://noxsecure.com/blog/tls-zertifikate-kuerzere-laufzeit/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TLS-Zertifikate laufen kürzer: So bleiben Sie bereit | Nox Security">
+<meta property="og:description" content="TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.">
+<meta property="og:url" content="https://noxsecure.com/blog/tls-zertifikate-kuerzere-laufzeit/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/tls-zertifikate-kuerzere-laufzeit.jpg">
+<meta property="og:image:alt" content="Altes Vorhängeschloss mit Schlüssel und Sanduhr auf einer hellen Betonfläche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TLS-Zertifikate laufen kürzer: So bleiben Sie bereit | Nox Security">
+<meta name="twitter:description" content="TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/tls-zertifikate-kuerzere-laufzeit.jpg">
+<meta property="article:published_time" content="2026-12-17T06:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T20:26:57.895Z">
+<meta property="article:section" content="Verschlüsselung">
+<meta property="article:tag" content="TLS-Zertifikat Laufzeit">
+<meta property="article:tag" content="SSL-Zertifikat abgelaufen">
+<meta property="article:tag" content="Zertifikat automatisch erneuern">
+<meta property="article:tag" content="47 Tage Zertifikat">
+<meta property="article:tag" content="ACME">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"TLS-Zertifikate laufen kürzer: So bleiben Sie bereit","description":"TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.","image":["https://noxsecure.com/img/blog/tls-zertifikate-kuerzere-laufzeit.jpg"],"datePublished":"2026-12-17T06:30:00.000Z","dateModified":"2026-12-17T06:30:00.000Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/tls-zertifikate-kuerzere-laufzeit/"},"inLanguage":"de-CH","keywords":"TLS-Zertifikat Laufzeit, SSL-Zertifikat abgelaufen, Zertifikat automatisch erneuern, 47 Tage Zertifikat, ACME","articleSection":"Verschlüsselung","wordCount":830}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"TLS-Zertifikate laufen kürzer: So bleiben Sie bereit","item":"https://noxsecure.com/blog/tls-zertifikate-kuerzere-laufzeit/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Verschlüsselung</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">Verschlüsselung</div><h1>TLS-Zertifikate laufen kürzer: So bleiben Sie bereit</h1><p class="blead">TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.</p><div class="meta"><span class="cat">Verschlüsselung</span><i>·</i><time datetime="2026-12-17T06:30:00.000Z">17. Dez. 2026</time><i>·</i><span>4 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/tls-zertifikate-kuerzere-laufzeit.jpg" alt="Altes Vorhängeschloss mit Schlüssel und Sanduhr auf einer hellen Betonfläche" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p>Ein abgelaufenes <strong>TLS-Zertifikat</strong> ist einer der sichtbarsten Fehler, den eine Website haben kann: Browser zeigen eine ganzseitige Warnung, Kunden brechen ab, Formulare funktionieren nicht mehr. Bisher passierte das vielleicht alle ein, zwei Jahre. Doch die Laufzeit von Zertifikaten wird schrittweise kürzer, und wer heute noch von Hand erneuert, wird das bald sehr oft tun müssen. Dieser Beitrag erklärt, was sich ändert und wie Sie vorbereitet sind.</p>
+<h2 id="was-sich-aendert-der-fahrplan-bis-2029">Was sich ändert: der Fahrplan bis 2029</h2>
+<p>Die Regeln für öffentliche Zertifikate legt das CA/Browser Forum fest, ein Gremium aus Zertifizierungsstellen und Browserherstellern. Im April 2025 hat es mit dem Beschluss <a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/" rel="noopener" target="_blank">SC-081v3</a> einen Fahrplan verabschiedet:</p>
+<ul><li><strong>ab 15. März 2026:</strong> höchstens 200 Tage</li><li><strong>ab 15. März 2027:</strong> höchstens 100 Tage</li><li><strong>ab 15. März 2029:</strong> höchstens 47 Tage</li></ul>
+<p>Seit März 2026 gilt also schon die erste Stufe. Zertifikate, die heute ausgestellt werden, laufen spätestens nach gut sechseinhalb Monaten ab. Ab 2029 heisst das: etwa acht Erneuerungen pro Jahr und Zertifikat.</p>
+<h2 id="warum-die-laufzeiten-sinken">Warum die Laufzeiten sinken</h2>
+<p>Ein Zertifikat bestätigt, dass eine Domain einem bestimmten Betreiber gehört. Je länger es gilt, desto länger bleibt eine einmal falsche oder gestohlene Bestätigung gültig. Kurze Laufzeiten begrenzen diesen Schaden und zwingen alle Beteiligten zur Automatisierung, die ohnehin zuverlässiger ist als Erinnerungen im Kalender.</p>
+<h2 id="was-das-fuer-kmu-konkret-bedeutet">Was das für KMU konkret bedeutet</h2>
+<p>Für die meisten kleinen Firmen gibt es zwei Ausgangslagen:</p>
+<p><strong>Ihr Hoster erneuert automatisch.</strong> Viele Hosting-Pakete, Website-Baukästen und CDNs nutzen kostenlose Zertifikate von Let&#39;s Encrypt oder ähnlichen Anbietern und erneuern sie selbst. Dann ändert sich für Sie praktisch nichts. Prüfen sollten Sie es trotzdem einmal, siehe unten.</p>
+<p><strong>Sie haben ein gekauftes Zertifikat, das jemand von Hand einspielt.</strong> Dann wird es aufwendig. Aus einer jährlichen Aufgabe werden bald mehrere pro Jahr, und jede vergessene Erneuerung bedeutet einen Ausfall. Hier lohnt sich der Umstieg auf eine automatische Lösung.</p>
+<p>Zertifikate gibt es übrigens nicht nur auf der Website. Auch Mailserver, VPN-Zugänge, Kundenportale, Webshops und Geräte wie Firewalls oder NAS mit Weboberfläche nutzen sie. Gerade diese Stellen werden bei der Planung gern vergessen.</p>
+<h2 id="so-stellen-sie-auf-automatik-um">So stellen Sie auf Automatik um</h2>
+<p>Das Verfahren dafür heisst <strong>ACME</strong> (Automatic Certificate Management Environment). Ein kleines Programm auf dem Server beantragt das Zertifikat, weist die Kontrolle über die Domain nach und erneuert es rechtzeitig vor Ablauf. Let&#39;s Encrypt funktioniert ausschliesslich so, aber auch viele kommerzielle Anbieter unterstützen ACME inzwischen.</p>
+<p>Ihr Vorgehen:</p>
+<ol><li><strong>Inventar erstellen:</strong> Welche Domains und Subdomains haben ein Zertifikat? Wo ist es installiert? Wer ist zuständig?</li><li><strong>Für jede Stelle klären:</strong> Erneuert sie automatisch? Wenn nicht, kann sie ACME?</li><li><strong>Manuelle Stellen umstellen</strong> oder durch einen Dienst ersetzen, der automatisch erneuert, etwa ein vorgeschaltetes CDN.</li><li><strong>Überwachung einrichten:</strong> Auch Automatik kann scheitern, etwa nach einer DNS-Änderung. Eine Warnung zwei bis drei Wochen vor Ablauf gibt genug Zeit zum Reagieren.</li></ol>
+<h2 id="wie-sie-den-stand-heute-pruefen">Wie Sie den Stand heute prüfen</h2>
+<p>Klicken Sie im Browser auf das Schloss-Symbol neben der Adresse und öffnen Sie die Zertifikatsdetails. Dort sehen Sie Aussteller und Ablaufdatum. Liegt die Gesamtlaufzeit bei etwa 90 Tagen und der Aussteller ist zum Beispiel Let&#39;s Encrypt, ist mit grosser Wahrscheinlichkeit eine Automatik im Spiel.</p>
+<p>Schneller geht es mit dem kostenlosen <a href="https://noxsecure.com/#check">Schnell-Check</a>: Er zeigt Laufzeit, Ablaufdatum und weitere TLS-Einstellungen Ihrer Domain auf einen Blick.</p>
+<h2 id="haeufige-fehler-beim-umstieg">Häufige Fehler beim Umstieg</h2>
+<ul><li><strong>Automatik eingerichtet, aber Zwischenzertifikat fehlt:</strong> Manche Browser zeigen dann trotzdem Fehler. Nach der Umstellung immer mit mehreren Browsern und Geräten testen.</li><li><strong>Erneuerung klappt, aber der Dienst lädt das neue Zertifikat nicht:</strong> Der Webserver muss nach der Erneuerung neu geladen werden. Gute ACME-Programme erledigen das selbst.</li><li><strong>Subdomains vergessen:</strong> Das Hauptzertifikat ist automatisch, <code>shop.</code> oder <code>portal.</code> laufen aber noch über ein altes, manuell eingespieltes Zertifikat.</li><li><strong>Kontaktadresse veraltet:</strong> Hinterlegen Sie beim Zertifikatsanbieter eine Adresse, die gelesen wird. Warnungen vor Problemen kommen dorthin.</li></ul>
+<h2 id="ein-blick-auf-die-zweite-aenderung-nachweise-gelten-kuerzer">Ein Blick auf die zweite Änderung: Nachweise gelten kürzer</h2>
+<p>Der Beschluss verkürzt nicht nur die Laufzeit der Zertifikate, sondern auch, wie lange eine Zertifizierungsstelle einen einmal erbrachten Nachweis über die Domain wiederverwenden darf. Bis 2029 sinkt diese Frist für die Domain-Kontrolle schrittweise auf zehn Tage. Praktisch bedeutet das: Die Prüfung, ob Sie die Domain wirklich kontrollieren, findet fast bei jeder Erneuerung neu statt.</p>
+<p>Für automatische Lösungen ist das kein Problem, denn sie erbringen den Nachweis ohnehin bei jedem Antrag, etwa über einen DNS-Eintrag oder eine Datei auf dem Webserver. Wer dagegen Zertifikate über ein Kundenkonto bei einem Anbieter bestellt und den Nachweis per E-Mail bestätigt, wird diesen Schritt bald sehr oft erledigen müssen. Auch das spricht für den Umstieg.</p>
+<h2 id="wer-im-betrieb-zustaendig-sein-sollte">Wer im Betrieb zuständig sein sollte</h2>
+<p>Zertifikate sind ein klassisches Thema, für das sich niemand zuständig fühlt: Die Website hat der Webdesigner gebaut, das Mailsystem betreut der IT-Partner, die Firewall hat ein Techniker eingerichtet. Halten Sie im Inventar zu jedem Zertifikat fest, wer es betreut und wer bei einer Warnung reagiert. Eine Liste mit fünf Zeilen reicht oft schon.</p>
+<h2 id="fazit">Fazit</h2>
+<p>Kürzere Laufzeiten sind gut für die Sicherheit, aber nur, wenn die Erneuerung automatisch läuft. Erstellen Sie jetzt ein kleines Inventar Ihrer Zertifikate, stellen Sie manuelle Stellen auf ACME um und lassen Sie die Ablaufdaten überwachen. Dann bemerken Ihre Kunden von den neuen Regeln nichts. Wer laufend informiert sein möchte, findet die passende Überwachung in den <a href="https://noxsecure.com/#preise">Preisen</a>.</p>
+<ul class="tags" aria-label="Stichworte"><li>TLS-Zertifikat Laufzeit</li><li>SSL-Zertifikat abgelaufen</li><li>Zertifikat automatisch erneuern</li><li>47 Tage Zertifikat</li><li>ACME</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#was-sich-aendert-der-fahrplan-bis-2029">Was sich ändert: der Fahrplan bis 2029</a></li><li><a href="#warum-die-laufzeiten-sinken">Warum die Laufzeiten sinken</a></li><li><a href="#was-das-fuer-kmu-konkret-bedeutet">Was das für KMU konkret bedeutet</a></li><li><a href="#so-stellen-sie-auf-automatik-um">So stellen Sie auf Automatik um</a></li><li><a href="#wie-sie-den-stand-heute-pruefen">Wie Sie den Stand heute prüfen</a></li><li><a href="#haeufige-fehler-beim-umstieg">Häufige Fehler beim Umstieg</a></li><li><a href="#ein-blick-auf-die-zweite-aenderung-nachweise-gelten-kuerzer">Ein Blick auf die zweite Änderung: Nachweise gelten kürzer</a></li><li><a href="#wer-im-betrieb-zustaendig-sein-sollte">Wer im Betrieb zuständig sein sollte</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/sicherheits-header-kmu-website/" data-cat="website-sicherheit"><div class="bimg"><img src="/img/blog/sicherheits-header-kmu-website.jpg" alt="Eingang eines modernen Bürogebäudes mit Stahltür und Kartenleser neben einer Glasfassade" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-16T06:30:00.000Z">16. Dez. 2026</time></div><h3>Sicherheits-Header: Was jede KMU-Website braucht</h3><p>Sechs HTTP-Sicherheits-Header schützen Ihre Website mit wenig Aufwand. Was sie tun, welche Werte sich bewähren und wie Sie sie ohne Risiko einführen.</p></div></a><a class="card" href="/blog/cyberangriff-kmu-erste-24-stunden/" data-cat="notfall-und-meldepflicht"><div class="bimg"><img src="/img/blog/cyberangriff-kmu-erste-24-stunden.jpg" alt="Besprechungsraum am Abend mit Tisch, Laptop, Telefon, roter Mappe und Notizblock" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Notfall und Meldepflicht</span><i>·</i><time datetime="2026-12-15T20:20:00.000Z">15. Dez. 2026</time></div><h3>Cyberangriff im KMU: Die ersten 24 Stunden</h3><p>Was tun bei einem Cyberangriff? Sofortmassnahmen, Meldepflichten an BACS und EDÖB und ein Notfallplan auf einer Seite für KMU.</p></div></a><a class="card" href="/blog/wordpress-sicher-updates/" data-cat="website-sicherheit"><div class="bimg"><img src="/img/blog/wordpress-sicher-updates.jpg" alt="Holztisch mit zugeklapptem Laptop, Kaffeetasse und Notizbuch mit leeren Kästchen im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Website-Sicherheit</span><i>·</i><time datetime="2026-12-15T20:15:00.000Z">15. Dez. 2026</time></div><h3>WordPress sicher halten: Updates ohne Stress</h3><p>Die meisten WordPress-Lücken stecken in Plugins. Mit dieser Update-Routine halten KMU ihre Website sicher, ohne viel Zeit zu verlieren.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=01e1273823"></script>
+</body>
+</html>

@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Wed, 16 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>TLS-Zertifikate laufen kürzer: So bleiben Sie bereit</title>
+<link>https://noxsecure.com/blog/tls-zertifikate-kuerzere-laufzeit/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/tls-zertifikate-kuerzere-laufzeit/</guid>
+<pubDate>Thu, 17 Dec 2026 06:30:00 GMT</pubDate>
+<description>TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.</description>
+<category>Verschlüsselung</category>
+<enclosure url="https://noxsecure.com/img/blog/tls-zertifikate-kuerzere-laufzeit.jpg" type="image/jpeg" length="0"/>
+</item>
 <item>
 <title>Sicherheits-Header: Was jede KMU-Website braucht</title>
 <link>https://noxsecure.com/blog/sicherheits-header-kmu-website/</link>
