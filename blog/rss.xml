@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>Datenschutzgesetz: Was die KMU-Website erfüllen muss</title>
+<link>https://noxsecure.com/blog/datenschutzgesetz-kmu-website/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/datenschutzgesetz-kmu-website/</guid>
+<pubDate>Fri, 18 Dec 2026 06:30:00 GMT</pubDate>
+<description>Das Schweizer Datenschutzgesetz gilt seit September 2023. Welche Pflichten es für die Website eines KMU bringt und wie Sie diese praktisch umsetzen.</description>
+<category>Datenschutz und Recht</category>
+<enclosure url="https://noxsecure.com/img/blog/datenschutzgesetz-kmu-website.jpg" type="image/jpeg" length="0"/>
+</item>
 <item>
 <title>TLS-Zertifikate laufen kürzer: So bleiben Sie bereit</title>
 <link>https://noxsecure.com/blog/tls-zertifikate-kuerzere-laufzeit/</link>
