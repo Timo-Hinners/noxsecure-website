@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Fri, 18 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>Phishing an den Festtagen: So schützen KMU ihr Team</title>
+<link>https://noxsecure.com/blog/phishing-festtage-kmu/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/phishing-festtage-kmu/</guid>
+<pubDate>Sat, 19 Dec 2026 06:30:00 GMT</pubDate>
+<description>Vor Weihnachten häufen sich gefälschte Paket-, Rechnungs- und Chef-Mails. Woran Ihr Team sie erkennt und welche einfachen Regeln Schaden verhindern.</description>
+<category>Grundlagen</category>
+<enclosure url="https://noxsecure.com/img/blog/phishing-festtage-kmu.jpg" type="image/jpeg" length="0"/>
+</item>
 <item>
 <title>Datenschutzgesetz: Was die KMU-Website erfüllen muss</title>
 <link>https://noxsecure.com/blog/datenschutzgesetz-kmu-website/</link>
