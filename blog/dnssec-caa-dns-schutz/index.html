@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz | Nox Security</title>
+<meta name="description" content="DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.">
+<link rel="canonical" href="https://noxsecure.com/blog/dnssec-caa-dns-schutz/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz | Nox Security">
+<meta property="og:description" content="DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.">
+<meta property="og:url" content="https://noxsecure.com/blog/dnssec-caa-dns-schutz/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/dnssec-caa-dns-schutz.jpg">
+<meta property="og:image:alt" content="Ruhiger Gang in einem Serverraum mit Reihen von Server-Racks und geordneten Kabeln">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz | Nox Security">
+<meta name="twitter:description" content="DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/dnssec-caa-dns-schutz.jpg">
+<meta property="article:published_time" content="2026-12-21T06:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T20:28:33.556Z">
+<meta property="article:section" content="DNS">
+<meta property="article:tag" content="DNSSEC">
+<meta property="article:tag" content="CAA-Eintrag">
+<meta property="article:tag" content="DNS-Sicherheit">
+<meta property="article:tag" content="DNSSEC aktivieren .ch">
+<meta property="article:tag" content="Zertifikat CAA">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz","description":"DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.","image":["https://noxsecure.com/img/blog/dnssec-caa-dns-schutz.jpg"],"datePublished":"2026-12-21T06:30:00.000Z","dateModified":"2026-12-21T06:30:00.000Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/dnssec-caa-dns-schutz/"},"inLanguage":"de-CH","keywords":"DNSSEC, CAA-Eintrag, DNS-Sicherheit, DNSSEC aktivieren .ch, Zertifikat CAA","articleSection":"DNS","wordCount":744}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz","item":"https://noxsecure.com/blog/dnssec-caa-dns-schutz/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>DNS</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">DNS</div><h1>DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz</h1><p class="blead">DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.</p><div class="meta"><span class="cat">DNS</span><i>·</i><time datetime="2026-12-21T06:30:00.000Z">21. Dez. 2026</time><i>·</i><span>4 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/dnssec-caa-dns-schutz.jpg" alt="Ruhiger Gang in einem Serverraum mit Reihen von Server-Racks und geordneten Kabeln" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p>Das DNS ist das Adressbuch des Internets: Es übersetzt <code>ihrefirma.ch</code> in die Adressen Ihrer Server. Wer das Adressbuch fälschen kann, leitet Besucher und Mails unbemerkt um. Zwei Einträge machen das deutlich schwieriger: <strong>DNSSEC</strong> schützt die Antworten des DNS vor Fälschung, <strong>CAA</strong> legt fest, wer überhaupt Zertifikate für Ihre Domain ausstellen darf. Beide sind schnell eingerichtet und kosten in der Regel nichts. Dieser Beitrag erklärt, was sie tun und wie Sie vorgehen.</p>
+<h2 id="warum-das-dns-geschuetzt-werden-muss">Warum das DNS geschützt werden muss</h2>
+<p>Jeder Aufruf Ihrer Website und jede Mail an Ihre Firma beginnt mit einer DNS-Abfrage. Ursprünglich wurde das DNS ohne Schutz gegen Fälschung entworfen. Gelingt es einem Angreifer, eine falsche Antwort unterzuschieben, landen Besucher auf einem nachgebauten Server, ohne dass in der Adresszeile etwas auffällt. Solche Angriffe sind aufwendig, aber nicht theoretisch. Und sie sind schwer zu erkennen, weil auf den ersten Blick alles stimmt.</p>
+<h2 id="dnssec-das-siegel-fuer-dns-antworten">DNSSEC: das Siegel für DNS-Antworten</h2>
+<p>DNSSEC (Domain Name System Security Extensions) versieht die Einträge Ihrer Domain mit digitalen Signaturen. Ein prüfender DNS-Server kann damit feststellen, ob eine Antwort echt ist und unterwegs nicht verändert wurde. Gefälschte Antworten werden verworfen.</p>
+<p>Die Signaturen bauen eine Vertrauenskette auf: von der Wurzel des DNS über die Endung <code>.ch</code> bis zu Ihrer Domain. Die Schweizer Registrierungsstelle SWITCH unterstützt DNSSEC für <code>.ch</code> und <code>.li</code> seit Jahren und erklärt die Grundlagen auf ihrer <a href="https://www.nic.ch/security/dnssec/" rel="noopener" target="_blank">DNSSEC-Seite</a>.</p>
+<p><strong>So richten Sie DNSSEC ein:</strong></p>
+<ol><li><strong>Beim DNS-Anbieter einschalten.</strong> Das ist oft der Hoster oder Domain-Händler. Viele bieten DNSSEC per Klick an und kümmern sich auch um die Schlüssel.</li><li><strong>Den DS-Eintrag an die Registrierungsstelle übermitteln.</strong> Er verbindet Ihre Domain mit der Kette über <code>.ch</code>. Liegen DNS und Domain beim gleichen Anbieter, passiert das meist automatisch.</li><li><strong>Prüfen</strong>, ob die Kette vollständig ist. Der <a href="https://noxsecure.com/#check">Schnell-Check</a> zeigt, ob DNSSEC für Ihre Domain aktiv ist.</li></ol>
+<p><strong>Worauf Sie achten müssen:</strong> Wechseln Sie den DNS-Anbieter, muss DNSSEC sauber übergeben oder vorher abgeschaltet werden. Ein alter DS-Eintrag, der nicht mehr zu den neuen Schlüsseln passt, macht Ihre Domain für prüfende Server unerreichbar. Planen Sie einen Wechsel darum immer mit Ihrem Anbieter.</p>
+<h2 id="caa-wer-zertifikate-ausstellen-darf">CAA: wer Zertifikate ausstellen darf</h2>
+<p>TLS-Zertifikate für Ihre Domain kann grundsätzlich jede öffentliche Zertifizierungsstelle ausstellen, wenn der Antragsteller die Kontrolle über die Domain nachweist. Mit einem <strong>CAA-Eintrag</strong> (Certification Authority Authorization, festgelegt in <a href="https://www.rfc-editor.org/rfc/rfc8659" rel="noopener" target="_blank">RFC 8659</a>) schränken Sie das ein: Nur die genannten Stellen dürfen ausstellen. Zertifizierungsstellen sind seit 2017 verpflichtet, diesen Eintrag vor jeder Ausstellung zu prüfen.</p>
+<p>Ein Beispiel für eine Domain, die nur Zertifikate von Let&#39;s Encrypt nutzt:</p>
+<pre><code>ihrefirma.ch.  CAA 0 issue &quot;letsencrypt.org&quot;
+ihrefirma.ch.  CAA 0 issuewild &quot;;&quot;
+ihrefirma.ch.  CAA 0 iodef &quot;mailto:it@ihrefirma.ch&quot;</code></pre>
+<ul><li><code>issue</code> nennt die erlaubte Zertifizierungsstelle.</li><li><code>issuewild &quot;;&quot;</code> verbietet Wildcard-Zertifikate, wenn Sie keine brauchen.</li><li><code>iodef</code> nennt eine Adresse für Meldungen bei verdächtigen Anträgen.</li></ul>
+<p><strong>So gehen Sie vor:</strong> Schauen Sie zuerst nach, von welchen Stellen Ihre heutigen Zertifikate stammen, für Website, Mailserver, Shop und Kundenportal. Alle diese Stellen müssen im CAA-Eintrag stehen. Vergessen Sie eine, scheitert die nächste Erneuerung.</p>
+<h2 id="was-die-beiden-zusammen-bringen">Was die beiden zusammen bringen</h2>
+<p>DNSSEC und CAA ergänzen sich. DNSSEC stellt sicher, dass die Antworten aus Ihrem DNS echt sind, auch der CAA-Eintrag selbst. CAA verhindert, dass jemand bei einer beliebigen Zertifizierungsstelle ein gültiges Zertifikat für Ihre Domain erhält. Zusammen mit HTTPS und HSTS auf der Website entsteht so eine Kette, die von der Adressauflösung bis zur verschlüsselten Verbindung reicht.</p>
+<h2 id="ein-blick-auf-den-rest-der-dns-zone">Ein Blick auf den Rest der DNS-Zone</h2>
+<p>Wenn Sie DNSSEC und CAA einrichten, lohnt sich gleich ein kurzer Rundgang durch alle Einträge Ihrer Domain. Oft finden sich dort Überreste: Subdomains, die auf längst gekündigte Dienste zeigen, alte Testserver oder Einträge eines früheren Hosters. Zeigt eine Subdomain auf einen Dienst, den Sie nicht mehr nutzen, kann im schlimmsten Fall jemand anderes diesen Dienst übernehmen und unter Ihrer Subdomain Inhalte ausliefern. Entfernen Sie darum alles, was niemand mehr braucht, und notieren Sie bei den übrigen Einträgen kurz, wofür sie da sind.</p>
+<h2 id="haeufige-fragen">Häufige Fragen</h2>
+<p><strong>Macht DNSSEC meine Website langsamer?</strong> Praktisch nicht. Die Antworten werden etwas grösser, das ist im Alltag nicht spürbar.</p>
+<p><strong>Brauche ich CAA, wenn ich nur einen Anbieter nutze?</strong> Gerade dann. Der Eintrag ist eine Zeile und verhindert, dass andere Stellen ausstellen.</p>
+<p><strong>Was ist mit Subdomains?</strong> Ein CAA-Eintrag auf der Hauptdomain gilt auch für Subdomains, solange diese keinen eigenen haben.</p>
+<h2 id="ihre-schritte-im-ueberblick">Ihre Schritte im Überblick</h2>
+<ul><li>DNSSEC beim DNS-Anbieter aktivieren und DS-Eintrag prüfen</li><li>Heutige Zertifizierungsstellen auflisten</li><li>CAA-Einträge mit allen genutzten Stellen setzen</li><li>Beim nächsten Anbieterwechsel DNSSEC bewusst übergeben</li><li>Ergebnis im <a href="https://noxsecure.com/#check">Schnell-Check</a> kontrollieren</li></ul>
+<h2 id="fazit">Fazit</h2>
+<p>DNSSEC und CAA sind zwei kleine Einträge mit grosser Wirkung: Das eine schützt die Adressauflösung Ihrer Domain vor Fälschung, das andere die Ausstellung von Zertifikaten. Beide sind bei den meisten Anbietern in wenigen Minuten eingerichtet. Wie Nox DNS-Einstellungen in die Gesamtnote einrechnet, lesen Sie in der <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<ul class="tags" aria-label="Stichworte"><li>DNSSEC</li><li>CAA-Eintrag</li><li>DNS-Sicherheit</li><li>DNSSEC aktivieren .ch</li><li>Zertifikat CAA</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#warum-das-dns-geschuetzt-werden-muss">Warum das DNS geschützt werden muss</a></li><li><a href="#dnssec-das-siegel-fuer-dns-antworten">DNSSEC: das Siegel für DNS-Antworten</a></li><li><a href="#caa-wer-zertifikate-ausstellen-darf">CAA: wer Zertifikate ausstellen darf</a></li><li><a href="#was-die-beiden-zusammen-bringen">Was die beiden zusammen bringen</a></li><li><a href="#ein-blick-auf-den-rest-der-dns-zone">Ein Blick auf den Rest der DNS-Zone</a></li><li><a href="#haeufige-fragen">Häufige Fragen</a></li><li><a href="#ihre-schritte-im-ueberblick">Ihre Schritte im Überblick</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/lieferanten-pruefen-fuenf-fragen/" data-cat="lieferanten-risiko"><div class="bimg"><img src="/img/blog/lieferanten-pruefen-fuenf-fragen.jpg" alt="Aufgeräumte Laderampe eines Lagers mit gestapelten Paletten im Morgenlicht" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Lieferanten-Risiko</span><i>·</i><time datetime="2026-12-20T06:30:00.000Z">20. Dez. 2026</time></div><h3>Neue Lieferanten prüfen: Fünf Fragen vor dem Vertrag</h3><p>Jeder neue IT-Dienstleister erhält Zugriff auf Daten oder Systeme. Fünf Fragen, mit denen KMU das Sicherheitsrisiko vor Vertragsabschluss einschätzen.</p></div></a><a class="card" href="/blog/phishing-festtage-kmu/" data-cat="grundlagen"><div class="bimg"><img src="/img/blog/phishing-festtage-kmu.jpg" alt="Mehrere schlichte Pakete mit Schnur vor einer Haustür im Winter" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Grundlagen</span><i>·</i><time datetime="2026-12-19T06:30:00.000Z">19. Dez. 2026</time></div><h3>Phishing an den Festtagen: So schützen KMU ihr Team</h3><p>Vor Weihnachten häufen sich gefälschte Paket-, Rechnungs- und Chef-Mails. Woran Ihr Team sie erkennt und welche einfachen Regeln Schaden verhindern.</p></div></a><a class="card" href="/blog/datenschutzgesetz-kmu-website/" data-cat="datenschutz-und-recht"><div class="bimg"><img src="/img/blog/datenschutzgesetz-kmu-website.jpg" alt="Leerer Sitzungsraum mit Holztisch, geschlossenem Ordner und Laptop vor einem Fenster" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Datenschutz und Recht</span><i>·</i><time datetime="2026-12-18T06:30:00.000Z">18. Dez. 2026</time></div><h3>Datenschutzgesetz: Was die KMU-Website erfüllen muss</h3><p>Das Schweizer Datenschutzgesetz gilt seit September 2023. Welche Pflichten es für die Website eines KMU bringt und wie Sie diese praktisch umsetzen.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>

@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Sun, 20 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz</title>
+<link>https://noxsecure.com/blog/dnssec-caa-dns-schutz/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/dnssec-caa-dns-schutz/</guid>
+<pubDate>Mon, 21 Dec 2026 06:30:00 GMT</pubDate>
+<description>DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.</description>
+<category>DNS</category>
+<enclosure url="https://noxsecure.com/img/blog/dnssec-caa-dns-schutz.jpg" type="image/jpeg" length="0"/>
+</item>
 <item>
 <title>Neue Lieferanten prüfen: Fünf Fragen vor dem Vertrag</title>
 <link>https://noxsecure.com/blog/lieferanten-pruefen-fuenf-fragen/</link>
