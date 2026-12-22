@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Mon, 21 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>KI-Tools im Betrieb: Klare Regeln für Mitarbeitende</title>
+<link>https://noxsecure.com/blog/ki-tools-regeln-mitarbeitende/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/ki-tools-regeln-mitarbeitende/</guid>
+<pubDate>Tue, 22 Dec 2026 06:30:00 GMT</pubDate>
+<description>Viele Mitarbeitende nutzen KI-Tools längst im Alltag. Welche Regeln KMU brauchen, damit keine vertraulichen Daten abfliessen, und wie Sie sie einführen.</description>
+<category>KI-Sicherheit</category>
+<enclosure url="https://noxsecure.com/img/blog/ki-tools-regeln-mitarbeitende.jpg" type="image/jpeg" length="0"/>
+</item>
 <item>
 <title>DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz</title>
 <link>https://noxsecure.com/blog/dnssec-caa-dns-schutz/</link>
