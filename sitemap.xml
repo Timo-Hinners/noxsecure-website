@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://noxsecure.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://noxsecure.com/blog/</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/blog/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/blog/nis2-schweizer-kmu-lieferanten/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/nis2-schweizer-kmu-lieferanten.png</image:loc><image:title>NIS2: Was Schweizer KMU als Lieferanten erwartet</image:title></image:image></url>
 <url><loc>https://noxsecure.com/blog/ki-tools-regeln-mitarbeitende/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/ki-tools-regeln-mitarbeitende.jpg</image:loc><image:title>KI-Tools im Betrieb: Klare Regeln für Mitarbeitende</image:title></image:image></url>
 <url><loc>https://noxsecure.com/blog/dnssec-caa-dns-schutz/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/dnssec-caa-dns-schutz.jpg</image:loc><image:title>DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz</image:title></image:image></url>
 <url><loc>https://noxsecure.com/blog/lieferanten-pruefen-fuenf-fragen/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://noxsecure.com/img/blog/lieferanten-pruefen-fuenf-fragen.jpg</image:loc><image:title>Neue Lieferanten prüfen: Fünf Fragen vor dem Vertrag</image:title></image:image></url>

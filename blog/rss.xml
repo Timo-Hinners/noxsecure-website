@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Tue, 22 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>NIS2: Was Schweizer KMU als Lieferanten erwartet</title>
+<link>https://noxsecure.com/blog/nis2-schweizer-kmu-lieferanten/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/nis2-schweizer-kmu-lieferanten/</guid>
+<pubDate>Wed, 23 Dec 2026 06:30:00 GMT</pubDate>
+<description>NIS2 gilt in Deutschland seit Dezember 2025. Warum Schweizer KMU als Lieferanten mit Fragebögen rechnen müssen und wie Sie sich vorbereiten.</description>
+<category>Lieferanten-Risiko</category>
+<enclosure url="https://noxsecure.com/img/blog/nis2-schweizer-kmu-lieferanten.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>KI-Tools im Betrieb: Klare Regeln für Mitarbeitende</title>
 <link>https://noxsecure.com/blog/ki-tools-regeln-mitarbeitende/</link>
