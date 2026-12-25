@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Thu, 24 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>Passkeys im KMU: Anmelden ohne Passwort</title>
+<link>https://noxsecure.com/blog/passkeys-kmu-anmelden-ohne-passwort/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/passkeys-kmu-anmelden-ohne-passwort/</guid>
+<pubDate>Fri, 25 Dec 2026 06:30:00 GMT</pubDate>
+<description>Passkeys ersetzen Passwörter und schützen wirksam vor Phishing. So funktionieren sie und so führen KMU sie Schritt für Schritt im Betrieb ein.</description>
+<category>Grundlagen</category>
+<enclosure url="https://noxsecure.com/img/blog/passkeys-kmu-anmelden-ohne-passwort.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>security.txt: Sicherheitslücken einfach meldbar machen</title>
 <link>https://noxsecure.com/blog/security-txt-sicherheitsluecken-melden/</link>
