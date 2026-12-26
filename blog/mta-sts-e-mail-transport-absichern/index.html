@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTA-STS: E-Mails auf dem Transportweg absichern | Nox Security</title>
+<meta name="description" content="MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.">
+<link rel="canonical" href="https://noxsecure.com/blog/mta-sts-e-mail-transport-absichern/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MTA-STS: E-Mails auf dem Transportweg absichern | Nox Security">
+<meta property="og:description" content="MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.">
+<meta property="og:url" content="https://noxsecure.com/blog/mta-sts-e-mail-transport-absichern/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/mta-sts-e-mail-transport-absichern.png">
+<meta property="og:image:alt" content="Geöffneter Netzwerkschrank mit geordneten blauen Kabeln und Statuslichtern in einem hellen Büroraum">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MTA-STS: E-Mails auf dem Transportweg absichern | Nox Security">
+<meta name="twitter:description" content="MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/mta-sts-e-mail-transport-absichern.png">
+<meta property="article:published_time" content="2026-12-26T06:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T17:00:29.777Z">
+<meta property="article:section" content="Verschlüsselung">
+<meta property="article:tag" content="MTA-STS">
+<meta property="article:tag" content="TLS-RPT">
+<meta property="article:tag" content="E-Mail-Verschlüsselung">
+<meta property="article:tag" content="STARTTLS">
+<meta property="article:tag" content="DNS">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MTA-STS: E-Mails auf dem Transportweg absichern","description":"MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.","image":["https://noxsecure.com/img/blog/mta-sts-e-mail-transport-absichern.png"],"datePublished":"2026-12-26T06:30:00.000Z","dateModified":"2026-12-26T06:30:00.000Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/mta-sts-e-mail-transport-absichern/"},"inLanguage":"de-CH","keywords":"MTA-STS, TLS-RPT, E-Mail-Verschlüsselung, STARTTLS, DNS","articleSection":"Verschlüsselung","wordCount":886}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"MTA-STS: E-Mails auf dem Transportweg absichern","item":"https://noxsecure.com/blog/mta-sts-e-mail-transport-absichern/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Verschlüsselung</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">Verschlüsselung</div><h1>MTA-STS: E-Mails auf dem Transportweg absichern</h1><p class="blead">MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.</p><div class="meta"><span class="cat">Verschlüsselung</span><i>·</i><time datetime="2026-12-26T06:30:00.000Z">26. Dez. 2026</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/mta-sts-e-mail-transport-absichern.png" alt="Geöffneter Netzwerkschrank mit geordneten blauen Kabeln und Statuslichtern in einem hellen Büroraum" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p>Die meisten E-Mails werden heute zwischen Mailservern verschlüsselt übertragen. Doch diese Verschlüsselung ist freiwillig und lässt sich unter Umständen aushebeln. MTA-STS sorgt dafür, dass Mails an Ihre Domain nur noch verschlüsselt zugestellt werden, und TLS-RPT meldet Ihnen, wenn dabei etwas schiefgeht.</p>
+<h2 id="das-problem-verschluesselung-nach-dem-prinzip-hoffnung">Das Problem: Verschlüsselung nach dem Prinzip Hoffnung</h2>
+<p>Wenn ein fremder Mailserver eine Nachricht an Ihre Domain zustellt, fragt er per STARTTLS, ob eine verschlüsselte Verbindung möglich ist. Antwortet Ihr Server mit Ja, wird verschlüsselt. Klappt das nicht, wird die Mail in vielen Fällen trotzdem zugestellt, dann eben unverschlüsselt.</p>
+<p>Diese Grundeinstellung ist bewusst tolerant, damit keine Mails verloren gehen. Sie hat aber eine Schwäche: Wer sich in die Verbindung einklinkt, kann die Verschlüsselungsangebote unterdrücken. Ausserdem prüfen sendende Server oft nicht, ob das Zertifikat des Empfängers gültig ist. Angreifer mit Zugriff auf die Netzwerkverbindung könnten Mails so mitlesen.</p>
+<p>Für die meisten KMU ist das kein alltägliches Szenario. Doch wer Offerten, Verträge oder Personaldaten per Mail empfängt, sollte die Transportverschlüsselung nicht dem Zufall überlassen.</p>
+<h2 id="was-mta-sts-leistet">Was MTA-STS leistet</h2>
+<p>MTA-STS steht für «Mail Transfer Agent Strict Transport Security» und ist im <a href="https://www.rfc-editor.org/rfc/rfc8461" rel="noopener" target="_blank">RFC 8461</a> beschrieben. Damit veröffentlichen Sie eine Richtlinie, die sendenden Servern sagt:</p>
+<ul><li>Mails an diese Domain nur verschlüsselt zustellen.</li><li>Nur an diese bestimmten Mailserver zustellen.</li><li>Das Zertifikat des Mailservers muss gültig sein.</li></ul>
+<p>Der Schutz wirkt für eingehende Mails, also für alles, was Kunden, Lieferanten und Behörden an Ihre Domain schicken. Damit er greift, muss der sendende Server MTA-STS unterstützen. Für Ihre ausgehenden Mails ist entscheidend, ob die Domains Ihrer Empfänger eine Richtlinie veröffentlichen und ob Ihr eigener Mailanbieter diese beachtet. Fragen Sie bei Ihrem Anbieter nach, wenn Sie unsicher sind.</p>
+<p>Sendende Server, die MTA-STS unterstützen, merken sich diese Richtlinie und halten sich daran. Kann keine sichere Verbindung aufgebaut werden, wird die Zustellung zurückgehalten statt unverschlüsselt durchgeführt.</p>
+<h2 id="tls-rpt-berichte-ueber-zustellprobleme">TLS-RPT: Berichte über Zustellprobleme</h2>
+<p>Der zweite Baustein heisst TLS-RPT, beschrieben im <a href="https://www.rfc-editor.org/rfc/rfc8460" rel="noopener" target="_blank">RFC 8460</a>. Sie hinterlegen im DNS eine Adresse, an die sendende Server Berichte schicken. Darin steht, ob verschlüsselte Zustellungen geklappt haben und wo Fehler aufgetreten sind.</p>
+<p>Die Berichte kommen in der Regel einmal täglich als komprimierte JSON-Datei. Lesen muss sie niemand von Hand: Viele Anbieter von DMARC-Auswertungen werten auch TLS-Berichte aus und zeigen das Ergebnis übersichtlich an. Alternativ richten Sie eine eigene Adresse ein, die Ihr IT-Dienstleister regelmässig prüft.</p>
+<p>Das ist aus zwei Gründen wertvoll. Sie erkennen Konfigurationsfehler, bevor Mails verloren gehen. Und Sie sehen, ob jemand versucht, die Verschlüsselung zu verhindern. TLS-RPT ist deshalb der ideale Begleiter für MTA-STS und sollte zuerst eingerichtet werden.</p>
+<h2 id="mta-sts-einrichten-die-drei-bausteine">MTA-STS einrichten: die drei Bausteine</h2>
+<p>Für MTA-STS brauchen Sie Zugriff auf Ihre DNS-Einträge und die Möglichkeit, eine Datei auf einer Subdomain zu veröffentlichen.</p>
+<p><strong>1. Die Richtlinien-Datei.</strong> Unter der Adresse <code>https://mta-sts.ihre-firma.ch/.well-known/mta-sts.txt</code> liegt eine Textdatei mit gültigem HTTPS-Zertifikat. Beispiel:</p>
+<pre><code>version: STSv1
+mode: testing
+mx: ihre-firma-ch.mail.protection.outlook.com
+max_age: 86400</code></pre>
+<p>Unter <code>mx</code> stehen die Mailserver, die Ihre Mails annehmen. Diese Angaben finden Sie in Ihren MX-Einträgen im DNS. <code>max_age</code> legt in Sekunden fest, wie lange sendende Server die Richtlinie speichern.</p>
+<p><strong>2. Der DNS-Eintrag für MTA-STS.</strong> Ein TXT-Eintrag unter <code>_mta-sts.ihre-firma.ch</code> kündigt die Richtlinie an:</p>
+<pre><code>v=STSv1; id=20261226</code></pre>
+<p>Die <code>id</code> ändern Sie bei jeder Anpassung der Richtlinie, zum Beispiel auf das aktuelle Datum. So wissen sendende Server, dass sie die Datei neu laden müssen.</p>
+<p><strong>3. Der DNS-Eintrag für TLS-RPT.</strong> Ein TXT-Eintrag unter <code>_smtp._tls.ihre-firma.ch</code> legt fest, wohin Berichte gehen:</p>
+<pre><code>v=TLSRPTv1; rua=mailto:tls-berichte@ihre-firma.ch</code></pre>
+<p>Grosse Anbieter dokumentieren die Einrichtung ausführlich, etwa <a href="https://knowledge.workspace.google.com/admin/gmail/advanced/about-mta-sts-and-tls-reporting?hl=de" rel="noopener" target="_blank">Google Workspace</a>. Wenn Sie einen IT-Dienstleister haben, ist das eine überschaubare Aufgabe für ihn.</p>
+<h2 id="vom-testmodus-zur-durchsetzung">Vom Testmodus zur Durchsetzung</h2>
+<p>Starten Sie immer mit <code>mode: testing</code>. In diesem Modus stellen sendende Server weiterhin zu, auch wenn die Prüfung scheitert, und melden die Fehler über TLS-RPT. So sehen Sie, ob alles korrekt eingerichtet ist, ohne Mails zu riskieren.</p>
+<p>Ein bewährter Ablauf:</p>
+<ol><li>TLS-RPT einrichten und einige Tage Berichte sammeln.</li><li>MTA-STS im Modus <code>testing</code> mit kurzem <code>max_age</code> veröffentlichen.</li><li>Zwei bis vier Wochen die Berichte auswerten. Tauchen keine Fehler auf, ist die Konfiguration stabil.</li><li>Auf <code>mode: enforce</code> umstellen, die <code>id</code> im DNS anpassen und <code>max_age</code> schrittweise erhöhen, zum Beispiel auf eine Woche und später auf mehrere Wochen.</li></ol>
+<p>Wichtig: Wenn Sie später den Mailanbieter wechseln, passen Sie zuerst die Richtlinie an. Sonst weisen sendende Server Mails an die neuen Server ab, solange die alte Richtlinie in ihrem Speicher liegt.</p>
+<p>Typische Stolpersteine bei der Einrichtung:</p>
+<ul><li><strong>Zertifikat der Subdomain:</strong> Die Adresse <code>mta-sts.ihre-firma.ch</code> braucht ein eigenes, gültiges HTTPS-Zertifikat. Ein abgelaufenes Zertifikat macht die Richtlinie unbrauchbar.</li><li><strong>Falsche MX-Angaben:</strong> Steht unter <code>mx</code> ein Servername, der nicht zum Zertifikat des Mailservers passt, scheitert die Prüfung. Platzhalter wie <code>*.mail.example.com</code> sind erlaubt, wenn sie zum Zertifikat passen.</li><li><strong>Vergessene id:</strong> Wer die Datei ändert, aber die <code>id</code> im DNS nicht anpasst, wartet unter Umständen lange, bis sendende Server die neue Fassung laden.</li><li><strong>Weiterleitungen:</strong> Die Richtlinien-Datei muss direkt ausgeliefert werden. Weiterleitungen auf andere Adressen sind nicht zulässig.</li></ul>
+<h2 id="mta-sts-dane-und-die-uebrigen-e-mail-eintraege">MTA-STS, DANE und die übrigen E-Mail-Einträge</h2>
+<p>MTA-STS hat einen Verwandten: DANE. Es erreicht ein ähnliches Ziel, setzt aber DNSSEC voraus. Mehr dazu lesen Sie im Beitrag <a href="https://noxsecure.com/blog/dnssec-caa-dns-schutz/">DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz</a>. Beide Verfahren schliessen sich nicht aus.</p>
+<p>MTA-STS schützt den Transportweg, nicht den Absender. Gegen gefälschte Mails im Namen Ihrer Domain helfen SPF, DKIM und DMARC. Für einen vollständigen E-Mail-Schutz braucht es beides.</p>
+<h2 id="fazit">Fazit</h2>
+<p>MTA-STS und TLS-RPT machen aus einer freiwilligen Verschlüsselung eine verbindliche. Die Einrichtung besteht aus einer Textdatei und zwei DNS-Einträgen. Mit einem sorgfältigen Start im Testmodus ist das Risiko gering. Ob Ihre Domain bereits MTA-STS, TLS-RPT und die übrigen E-Mail-Schutzeinträge nutzt, zeigt der kostenlose <a href="https://noxsecure.com/#check">Schnell-Check</a>. Welche Merkmale in die Bewertung einfliessen, erklärt die <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<ul class="tags" aria-label="Stichworte"><li>MTA-STS</li><li>TLS-RPT</li><li>E-Mail-Verschlüsselung</li><li>STARTTLS</li><li>DNS</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#das-problem-verschluesselung-nach-dem-prinzip-hoffnung">Das Problem: Verschlüsselung nach dem Prinzip Hoffnung</a></li><li><a href="#was-mta-sts-leistet">Was MTA-STS leistet</a></li><li><a href="#tls-rpt-berichte-ueber-zustellprobleme">TLS-RPT: Berichte über Zustellprobleme</a></li><li><a href="#mta-sts-einrichten-die-drei-bausteine">MTA-STS einrichten: die drei Bausteine</a></li><li><a href="#vom-testmodus-zur-durchsetzung">Vom Testmodus zur Durchsetzung</a></li><li><a href="#mta-sts-dane-und-die-uebrigen-e-mail-eintraege">MTA-STS, DANE und die übrigen E-Mail-Einträge</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/tls-zertifikate-kuerzere-laufzeit/" data-cat="verschlüsselung"><div class="bimg"><img src="/img/blog/tls-zertifikate-kuerzere-laufzeit.jpg" alt="Altes Vorhängeschloss mit Schlüssel und Sanduhr auf einer hellen Betonfläche" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Verschlüsselung</span><i>·</i><time datetime="2026-12-17T06:30:00.000Z">17. Dez. 2026</time></div><h3>TLS-Zertifikate laufen kürzer: So bleiben Sie bereit</h3><p>TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.</p></div></a><a class="card" href="/blog/offene-ports-vergessene-subdomains/" data-cat="angriffsfläche"><div class="bimg"><img src="/img/blog/offene-ports-vergessene-subdomains.jpg" alt="Netzwerk-Switch und Patchpanel in einem Serverschrank, einige Ports belegt, ein loses Kabel hängt herunter" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Angriffsfläche</span><i>·</i><time datetime="2026-12-15T20:05:00.000Z">15. Dez. 2026</time></div><h3>Offene Ports und vergessene Subdomains finden</h3><p>Vergessene Subdomains und offene Ports sind häufige Einfallstore. So finden Sie Ihre Angriffsfläche und schliessen die Lücken Schritt für Schritt.</p></div></a><a class="card" href="/blog/passkeys-kmu-anmelden-ohne-passwort/" data-cat="grundlagen"><div class="bimg"><img src="/img/blog/passkeys-kmu-anmelden-ohne-passwort.png" alt="Hand berührt den Fingerabdrucksensor eines Laptops, daneben Smartphone und Hardware-Sicherheitsschlüssel" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Grundlagen</span><i>·</i><time datetime="2026-12-25T06:30:00.000Z">25. Dez. 2026</time></div><h3>Passkeys im KMU: Anmelden ohne Passwort</h3><p>Passkeys ersetzen Passwörter und schützen wirksam vor Phishing. So funktionieren sie und so führen KMU sie Schritt für Schritt im Betrieb ein.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>

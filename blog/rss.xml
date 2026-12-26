@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Fri, 25 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>MTA-STS: E-Mails auf dem Transportweg absichern</title>
+<link>https://noxsecure.com/blog/mta-sts-e-mail-transport-absichern/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/mta-sts-e-mail-transport-absichern/</guid>
+<pubDate>Sat, 26 Dec 2026 06:30:00 GMT</pubDate>
+<description>MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.</description>
+<category>Verschlüsselung</category>
+<enclosure url="https://noxsecure.com/img/blog/mta-sts-e-mail-transport-absichern.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>Passkeys im KMU: Anmelden ohne Passwort</title>
 <link>https://noxsecure.com/blog/passkeys-kmu-anmelden-ohne-passwort/</link>
