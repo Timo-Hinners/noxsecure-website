@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device-Code-Phishing: Kontoübernahme ohne Passwort | Nox Security</title>
+<meta name="description" content="Device-Code-Phishing nutzt die echte Microsoft-Anmeldung, um Konten zu übernehmen. So erkennen KMU die Masche und sperren den Anmeldeweg.">
+<link rel="canonical" href="https://noxsecure.com/blog/device-code-phishing-microsoft-365/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Device-Code-Phishing: Kontoübernahme ohne Passwort | Nox Security">
+<meta property="og:description" content="Device-Code-Phishing nutzt die echte Microsoft-Anmeldung, um Konten zu übernehmen. So erkennen KMU die Masche und sperren den Anmeldeweg.">
+<meta property="og:url" content="https://noxsecure.com/blog/device-code-phishing-microsoft-365/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/device-code-phishing-microsoft-365.png">
+<meta property="og:image:alt" content="Hände halten ein Smartphone über einem aufgeklappten Laptop auf einem hellen Holztisch in einem Besprechungsraum">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Device-Code-Phishing: Kontoübernahme ohne Passwort | Nox Security">
+<meta name="twitter:description" content="Device-Code-Phishing nutzt die echte Microsoft-Anmeldung, um Konten zu übernehmen. So erkennen KMU die Masche und sperren den Anmeldeweg.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/device-code-phishing-microsoft-365.png">
+<meta property="article:published_time" content="2026-12-28T06:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T17:01:30.834Z">
+<meta property="article:section" content="E-Mail-Schutz">
+<meta property="article:tag" content="Device-Code-Phishing">
+<meta property="article:tag" content="Microsoft 365">
+<meta property="article:tag" content="Kontoübernahme">
+<meta property="article:tag" content="Phishing">
+<meta property="article:tag" content="Conditional Access">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Device-Code-Phishing: Kontoübernahme ohne Passwort","description":"Device-Code-Phishing nutzt die echte Microsoft-Anmeldung, um Konten zu übernehmen. So erkennen KMU die Masche und sperren den Anmeldeweg.","image":["https://noxsecure.com/img/blog/device-code-phishing-microsoft-365.png"],"datePublished":"2026-12-28T06:30:00.000Z","dateModified":"2026-12-28T06:30:00.000Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/device-code-phishing-microsoft-365/"},"inLanguage":"de-CH","keywords":"Device-Code-Phishing, Microsoft 365, Kontoübernahme, Phishing, Conditional Access","articleSection":"E-Mail-Schutz","wordCount":950}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"Device-Code-Phishing: Kontoübernahme ohne Passwort","item":"https://noxsecure.com/blog/device-code-phishing-microsoft-365/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>E-Mail-Schutz</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">E-Mail-Schutz</div><h1>Device-Code-Phishing: Kontoübernahme ohne Passwort</h1><p class="blead">Device-Code-Phishing nutzt die echte Microsoft-Anmeldung, um Konten zu übernehmen. So erkennen KMU die Masche und sperren den Anmeldeweg.</p><div class="meta"><span class="cat">E-Mail-Schutz</span><i>·</i><time datetime="2026-12-28T06:30:00.000Z">28. Dez. 2026</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/device-code-phishing-microsoft-365.png" alt="Hände halten ein Smartphone über einem aufgeklappten Laptop auf einem hellen Holztisch in einem Besprechungsraum" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p>Device-Code-Phishing ist eine Betrugsmasche, bei der Angreifer gar kein Passwort stehlen müssen: Sie bringen Mitarbeitende dazu, auf der echten Microsoft-Anmeldeseite einen Code einzugeben, und erhalten damit Zugriff auf deren Konto. Das Bundesamt für Cybersicherheit (BACS) hat im November 2026 <a href="https://www.bacs.admin.ch/de/26w48-de" rel="noopener" target="_blank">mehrere solche Fälle beschrieben</a>. Dieser Artikel erklärt, wie der Trick funktioniert, woran Sie ihn erkennen und was Sie im Microsoft-365-Konto Ihres KMU einstellen können.</p>
+<h2 id="was-hinter-dem-device-code-flow-steckt">Was hinter dem Device-Code-Flow steckt</h2>
+<p>Der sogenannte «Device Code Flow» ist eine legitime Anmeldemethode. Er ist für Geräte gedacht, auf denen man schlecht ein Passwort eintippen kann, etwa Konferenzraum-Systeme, Drucker oder Smart-TVs. Das Gerät zeigt einen kurzen Code an, Sie öffnen auf dem Handy oder Laptop eine Microsoft-Seite, geben den Code ein und melden sich dort an. Danach ist das Gerät mit Ihrem Konto verbunden.</p>
+<p>Genau diese Bequemlichkeit nutzen Angreifer aus. Sie starten selbst einen solchen Anmeldevorgang auf ihrem eigenen Rechner und erhalten dabei einen gültigen Code. Laut BACS ist ein solcher Code standardmässig 15 Minuten gültig. In dieser Zeit muss das Opfer ihn eingeben.</p>
+<h2 id="so-laeuft-ein-angriff-ab">So läuft ein Angriff ab</h2>
+<p>Im vom BACS geschilderten Fall erhielt ein Mitarbeitender eine glaubwürdige E-Mail eines externen Geschäftskontakts. Darin war ein Link zu einer angeblichen PDF-Datei. Der Link führte auf eine Seite der Angreifer, die einen Code anzeigte und dazu aufforderte, diesen auf der Microsoft-Seite einzugeben, um das Dokument zu öffnen.</p>
+<p>Die Microsoft-Seite war echt. Deshalb schlagen viele der üblichen Warnzeichen nicht an: Die Adresse stimmt, das Zertifikat ist gültig, das Design ist vertraut. Mit der Eingabe des Codes autorisiert das Opfer aber unbemerkt das Gerät der Angreifer. Diese erhalten ein Zugriffstoken und damit Zugang zu E-Mails, Kalender und Dateien. Ist die Person bereits bei Microsoft angemeldet, fragt die Seite nicht einmal nach dem Passwort.</p>
+<p>Besonders unangenehm ist die Folge: Die Angreifer verschicken dieselbe Nachricht vom übernommenen Konto aus weiter. Im beobachteten Fall gingen die E-Mails an über tausend Kontakte. Das BACS spricht von «Chain Phishing», einem Schneeballprinzip. Für Ihre Kundinnen und Lieferanten sieht die Nachricht dann aus, als käme sie tatsächlich von Ihnen.</p>
+<h2 id="warnzeichen-fuer-mitarbeitende">Warnzeichen für Mitarbeitende</h2>
+<p>Der wichtigste Merksatz ist einfach: <strong>Einen Gerätecode gibt man nur ein, wenn man den Anmeldevorgang selbst gestartet hat.</strong> Wer gerade keinen neuen Drucker, keinen Fernseher und keine Konferenzanlage einrichtet, hat keinen Grund, irgendwo einen Code einzutippen.</p>
+<p>Achten Sie zusätzlich auf diese Muster:</p>
+<ul><li>Eine E-Mail oder ein Chat verlangt, einen Code einzugeben, um ein Dokument, eine Rechnung oder eine Sprachnachricht zu öffnen.</li><li>Die Nachricht kommt von einem bekannten Kontakt, passt aber nicht zum üblichen Austausch oder kommt unerwartet.</li><li>Die Seite drängt zur Eile, etwa mit einem Countdown.</li><li>Nach der Eingabe erscheint ein Hinweis, Sie hätten sich bei einer App oder einem Gerät angemeldet, das Sie nicht kennen.</li></ul>
+<p>Bei ungewöhnlichen Anfragen hilft der zweite Kanal: Rufen Sie den Absender unter der bekannten Nummer an und fragen Sie nach, ob er Ihnen wirklich etwas geschickt hat. Eine kurze Rückfrage kostet weniger Zeit als die Aufarbeitung eines übernommenen Kontos.</p>
+<h2 id="device-code-phishing-technisch-erschweren">Device-Code-Phishing technisch erschweren</h2>
+<p>Für Administratorinnen und Administratoren empfiehlt das BACS, den Device Code Flow zu deaktivieren, wenn er nicht gebraucht wird. In vielen KMU ist das der Fall. Wer ihn für bestimmte Geräte benötigt, sollte die Nutzung auf bekannte IP-Bereiche oder Regionen beschränken.</p>
+<p>In Microsoft Entra ID geht das über eine Richtlinie für bedingten Zugriff (Conditional Access). Microsoft beschreibt das Vorgehen in der Anleitung <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/how-to-policy-authentication-flows" rel="noopener" target="_blank">«Block authentication flows with Conditional Access policy»</a>. Bedingter Zugriff ist je nach Lizenz verfügbar, häufig etwa in Microsoft 365 Business Premium. Prüfen Sie mit Ihrem IT-Partner, welche Lizenz Sie haben.</p>
+<p>Eine sinnvolle Reihenfolge:</p>
+<ol><li><strong>Bestandsaufnahme:</strong> Klären Sie, ob Geräte wie Teams-Raumsysteme den Device Code Flow nutzen. Die Anmeldeprotokolle in Entra ID zeigen, welche Anmeldemethoden in den letzten Wochen verwendet wurden.</li><li><strong>Richtlinie im Berichtsmodus testen:</strong> Legen Sie die Sperre zuerst im Modus «Nur Bericht» an. So sehen Sie, welche Anmeldungen betroffen wären, ohne etwas zu blockieren.</li><li><strong>Ausnahmen eng fassen:</strong> Benötigte Geräte erhalten eine Ausnahme, möglichst beschränkt auf das Firmennetz.</li><li><strong>Richtlinie aktivieren</strong> und die Anmeldeprotokolle in den folgenden Wochen beobachten.</li><li><strong>Logs regelmässig prüfen:</strong> Ungewöhnliche Anmeldungen, etwa aus fremden Ländern oder zu untypischen Zeiten, sind ein frühes Warnsignal.</li></ol>
+<p>Mehr-Faktor-Authentifizierung bleibt wichtig, schützt hier aber nur begrenzt: Das Opfer bestätigt die Anmeldung ja selbst. Umso wichtiger sind die Sperre des nicht benötigten Anmeldewegs und gut informierte Mitarbeitende.</p>
+<h2 id="wenn-ein-konto-bereits-uebernommen-wurde">Wenn ein Konto bereits übernommen wurde</h2>
+<p>Handeln Sie rasch und in dieser Reihenfolge, wie es das BACS empfiehlt:</p>
+<ul><li><strong>Aktive Sitzungen beenden</strong> und alle Zugriffstoken des Kontos widerrufen. Ein reiner Passwortwechsel reicht nicht, weil das Token des Angreifers sonst weiter gilt.</li><li><strong>Passwort zurücksetzen</strong> und die Mehr-Faktor-Methoden des Kontos prüfen.</li><li><strong>Weiterleitungen und Posteingangsregeln kontrollieren.</strong> Angreifer richten gern Regeln ein, die E-Mails heimlich kopieren oder löschen.</li><li><strong>Empfängerinnen und Empfänger informieren</strong>, die vom Konto aus verdächtige Nachrichten erhalten haben. So stoppen Sie die Kette.</li><li><strong>Vorfall dokumentieren</strong> und, wo nötig, Ihren IT-Partner und Ihre Versicherung beiziehen.</li></ul>
+<p>Sprechen Sie im Team offen über den Vorfall. Wer sich schämt, meldet beim nächsten Mal vielleicht zu spät.</p>
+<h2 id="was-der-blick-von-aussen-dazu-beitraegt">Was der Blick von aussen dazu beiträgt</h2>
+<p>Device-Code-Phishing zielt auf Konten, nicht auf Ihre Website. Trotzdem lohnt sich der Blick auf die öffentlich sichtbaren Einstellungen Ihrer Domain: Sind SPF, DKIM und DMARC sauber gesetzt, wird es für Angreifer schwieriger, gefälschte E-Mails in Ihrem Namen zu verschicken, die nicht von einem übernommenen Konto stammen. Der kostenlose <a href="https://noxsecure.com/#check">Schnell-Check</a> von Nox zeigt in wenigen Minuten, wie Ihre Domain von aussen dasteht. Wie wir dabei vorgehen, erklären wir in der <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<h2 id="fazit">Fazit</h2>
+<p>Device-Code-Phishing ist heimtückisch, weil es eine echte Microsoft-Seite nutzt und kein Passwort braucht. Die Gegenmittel sind trotzdem überschaubar: Mitarbeitende geben Gerätecodes nur ein, wenn sie den Vorgang selbst gestartet haben, ungewöhnliche Anfragen werden telefonisch geprüft, und der Device Code Flow wird gesperrt, wo er nicht nötig ist. Wer zusätzlich die Anmeldeprotokolle im Blick behält und für den Ernstfall weiss, wie man Sitzungen beendet, ist gut vorbereitet.</p>
+<ul class="tags" aria-label="Stichworte"><li>Device-Code-Phishing</li><li>Microsoft 365</li><li>Kontoübernahme</li><li>Phishing</li><li>Conditional Access</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#was-hinter-dem-device-code-flow-steckt">Was hinter dem Device-Code-Flow steckt</a></li><li><a href="#so-laeuft-ein-angriff-ab">So läuft ein Angriff ab</a></li><li><a href="#warnzeichen-fuer-mitarbeitende">Warnzeichen für Mitarbeitende</a></li><li><a href="#device-code-phishing-technisch-erschweren">Device-Code-Phishing technisch erschweren</a></li><li><a href="#wenn-ein-konto-bereits-uebernommen-wurde">Wenn ein Konto bereits übernommen wurde</a></li><li><a href="#was-der-blick-von-aussen-dazu-beitraegt">Was der Blick von aussen dazu beiträgt</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/mfa-microsoft-365-google-workspace/" data-cat="konten-und-zugänge"><div class="bimg"><img src="/img/blog/mfa-microsoft-365-google-workspace.jpg" alt="Hand hält einen kleinen schwarzen Sicherheitsschlüssel neben einem zugeklappten Laptop auf einem Holztisch" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Konten und Zugänge</span><i>·</i><time datetime="2026-12-15T20:10:00.000Z">15. Dez. 2026</time></div><h3>MFA für KMU: Microsoft 365 und Google absichern</h3><p>Gestohlene Passwörter sind der häufigste Einstieg. So führen Sie Zwei-Faktor-Anmeldung in Microsoft 365 und Google Workspace sauber ein.</p></div></a><a class="card" href="/blog/ceo-betrug-ki-stimmen-kmu/" data-cat="ki-sicherheit"><div class="bimg"><img src="/img/blog/ceo-betrug-ki-stimmen-kmu.png" alt="Hand mit Kugelschreiber über einem Zahlungsformular, daneben Bürotelefon, Taschenrechner und Laptop" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">KI-Sicherheit</span><i>·</i><time datetime="2026-12-27T06:30:00.000Z">27. Dez. 2026</time></div><h3>CEO-Betrug mit KI-Stimmen: So schützen sich KMU</h3><p>Betrüger imitieren mit KI die Stimme der Chefin und fordern dringende Zahlungen. Welche Abläufe KMU wirksam vor CEO-Betrug schützen.</p></div></a><a class="card" href="/blog/mta-sts-e-mail-transport-absichern/" data-cat="verschlüsselung"><div class="bimg"><img src="/img/blog/mta-sts-e-mail-transport-absichern.png" alt="Geöffneter Netzwerkschrank mit geordneten blauen Kabeln und Statuslichtern in einem hellen Büroraum" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Verschlüsselung</span><i>·</i><time datetime="2026-12-26T06:30:00.000Z">26. Dez. 2026</time></div><h3>MTA-STS: E-Mails auf dem Transportweg absichern</h3><p>MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>

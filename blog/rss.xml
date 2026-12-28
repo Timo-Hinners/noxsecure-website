@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Sun, 27 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>Device-Code-Phishing: Kontoübernahme ohne Passwort</title>
+<link>https://noxsecure.com/blog/device-code-phishing-microsoft-365/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/device-code-phishing-microsoft-365/</guid>
+<pubDate>Mon, 28 Dec 2026 06:30:00 GMT</pubDate>
+<description>Device-Code-Phishing nutzt die echte Microsoft-Anmeldung, um Konten zu übernehmen. So erkennen KMU die Masche und sperren den Anmeldeweg.</description>
+<category>E-Mail-Schutz</category>
+<enclosure url="https://noxsecure.com/img/blog/device-code-phishing-microsoft-365.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>CEO-Betrug mit KI-Stimmen: So schützen sich KMU</title>
 <link>https://noxsecure.com/blog/ceo-betrug-ki-stimmen-kmu/</link>
