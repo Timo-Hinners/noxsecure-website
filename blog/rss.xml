@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Mon, 28 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>Domain-Schutz: So bleibt Ihre Firmendomain sicher</title>
+<link>https://noxsecure.com/blog/domain-schutz-kmu-ablauf-registrar/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/domain-schutz-kmu-ablauf-registrar/</guid>
+<pubDate>Tue, 29 Dec 2026 06:30:00 GMT</pubDate>
+<description>Abgelaufene oder gekaperte Domains legen Website und E-Mail lahm. Fünf Schritte, mit denen KMU Ablauf, Registrar-Konto und Änderungen absichern.</description>
+<category>DNS</category>
+<enclosure url="https://noxsecure.com/img/blog/domain-schutz-kmu-ablauf-registrar.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>Device-Code-Phishing: Kontoübernahme ohne Passwort</title>
 <link>https://noxsecure.com/blog/device-code-phishing-microsoft-365/</link>
