@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups im KMU: Die 3-2-1-Regel richtig umsetzen | Nox Security</title>
+<meta name="description" content="Ein Backup hilft nur, wenn die Wiederherstellung klappt. Wie KMU Datensicherung offline, unveränderlich und regelmässig getestet aufbauen.">
+<link rel="canonical" href="https://noxsecure.com/blog/backups-kmu-3-2-1-regel/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Backups im KMU: Die 3-2-1-Regel richtig umsetzen | Nox Security">
+<meta property="og:description" content="Ein Backup hilft nur, wenn die Wiederherstellung klappt. Wie KMU Datensicherung offline, unveränderlich und regelmässig getestet aufbauen.">
+<meta property="og:url" content="https://noxsecure.com/blog/backups-kmu-3-2-1-regel/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/backups-kmu-3-2-1-regel.png">
+<meta property="og:image:alt" content="Netzwerkspeicher und zwei externe Festplatten auf einem Holzregal in einem kleinen Serverschrank mit sauber geführten Kabeln">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Backups im KMU: Die 3-2-1-Regel richtig umsetzen | Nox Security">
+<meta name="twitter:description" content="Ein Backup hilft nur, wenn die Wiederherstellung klappt. Wie KMU Datensicherung offline, unveränderlich und regelmässig getestet aufbauen.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/backups-kmu-3-2-1-regel.png">
+<meta property="article:published_time" content="2026-12-30T06:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T17:02:33.813Z">
+<meta property="article:section" content="Grundlagen">
+<meta property="article:tag" content="Backups im KMU">
+<meta property="article:tag" content="3-2-1-Regel">
+<meta property="article:tag" content="Datensicherung">
+<meta property="article:tag" content="Ransomware">
+<meta property="article:tag" content="Wiederherstellung">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Backups im KMU: Die 3-2-1-Regel richtig umsetzen","description":"Ein Backup hilft nur, wenn die Wiederherstellung klappt. Wie KMU Datensicherung offline, unveränderlich und regelmässig getestet aufbauen.","image":["https://noxsecure.com/img/blog/backups-kmu-3-2-1-regel.png"],"datePublished":"2026-12-30T06:30:00.000Z","dateModified":"2026-12-30T06:30:00.000Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/backups-kmu-3-2-1-regel/"},"inLanguage":"de-CH","keywords":"Backups im KMU, 3-2-1-Regel, Datensicherung, Ransomware, Wiederherstellung","articleSection":"Grundlagen","wordCount":911}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"Backups im KMU: Die 3-2-1-Regel richtig umsetzen","item":"https://noxsecure.com/blog/backups-kmu-3-2-1-regel/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Grundlagen</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">Grundlagen</div><h1>Backups im KMU: Die 3-2-1-Regel richtig umsetzen</h1><p class="blead">Ein Backup hilft nur, wenn die Wiederherstellung klappt. Wie KMU Datensicherung offline, unveränderlich und regelmässig getestet aufbauen.</p><div class="meta"><span class="cat">Grundlagen</span><i>·</i><time datetime="2026-12-30T06:30:00.000Z">30. Dez. 2026</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/backups-kmu-3-2-1-regel.png" alt="Netzwerkspeicher und zwei externe Festplatten auf einem Holzregal in einem kleinen Serverschrank mit sauber geführten Kabeln" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p>Backups im KMU sind die Versicherung gegen den Tag, an dem Daten plötzlich weg sind: durch einen Verschlüsselungstrojaner, einen defekten Server, einen gelöschten Ordner oder einen gestohlenen Laptop. Viele Firmen haben ein Backup, aber nicht alle können im Ernstfall damit auch wirklich arbeiten. Dieser Ratgeber zeigt, wie eine Datensicherung aufgebaut sein sollte, damit sie hält, was sie verspricht.</p>
+<h2 id="warum-backups-im-kmu-oft-nicht-genuegen">Warum Backups im KMU oft nicht genügen</h2>
+<p>Ein Backup ist nur dann etwas wert, wenn Sie daraus rechtzeitig und vollständig wiederherstellen können. In der Praxis scheitert das häufig an drei Punkten:</p>
+<ul><li><strong>Das Backup ist ständig verbunden.</strong> Eine externe Festplatte, die dauernd am Server hängt, oder ein Netzlaufwerk mit Schreibrechten kann von einem Verschlüsselungstrojaner genauso verschlüsselt werden wie die Originaldaten.</li><li><strong>Niemand hat die Wiederherstellung je geübt.</strong> Erst im Ernstfall zeigt sich, dass Passwörter fehlen, die Software veraltet ist oder die Rücksicherung Tage dauert.</li><li><strong>Wichtige Daten liegen gar nicht im Backup</strong>, etwa lokal auf Laptops oder in Cloud-Diensten, die man für «automatisch gesichert» hält.</li></ul>
+<p>Das deutsche Bundesamt für Sicherheit in der Informationstechnik (BSI) nennt Backups die wichtigste präventive Massnahme, um bei einem Ransomware-Angriff die Verfügbarkeit der Daten sicherzustellen, und empfiehlt ausdrücklich ein Offline-Backup (<a href="https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Top-10-Ransomware-Massnahmen/_documents/Textbaustein1.html" rel="noopener" target="_blank">BSI</a>).</p>
+<h2 id="die-3-2-1-regel-als-grundgeruest">Die 3-2-1-Regel als Grundgerüst</h2>
+<p>Eine bewährte Faustregel für die Datensicherung lautet 3-2-1:</p>
+<ul><li><strong>3 Kopien</strong> Ihrer Daten: das Original und zwei Sicherungen.</li><li><strong>2 verschiedene Speichermedien oder -orte</strong>, zum Beispiel ein lokales Sicherungsgerät und ein Cloud-Speicher.</li><li><strong>1 Kopie ausser Haus oder offline</strong>, also räumlich oder technisch getrennt vom Firmennetz.</li></ul>
+<p>Für ein kleines Büro kann das so aussehen: Die Daten liegen auf dem Server oder in Microsoft 365, ein lokales Sicherungsgerät (NAS) sichert jede Nacht, und zusätzlich geht eine verschlüsselte Kopie an einen Cloud-Speicher mit unveränderlicher Aufbewahrung. Die Regel ist kein Gesetz, aber ein guter Massstab, an dem Sie Ihre heutige Lösung messen können.</p>
+<h2 id="offline-und-unveraenderlich-der-entscheidende-punkt">Offline und unveränderlich: der entscheidende Punkt</h2>
+<p>Das BSI empfiehlt, Backups nach dem Sichern vom übrigen IT-Netz zu trennen, damit sie vor Angriffen und Verschlüsselung geschützt sind. Dafür gibt es mehrere Wege:</p>
+<ul><li><strong>Wechseldatenträger</strong>, die nach der Sicherung abgezogen und sicher aufbewahrt werden. Einfach, aber auf Disziplin angewiesen.</li><li><strong>Unveränderliche Speicher</strong> (oft «Immutable Storage» oder «Object Lock» genannt): Gesicherte Daten können für eine festgelegte Zeit weder geändert noch gelöscht werden, auch nicht mit Administratorrechten.</li><li><strong>Getrennte Zugangsdaten:</strong> Das Backup-System hat eigene Konten, die nicht mit dem normalen Firmenkonto verknüpft sind, und ist mit Mehr-Faktor-Authentifizierung geschützt.</li></ul>
+<p>Fragen Sie Ihren IT-Partner konkret: «Kann jemand mit Administratorrechten in unserem Netz die Backups löschen?» Lautet die Antwort ja, gibt es Handlungsbedarf.</p>
+<h2 id="cloud-dienste-nicht-vergessen">Cloud-Dienste nicht vergessen</h2>
+<p>Viele KMU arbeiten heute mit Microsoft 365 oder Google Workspace. Diese Dienste sind hoch verfügbar, aber Verfügbarkeit ist nicht dasselbe wie ein Backup. Gelöschte oder verschlüsselte Dateien werden synchronisiert, und Papierkörbe haben begrenzte Aufbewahrungsfristen. Prüfen Sie deshalb:</p>
+<ul><li>Welche Aufbewahrungsfristen gelten für E-Mails, OneDrive, SharePoint oder Google Drive?</li><li>Gibt es eine separate Sicherung dieser Daten bei einem anderen Anbieter?</li><li>Sind auch Daten aus Fachanwendungen, Buchhaltung und Website gesichert?</li></ul>
+<p>Halten Sie fest, welche Daten wo liegen und wer für deren Sicherung zuständig ist. Das BSI weist zudem darauf hin, dass ein zentrales Backup voraussetzt, dass Mitarbeitende ihre Daten zentral ablegen und nicht nur lokal auf dem Laptop.</p>
+<h3 id="wie-lange-und-wie-oft-sichern">Wie lange und wie oft sichern?</h3>
+<p>Zwei Fragen bestimmen, wie Ihr Backup eingestellt sein sollte. Erstens: Wie viele Daten dürfen höchstens verloren gehen? Wer nur einmal pro Woche sichert, verliert im schlimmsten Fall die Arbeit einer ganzen Woche. Für die meisten KMU ist eine tägliche Sicherung das Minimum, für Buchhaltung oder Auftragsdaten oft auch häufiger.</p>
+<p>Zweitens: Wie weit müssen Sie zurückgehen können? Verschlüsselungstrojaner oder versehentliche Änderungen werden nicht immer sofort bemerkt. Bewahren Sie deshalb mehrere Versionen auf, etwa tägliche Stände für einige Wochen und monatliche Stände für länger. So finden Sie auch dann noch eine saubere Version, wenn ein Problem erst nach einiger Zeit auffällt. Denken Sie dabei an gesetzliche Aufbewahrungsfristen für Geschäftsunterlagen, die unabhängig vom Backup gelten.</p>
+<h2 id="wiederherstellung-regelmaessig-testen">Wiederherstellung regelmässig testen</h2>
+<p>Ein Backup, das nie getestet wurde, ist eine Hoffnung. Das BSI empfiehlt, den Wiederanlauf zu planen und praktisch zu erproben, damit Probleme vor dem Ernstfall auffallen. Ein einfacher Testplan für KMU:</p>
+<ol><li><strong>Monatlich:</strong> Eine einzelne Datei oder einen Ordner aus dem Backup zurückholen und öffnen.</li><li><strong>Halbjährlich:</strong> Ein ganzes System, etwa die Buchhaltung oder einen virtuellen Server, testweise wiederherstellen und messen, wie lange es dauert.</li><li><strong>Jährlich:</strong> Einen Notfall durchspielen: Was tun wir, wenn morgen früh alle Daten verschlüsselt sind? Wer entscheidet, wer stellt wieder her, was hat Vorrang?</li></ol>
+<p>Notieren Sie die Ergebnisse. Die gemessene Wiederherstellungszeit zeigt Ihnen, ob Ihr Betrieb einen Ausfall verkraften kann.</p>
+<p><strong>Checkliste für Ihre Datensicherung:</strong></p>
+<ul><li>[ ] Alle wichtigen Daten und Systeme sind erfasst, inklusive Cloud-Dienste</li><li>[ ] Mindestens eine Sicherung ist offline oder unveränderlich</li><li>[ ] Backup-Zugänge sind getrennt und mit Mehr-Faktor-Authentifizierung geschützt</li><li>[ ] Sicherungen laufen automatisch, Fehlermeldungen werden gelesen</li><li>[ ] Die Wiederherstellung wurde in den letzten sechs Monaten getestet</li><li>[ ] Die Zuständigkeiten für Backup und Wiederherstellung sind festgelegt</li><li>[ ] Die Notfallanleitung liegt auch auf Papier vor</li></ul>
+<h2 id="wo-der-blick-von-aussen-hilft">Wo der Blick von aussen hilft</h2>
+<p>Backups sehen Sie von aussen nicht. Was man von aussen sieht, sind die Einfallstore, über die Verschlüsselungstrojaner oft ins Netz gelangen: veraltete Software, offene Dienste oder schwacher E-Mail-Schutz. Der kostenlose <a href="https://noxsecure.com/#check">Schnell-Check</a> von Nox zeigt solche Punkte für Ihre Domain. Für eine laufende Beobachtung finden Sie die Angebote unter <a href="https://noxsecure.com/#preise">Preise</a>.</p>
+<h2 id="fazit">Fazit</h2>
+<p>Gute Backups im KMU folgen einem einfachen Prinzip: mehrere Kopien, mindestens eine davon getrennt vom Netz, und eine Wiederherstellung, die regelmässig geübt wird. Wer das umsetzt, verwandelt einen möglichen Totalausfall in einen ärgerlichen, aber überschaubaren Arbeitstag. Nehmen Sie sich den Jahreswechsel als Anlass, Ihr Backup einmal wirklich zu testen.</p>
+<ul class="tags" aria-label="Stichworte"><li>Backups im KMU</li><li>3-2-1-Regel</li><li>Datensicherung</li><li>Ransomware</li><li>Wiederherstellung</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#warum-backups-im-kmu-oft-nicht-genuegen">Warum Backups im KMU oft nicht genügen</a></li><li><a href="#die-3-2-1-regel-als-grundgeruest">Die 3-2-1-Regel als Grundgerüst</a></li><li><a href="#offline-und-unveraenderlich-der-entscheidende-punkt">Offline und unveränderlich: der entscheidende Punkt</a></li><li><a href="#cloud-dienste-nicht-vergessen">Cloud-Dienste nicht vergessen</a></li><li><a href="#wiederherstellung-regelmaessig-testen">Wiederherstellung regelmässig testen</a></li><li><a href="#wo-der-blick-von-aussen-hilft">Wo der Blick von aussen hilft</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/passkeys-kmu-anmelden-ohne-passwort/" data-cat="grundlagen"><div class="bimg"><img src="/img/blog/passkeys-kmu-anmelden-ohne-passwort.png" alt="Hand berührt den Fingerabdrucksensor eines Laptops, daneben Smartphone und Hardware-Sicherheitsschlüssel" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Grundlagen</span><i>·</i><time datetime="2026-12-25T06:30:00.000Z">25. Dez. 2026</time></div><h3>Passkeys im KMU: Anmelden ohne Passwort</h3><p>Passkeys ersetzen Passwörter und schützen wirksam vor Phishing. So funktionieren sie und so führen KMU sie Schritt für Schritt im Betrieb ein.</p></div></a><a class="card" href="/blog/phishing-festtage-kmu/" data-cat="grundlagen"><div class="bimg"><img src="/img/blog/phishing-festtage-kmu.jpg" alt="Mehrere schlichte Pakete mit Schnur vor einer Haustür im Winter" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Grundlagen</span><i>·</i><time datetime="2026-12-19T06:30:00.000Z">19. Dez. 2026</time></div><h3>Phishing an den Festtagen: So schützen KMU ihr Team</h3><p>Vor Weihnachten häufen sich gefälschte Paket-, Rechnungs- und Chef-Mails. Woran Ihr Team sie erkennt und welche einfachen Regeln Schaden verhindern.</p></div></a><a class="card" href="/blog/sicherheits-rating-blick-von-aussen/" data-cat="grundlagen"><div class="bimg"><img src="/img/blog/sicherheits-rating-blick-von-aussen.jpg" alt="Moderne Glasfassade eines Bürogebäudes in der Abenddämmerung, von der gegenüberliegenden Strassenseite aus gesehen" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Grundlagen</span><i>·</i><time datetime="2026-12-15T20:00:00.000Z">15. Dez. 2026</time></div><h3>Sicherheits-Rating: Was der Blick von aussen zeigt</h3><p>Was ein externes Sicherheits-Rating über Ihre Firma zeigt, wo seine Grenzen liegen und wie Sie Note und Befunde sinnvoll nutzen.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>

@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Tue, 29 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>Backups im KMU: Die 3-2-1-Regel richtig umsetzen</title>
+<link>https://noxsecure.com/blog/backups-kmu-3-2-1-regel/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/backups-kmu-3-2-1-regel/</guid>
+<pubDate>Wed, 30 Dec 2026 06:30:00 GMT</pubDate>
+<description>Ein Backup hilft nur, wenn die Wiederherstellung klappt. Wie KMU Datensicherung offline, unveränderlich und regelmässig getestet aufbauen.</description>
+<category>Grundlagen</category>
+<enclosure url="https://noxsecure.com/img/blog/backups-kmu-3-2-1-regel.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>Domain-Schutz: So bleibt Ihre Firmendomain sicher</title>
 <link>https://noxsecure.com/blog/domain-schutz-kmu-ablauf-registrar/</link>
