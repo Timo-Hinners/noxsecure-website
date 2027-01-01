@@ -20,7 +20,7 @@ const h2 = (t) => `<div style="${F}margin:28px 0 10px;font-size:15px;line-height
 const rows = (list) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 22px">${list.map(([k, v]) => `<tr><td valign="top" style="${F}width:128px;padding:10px 16px 10px 0;border-top:1px solid ${LINE};font-size:14px;line-height:1.55;color:${GREY}">${k}</td><td valign="top" style="${F}padding:10px 0;border-top:1px solid ${LINE};font-size:14px;line-height:1.55;color:${INK}">${v}</td></tr>`).join("")}<tr><td colspan="2" style="border-top:1px solid ${LINE};font-size:0;line-height:0;height:1px">&nbsp;</td></tr></table>`;
 const button = (href, t) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 22px"><tr><td style="background:${INK}"><a href="${esc(href)}" style="${F}display:inline-block;padding:13px 22px;font-size:14px;line-height:1.4;font-weight:500;color:#ffffff;text-decoration:none">${t}</a></td></tr></table>`;
 const quote = (t) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="${F}border-left:2px solid ${LINE};padding:2px 0 2px 16px;font-size:14px;line-height:1.6;color:${GREY};white-space:pre-wrap">${esc(t)}</td></tr></table>`;
-const CHIP = { fail: ["Handeln", "#c4291c", "#f8e5e4"], warn: ["Verbessern", "#a86400", "#f5ece0"] };
+const CHIP = { fail: ["Handeln", "#c4291c", "#f8e5e4"], warn: ["Verbessern", "#a86400", "#f5ece0"], info: ["Hinweis", "#4a5057", "#ececea"], ok: ["In Ordnung", "#17703f", "#e3f0e8"] };
 const chip = (s) => `<span style="display:inline-block;padding:1px 7px;font-size:12px;line-height:1.5;font-weight:600;color:${CHIP[s][1]};background:${CHIP[s][2]}">${CHIP[s][0]}</span>`;
 
 /** o: {subject, title, meta: [[label, value]], pre, body, foot, text} → {subject, html, text} */
@@ -135,3 +135,21 @@ export const teamLeadMail = (r, g) => mail({
   body: rows([["Domain", esc(r.domain)], ["E-Mail", mailto(r.email)], ["Gesamtnote", g ? `${esc(g.letter)}, ${esc(g.score)} von 1000 Punkten` : "Keine"]]) + button(`${SITE}/team/#kunden/firmen`, "Im Dashboard öffnen"),
   text: `Domain: ${r.domain}\nE-Mail: ${r.email}${g ? `\nGesamtnote: ${g.letter}, ${g.score} von 1000` : ""}\nDashboard: ${SITE}/team/#kunden/firmen`,
 });
+// ── full report from the dashboard and alarms of the monitor (nox-scan) ──
+export const fullReportMail = (domain, g, at, areas) => mail({
+  subject: `Ihr Vollbericht für ${domain}`, title: "Ihr Vollbericht", at, pre: `Der Vollbericht für ${domain} liegt als PDF bei.`, meta: [["Für", esc(domain)]],
+  body: p("Guten Tag") + p(`im Anhang finden Sie den Vollbericht für ${esc(domain)}. Er enthält die Grundprüfung mit Note und die vertieften Bereiche, jeweils mit Befund und Massnahme.`)
+    + rows([["Domain", esc(domain)], ...(g ? [["Gesamtnote", `${esc(g.letter)}, ${esc(g.score)} von 1000 Punkten`]] : []), ...areas.map(([k, v]) => [esc(k), esc(v)])])
+    + p("Die Massnahmen sind nach Dringlichkeit geordnet. Haben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail."),
+  text: `Guten Tag\n\nim Anhang finden Sie den Vollbericht für ${domain}.\n\n${g ? `Gesamtnote: ${g.letter}, ${g.score} von 1000 Punkten\n` : ""}${areas.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nHaben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail.`,
+});
+export function alertMail(domain, alerts, at) {
+  const n = alerts.length, what = n === 1 ? "eine Änderung" : `${n} Änderungen`, foot = "Sie erhalten diese E-Mail, weil für diese Domain die Nox-Überwachung eingerichtet ist. Zum Abbestellen antworten Sie auf diese E-Mail.";
+  return mail({
+    subject: `Nox-Überwachung: ${n === 1 ? alerts[0].title : `${n} Änderungen bei ${domain}`}`, title: n === 1 ? "Änderung erkannt" : "Änderungen erkannt", at, pre: alerts[0].title, meta: [["Für", esc(domain)]], foot: esc(foot), footText: foot,
+    body: p("Guten Tag") + p(`die Überwachung hat bei ${esc(domain)} ${what} festgestellt.`)
+      + alerts.slice(0, 20).map((a) => h2(`${esc(a.title)} &nbsp;${chip(CHIP[a.status] ? a.status : "info")}`) + (a.detail ? p(esc(a.detail).replace(/\n/g, "<br>")) : "")).join("")
+      + p("Möchten Sie den aktuellen Vollbericht? Antworten Sie einfach auf diese E-Mail."),
+    text: `Guten Tag\n\ndie Überwachung hat bei ${domain} ${what} festgestellt.\n\n${alerts.slice(0, 20).map((a) => `- ${a.title}${a.detail ? `\n  ${a.detail.replace(/\n/g, "\n  ")}` : ""}`).join("\n")}\n\nMöchten Sie den aktuellen Vollbericht? Antworten Sie einfach auf diese E-Mail.`,
+  });
+}
