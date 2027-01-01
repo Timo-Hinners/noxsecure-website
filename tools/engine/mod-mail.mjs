@@ -17,7 +17,7 @@ const SELECTORS = ["default", "selector1", "selector2", "google", "k1", "k2", "k
   "strato-dkim-0002", "strato-dkim-0003", "mail2", "selector", "dkim2048", "20230601", "krs", "hs1", "hs2", "cf2024-1", "litesrv", "amazonses"];
 
 /** follow SPF through every include and redirect: how many DNS lookups does a receiver need, and does any of them lead nowhere */
-async function spfWalk(name, st, depth = 0) {
+async function spfWalk(name, st, depth = 0, redirected = false) {
   if (depth > 8 || st.fetched > 30 || st.seen.has(name)) return null;
   st.seen.add(name); st.fetched++;
   const recs = txt(await dns(name, "TXT", { soft: depth > 0 })).filter((t) => /^v=spf1(\s|$)/i.test(t));
@@ -25,10 +25,10 @@ async function spfWalk(name, st, depth = 0) {
   if (recs.length !== 1) return recs.length ? recs[0] : null;
   for (const term of recs[0].split(/\s+/).slice(1)) {
     const m = /^([+~?-]?)(include|a|mx|ptr|exists|all|ip4|ip6)(?:[:/](.*))?$/i.exec(term), red = /^redirect=(.+)$/i.exec(term);
-    if (red) { st.lookups++; if (!/%/.test(red[1]) && (await spfWalk(host(red[1]), st, depth + 1)) === null) st.voids++; continue; }
+    if (red) { st.lookups++; if (!/%/.test(red[1]) && (await spfWalk(host(red[1]), st, depth + 1, depth === 0)) === null) st.voids++; continue; }
     if (!m) continue;
     const mech = m[2].toLowerCase();
-    if (mech === "all") { if (depth === 0) st.all = m[1] || "+"; continue; }
+    if (mech === "all") { if (depth === 0) st.all = m[1] || "+"; else if (depth === 1 && redirected) st.redirAll = m[1] || "+"; continue; }
     if (mech === "ptr") st.ptr = true;
     if (["include", "a", "mx", "ptr", "exists"].includes(mech)) st.lookups++;
     if (mech === "include" && m[3] && !/%/.test(m[3])) { if (depth === 0) st.includes.push(host(m[3])); if ((await spfWalk(host(m[3]), st, depth + 1)) === null) st.voids++; }
@@ -50,8 +50,9 @@ export async function run(domain, _ctx) {
   const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
 
   // ── SPF
+  if (st.all === null && st.redirAll) st.all = st.redirAll;   // a redirect hands the decision to the other record
   const spfN = st.top.length, spf = spfN ? { raw: st.top[0], all: st.all, lookups: st.lookups, voids: st.voids, includes: st.includes } : null;
-  const strict = spfN === 1 && (st.all === "-" || (st.all === null && /redirect=/i.test(st.top[0])));
+  const strict = spfN === 1 && st.all === "-";
   if (!spfN) {
     const value = hasMx ? `v=spf1 ${prov?.[2] || "mx"} -all` : "v=spf1 -all";
     add({ id: "m-spf", name: "SPF vorhanden", status: "fail", found: "Die Domain hat keinen SPF-Eintrag.", why: "Ohne SPF kann jeder Server E-Mails mit Ihrer Domain als Absender einliefern.",

@@ -6,7 +6,7 @@ export async function run(domain, ctx) {
   const names = [domain, `www.${domain}`], hosts = [];
   for (const h of names) { const r = await resolve(h); if (r.pub.length && r.pub.length === r.ips.length) hosts.push({ h, ip: r.pub[0] }); }
   const probed = (await Promise.all(hosts.map(({ h, ip }) => probeHost(ctx.connect, ip, h, { timeout: 6000 })))).filter((p) => p.reached);
-  const f = [], add = (x) => f.push(x);
+  const f = [], add = (x) => f.push(x.host ? { ...x, id: `${x.id}:${x.host}` } : x);   // one finding per host keeps its own id
   if (!probed.length) {
     add({ id: "tls-none", name: "HTTPS erreichbar", status: "info", found: `Auf ${domain} antwortet kein Webserver über HTTPS (Port 443).`, why: "Ohne HTTPS-Dienst gibt es keine Verschlüsselung zu prüfen.", fix: "Keine Massnahme nötig, wenn die Domain keine Website hat." });
     return { summary: "Kein HTTPS-Dienst gefunden.", counts: counts(f), findings: f, data: { hosts: [], pqReady: false, pqText: "Kein HTTPS-Dienst gefunden." } };

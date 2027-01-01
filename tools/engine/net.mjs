@@ -99,7 +99,13 @@ const ORGS = [[/cloudflare/i, "Cloudflare"], [/amazon|aws/i, "Amazon AWS"], [/go
   [/^nine\b|nine-ch/i, "Nine"], [/exoscale/i, "Exoscale"], [/ionos|1and1|oneandone/i, "IONOS"], [/strato/i, "Strato"], [/all-inkl|neue-medien/i, "All-Inkl"], [/netcup/i, "netcup"], [/contabo/i, "Contabo"],
   [/squarespace/i, "Squarespace"], [/automattic/i, "Automattic"], [/shopify/i, "Shopify"], [/wix/i, "Wix"], [/green\.ch|greench/i, "green.ch"], [/init7/i, "Init7"], [/sunrise|upc/i, "Sunrise"], [/hosttech/i, "hosttech"],
   [/novatrend/i, "Novatrend"], [/netzone/i, "Netzone"], [/leaseweb/i, "Leaseweb"], [/vultr|choopa/i, "Vultr"], [/scaleway|online s\.a\.s/i, "Scaleway"], [/telekom|dtag/i, "Deutsche Telekom"], [/host ?europe|godaddy/i, "GoDaddy"], [/united-internet/i, "United Internet"]];
-const orgName = (raw) => { for (const [re, n] of ORGS) if (re.test(raw)) return n; const s = raw.split(",")[0].replace(/[-_ ]?(AS|ASN|NET)\d*$/i, "").replace(/[-_]/g, " ").trim(); return s ? s.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()).slice(0, 40) : null; };
+const orgName = (raw) => { for (const [re, n] of ORGS) if (re.test(raw)) return n;
+  // Team Cymru gives "HANDLE - Long Name, CC" or "HANDLE Long Name, CC": keep the long name
+  const full = raw.replace(/,\s*[A-Z]{2}$/, "").trim(), long = full.includes(" - ") ? full.split(" - ").slice(1).join(" - ") : full.replace(/^[A-Z0-9][A-Z0-9_-]*\s+(?=\S)/, "");
+  let s = (long || full).split(",")[0].replace(/[-_ ]?(AS|ASN|NET)\d*$/i, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
+  if (s && s === s.toUpperCase()) s = s.toLowerCase().replace(/(^|[\s-])\S/g, (c) => c.toUpperCase());
+  return s ? s.slice(0, 40) : null; };
+export const _orgName = orgName;
 const asnSeen = new Map();
 export async function network(ip) {
   if (!publicV4(ip)) return null;

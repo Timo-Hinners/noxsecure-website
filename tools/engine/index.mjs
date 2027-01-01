@@ -17,3 +17,12 @@ export async function runModule(module, domain, ctx) {
   const budget = BUDGET[ctx.level === "preview" ? "preview" : "full"][module];
   return await withTimeout(m.run(domain, { ...ctx, budget }), budget + 10000);
 }
+/** small shared store (table nox_cache) for answers that rarely change: support dates, names once seen in certificate registers */
+export function restCache(url, key) {
+  const h = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
+  return {
+    get: async (k) => { try { const r = await fetch(`${url}/rest/v1/nox_cache?select=value&key=eq.${encodeURIComponent(k)}&expires_at=gt.${new Date().toISOString()}`, { headers: h }); return r.ok ? (await r.json())[0]?.value ?? null : null; } catch { return null; } },
+    set: async (k, v, ttl) => { try { await (await fetch(`${url}/rest/v1/nox_cache`, { method: "POST", headers: { ...h, Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ key: k, value: v, expires_at: new Date(Date.now() + ttl * 1000).toISOString() }) })).body?.cancel(); } catch { /* best effort */ } },
+  };
+}
+export { cleanDomain } from "./net.mjs";

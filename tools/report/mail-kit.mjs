@@ -83,12 +83,12 @@ export const replyMail = (subject, body, orig) => mail({
   text: `${body}\n\nIhre Nachricht vom ${date(orig.created_at)}:\n${orig.message}`,
 });
 // ── report (nox-send) and tips (nox-report) ──
-export const reportMail = (domain, g, at, href) => mail({
+export const reportMail = (domain, g, at, href, extra = "") => mail({
   subject: `Ihr Sicherheitsbericht für ${domain}`, title: "Ihr Sicherheitsbericht", at, pre: `Der Bericht für ${domain} liegt als PDF bei.`, meta: [["Für", esc(domain)]],
   body: p("Guten Tag") + p(`im Anhang finden Sie den Sicherheitsbericht für ${esc(domain)}, den Sie auf noxsecure.com angefordert haben. Darin steht zu jedem Befund, was wir von aussen gesehen haben und wie Sie ihn beheben.`)
-    + rows([["Domain", esc(domain)], ["Gesamtnote", `${esc(g.letter)}, ${esc(g.score)} von 1000 Punkten`], ["Bericht", `Als PDF im Anhang, oder ${link(href, "hier herunterladen")} (30 Tage gültig)`]])
+    + rows([["Domain", esc(domain)], ["Gesamtnote", `${esc(g.letter)}, ${esc(g.score)} von 1000 Punkten`], ...(extra ? [["Zusätzlich geprüft", esc(extra)]] : []), ["Bericht", `Als PDF im Anhang, oder ${link(href, "hier herunterladen")} (30 Tage gültig)`]])
     + p("Haben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail, ich helfe Ihnen gerne weiter."),
-  text: `Guten Tag\n\nim Anhang finden Sie den Sicherheitsbericht für ${domain}, den Sie auf noxsecure.com angefordert haben.\n\nGesamtnote: ${g.letter}, ${g.score} von 1000 Punkten\nHerunterladen (30 Tage gültig): ${href}\n\nHaben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail, ich helfe Ihnen gerne weiter.`,
+  text: `Guten Tag\n\nim Anhang finden Sie den Sicherheitsbericht für ${domain}, den Sie auf noxsecure.com angefordert haben.\n\nGesamtnote: ${g.letter}, ${g.score} von 1000 Punkten${extra ? `\nZusätzlich geprüft: ${extra}` : ""}\nHerunterladen (30 Tage gültig): ${href}\n\nHaben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail, ich helfe Ihnen gerne weiter.`,
 });
 export function confirmMail(domain, token) {
   const href = `${SITE}/#bericht/bestaetigen/${token}`, foot = "Sie haben nichts bestellt? Dann ignorieren Sie diese E-Mail. Ohne Bestätigung senden wir nichts weiter und löschen die Anfrage nach 30 Tagen.";
@@ -136,15 +136,19 @@ export const teamLeadMail = (r, g) => mail({
   text: `Domain: ${r.domain}\nE-Mail: ${r.email}${g ? `\nGesamtnote: ${g.letter}, ${g.score} von 1000` : ""}\nDashboard: ${SITE}/team/#kunden/firmen`,
 });
 // ── full report from the dashboard and alarms of the monitor (nox-scan) ──
-export const fullReportMail = (domain, g, at, areas) => mail({
-  subject: `Ihr Vollbericht für ${domain}`, title: "Ihr Vollbericht", at, pre: `Der Vollbericht für ${domain} liegt als PDF bei.`, meta: [["Für", esc(domain)]],
-  body: p("Guten Tag") + p(`im Anhang finden Sie den Vollbericht für ${esc(domain)}. Er enthält die Grundprüfung mit Note und die vertieften Bereiche, jeweils mit Befund und Massnahme.`)
-    + rows([["Domain", esc(domain)], ...(g ? [["Gesamtnote", `${esc(g.letter)}, ${esc(g.score)} von 1000 Punkten`]] : []), ...areas.map(([k, v]) => [esc(k), esc(v)])])
-    + p("Die Massnahmen sind nach Dringlichkeit geordnet. Haben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail."),
-  text: `Guten Tag\n\nim Anhang finden Sie den Vollbericht für ${domain}.\n\n${g ? `Gesamtnote: ${g.letter}, ${g.score} von 1000 Punkten\n` : ""}${areas.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nHaben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail.`,
-});
+const MONITOR_FOOT = "Sie erhalten diese E-Mail, weil für diese Domain die Nox-Überwachung eingerichtet ist. Zum Abbestellen antworten Sie auf diese E-Mail.";
+export function fullReportMail(domain, g, at, areas, monthly = false) {
+  const intro = monthly ? `im Anhang finden Sie den Monatsbericht für ${domain}: die Grundprüfung mit Note und die vertieften Bereiche, jeweils mit Befund und Massnahme.` : `im Anhang finden Sie den Vollbericht für ${domain}. Er enthält die Grundprüfung mit Note und die vertieften Bereiche, jeweils mit Befund und Massnahme.`;
+  const grade = g ? `${g.letter}, ${g.score} von 1000 Punkten` : "", close = "Die Massnahmen sind nach Dringlichkeit geordnet. Haben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail.";
+  return mail({
+    subject: monthly ? `Monatsbericht für ${domain}` : `Ihr Vollbericht für ${domain}`, title: monthly ? "Ihr Monatsbericht" : "Ihr Vollbericht", at, pre: `Der ${monthly ? "Monatsbericht" : "Vollbericht"} für ${domain} liegt als PDF bei.`, meta: [["Für", esc(domain)]],
+    ...(monthly ? { foot: esc(MONITOR_FOOT), footText: MONITOR_FOOT } : {}),
+    body: p("Guten Tag") + p(esc(intro)) + rows([["Domain", esc(domain)], ...(g ? [["Gesamtnote", esc(grade)]] : []), ...areas.map(([k, v]) => [esc(k), esc(v)])]) + p(esc(close)),
+    text: `Guten Tag\n\n${intro}\n\n${g ? `Gesamtnote: ${grade}\n` : ""}${areas.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${close}`,
+  });
+}
 export function alertMail(domain, alerts, at) {
-  const n = alerts.length, what = n === 1 ? "eine Änderung" : `${n} Änderungen`, foot = "Sie erhalten diese E-Mail, weil für diese Domain die Nox-Überwachung eingerichtet ist. Zum Abbestellen antworten Sie auf diese E-Mail.";
+  const n = alerts.length, what = n === 1 ? "eine Änderung" : `${n} Änderungen`, foot = MONITOR_FOOT;
   return mail({
     subject: `Nox-Überwachung: ${n === 1 ? alerts[0].title : `${n} Änderungen bei ${domain}`}`, title: n === 1 ? "Änderung erkannt" : "Änderungen erkannt", at, pre: alerts[0].title, meta: [["Für", esc(domain)]], foot: esc(foot), footText: foot,
     body: p("Guten Tag") + p(`die Überwachung hat bei ${esc(domain)} ${what} festgestellt.`)

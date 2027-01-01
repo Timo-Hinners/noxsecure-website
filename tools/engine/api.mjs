@@ -3,7 +3,7 @@
 import { MODULES, runModule } from "./index.mjs";
 import { diff } from "./diff.mjs";
 import { dns, txt, counts, sortFindings, cleanDomain, host } from "./net.mjs";
-import { sections, LABEL } from "../report/sections.mjs";
+import { sections, LABEL, ORDER } from "../report/sections.mjs";
 import { reportPdf } from "../report/report-pdf.mjs";
 import { webLogo, LOGO, alertMail, fullReportMail } from "../report/mail-kit.mjs";
 
@@ -88,6 +88,7 @@ export function handler({ env, connect, pdfLib, fontkit }) {
     }
     return { scan: scanView(s, parts), alerts: alerts.map((a) => alertView(a, new Map([[scan.domain_id, scan.domain]]))) };
   }
+  const areasOf = (map) => ORDER.filter((m) => map[m]).map((m) => [LABEL[m], map[m].summary]);
   async function pdfOf(scan) {
     const parts = await loadParts(scan.id), map = partsMap(parts), base = map.base;
     if (!base) throw new Fail("invalid");
@@ -109,6 +110,13 @@ export function handler({ env, connect, pdfLib, fontkit }) {
         if (a === "module") { const domain = cleanDomain(b.domain); if (!domain || !MODULES.includes(b.module) || b.module === "base") throw new Fail("invalid"); return json(o, { ok: true, result: await runModule(b.module, domain, { connect, level: "preview", cache }) }); }
         if (a === "cron_run") { const scan = await loadScan(b.scan_id); if (!scan.modules.includes(b.module)) throw new Fail("invalid"); return json(o, { ok: true, part: partView(await runPart(scan, b.module)) }); }
         if (a === "cron_finish") return json(o, { ok: true, ...(await finish(await loadScan(b.scan_id))) });
+        if (a === "cron_report") {   // once a month: the full report to the alert addresses of a monitored domain
+          const scan = await loadScan(b.scan_id), d = scan.domain_id ? (await rows(`nox_domains?select=alert_emails&id=eq.${scan.domain_id}`))[0] : null;
+          if (!d?.alert_emails?.length) return json(o, { ok: true, sent: 0 });
+          const { pdf, g, map, filename } = await pdfOf(scan), m = fullReportMail(scan.domain, g, scan.started_at, areasOf(map), true); let sent = 0;
+          for (const to of d.alert_emails.slice(0, 5)) if (await sendMail(to, m, { pdf, filename })) sent++;
+          return json(o, { ok: true, sent });
+        }
         throw new Fail("invalid");
       }
       // ── the team ──
@@ -164,8 +172,7 @@ export function handler({ env, connect, pdfLib, fontkit }) {
       if (a === "scan_send") {
         const to = String(b.email || "").trim().toLowerCase(); if (!EMAIL.test(to)) throw new Fail("invalid");
         const scan = await loadScan(b.id), { pdf, g, map, filename } = await pdfOf(scan), name = me?.sig_name || me?.name || "Nox Security";
-        const areas = Object.keys(map).filter((m) => m !== "base").map((m) => [LABEL[m], map[m].summary]);
-        if (!(await sendMail(to, fullReportMail(scan.domain, g, scan.started_at, areas), { from: `"${name.replace(/[<>"\\\r\n]/g, "")} · Nox Security" <team@noxsecure.com>`, replyTo: "info@noxsecure.com", pdf, filename }))) throw new Fail("mail", 502);
+        if (!(await sendMail(to, fullReportMail(scan.domain, g, scan.started_at, areasOf(map)), { from: `"${name.replace(/[<>"\\\r\n]/g, "")} · Nox Security" <team@noxsecure.com>`, replyTo: "info@noxsecure.com", pdf, filename }))) throw new Fail("mail", 502);
         return json(o, { ok: true });
       }
       if (a === "scan_alerts") { const q = `${UUID.test(String(b.domain_id || "")) ? `&domain_id=eq.${b.domain_id}` : ""}${b.open ? "&seen_at=is.null" : ""}`, [al, ds] = await Promise.all([rows(`nox_alerts?order=created_at.desc&limit=200${q}`), rows("nox_domains?select=id,domain")]);

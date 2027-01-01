@@ -145,7 +145,7 @@ export async function reportPdf({ PDFDocument, rgb, setCharacterSpacing }, fontk
     return out;
   };
   const codeBoxes = (k, w) => {   // a very long value continues in further boxes, so no box is taller than a page
-    const label = clip(k?.label, 120), L = codeLines(clip(k?.value, 4000), w - 24);
+    const label = clip(k?.label, 120), rows = String(k?.value ?? "").slice(0, 4000).split(/\r?\n/).slice(0, 60).filter((ln) => ln.trim()), L = (rows.length ? rows : [""]).flatMap((ln) => codeLines(clip(ln, 4000), w - 24));   // a file to copy keeps its lines
     return chunks(L, 36).map((ls, i) => {
       const lab = i === 0 && label ? wrap([[label, 500, GREY]], 11, w - 24) : [], lh = lab.length * 16.5 + (lab.length ? 3 : 0), h = 9 + lh + ls.length * CS * CLH + 9;
       return { h, draw: (x, y) => { rect(x, y, w, h, INK, 0.045); drawLines(lab, x + 12, y + 9, 11, 1.5); ls.forEach((l, j) => text(l, x + 12, y + 9 + lh + j * CS * CLH, { s: CS, lh: CLH, ls: CLS })); } };
