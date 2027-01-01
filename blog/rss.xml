@@ -6,7 +6,25 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Thu, 31 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 11:35:14 GMT</lastBuildDate>
+<item>
+<title>DMARC einrichten: Schritt für Schritt zu p=reject</title>
+<link>https://noxsecure.com/blog/dmarc-einrichten-schritt-fuer-schritt/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/dmarc-einrichten-schritt-fuer-schritt/</guid>
+<pubDate>Fri, 01 Jan 2027 11:35:14 GMT</pubDate>
+<description>DMARC sicher einführen: Wie KMU mit SPF und DKIM starten, Berichte auswerten und Schritt für Schritt zu p=reject wechseln, ohne echte Mails zu verlieren.</description>
+<category>E-Mail-Schutz</category>
+<enclosure url="https://noxsecure.com/img/blog/dmarc-einrichten-schritt-fuer-schritt.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>Rechnungsbetrug: Wenn sich die Bankverbindung ändert</title>
+<link>https://noxsecure.com/blog/rechnungsbetrug-bankverbindung-geaendert/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/rechnungsbetrug-bankverbindung-geaendert/</guid>
+<pubDate>Fri, 01 Jan 2027 06:30:00 GMT</pubDate>
+<description>Gefälschte Lieferantenrechnungen mit neuer IBAN treffen auch KMU. So funktioniert die Masche und so sichern Sie Ihre Zahlungsprozesse wirksam ab.</description>
+<category>Lieferanten-Risiko</category>
+<enclosure url="https://noxsecure.com/img/blog/rechnungsbetrug-bankverbindung-geaendert.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>Meldepflicht für Cyberangriffe: Gilt sie für Ihr KMU?</title>
 <link>https://noxsecure.com/blog/meldepflicht-cyberangriffe-schweiz-kmu/</link>

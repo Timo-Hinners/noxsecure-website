@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMARC einrichten: Schritt für Schritt zu p=reject | Nox Security</title>
+<meta name="description" content="DMARC sicher einführen: Wie KMU mit SPF und DKIM starten, Berichte auswerten und Schritt für Schritt zu p=reject wechseln, ohne echte Mails zu verlieren.">
+<link rel="canonical" href="https://noxsecure.com/blog/dmarc-einrichten-schritt-fuer-schritt/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DMARC einrichten: Schritt für Schritt zu p=reject | Nox Security">
+<meta property="og:description" content="DMARC sicher einführen: Wie KMU mit SPF und DKIM starten, Berichte auswerten und Schritt für Schritt zu p=reject wechseln, ohne echte Mails zu verlieren.">
+<meta property="og:url" content="https://noxsecure.com/blog/dmarc-einrichten-schritt-fuer-schritt/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/dmarc-einrichten-schritt-fuer-schritt.jpg">
+<meta property="og:image:alt" content="Aufgeräumter Holztisch von oben mit Laptop, Notizbuch und versiegelten Briefumschlägen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DMARC einrichten: Schritt für Schritt zu p=reject | Nox Security">
+<meta name="twitter:description" content="DMARC sicher einführen: Wie KMU mit SPF und DKIM starten, Berichte auswerten und Schritt für Schritt zu p=reject wechseln, ohne echte Mails zu verlieren.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/dmarc-einrichten-schritt-fuer-schritt.jpg">
+<meta property="article:published_time" content="2027-01-01T11:35:14.269Z">
+<meta property="article:modified_time" content="2027-01-01T11:35:14.269Z">
+<meta property="article:section" content="E-Mail-Schutz">
+<meta property="article:tag" content="DMARC einrichten">
+<meta property="article:tag" content="DMARC p=reject">
+<meta property="article:tag" content="SPF DKIM DMARC">
+<meta property="article:tag" content="E-Mail-Spoofing verhindern">
+<meta property="article:tag" content="DMARC KMU">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5cfad9b753">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DMARC einrichten: Schritt für Schritt zu p=reject","description":"DMARC sicher einführen: Wie KMU mit SPF und DKIM starten, Berichte auswerten und Schritt für Schritt zu p=reject wechseln, ohne echte Mails zu verlieren.","image":["https://noxsecure.com/img/blog/dmarc-einrichten-schritt-fuer-schritt.jpg"],"datePublished":"2027-01-01T11:35:14.269Z","dateModified":"2027-01-01T11:35:14.269Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/dmarc-einrichten-schritt-fuer-schritt/"},"inLanguage":"de-CH","keywords":"DMARC einrichten, DMARC p=reject, SPF DKIM DMARC, E-Mail-Spoofing verhindern, DMARC KMU","articleSection":"E-Mail-Schutz","wordCount":890}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"DMARC einrichten: Schritt für Schritt zu p=reject","item":"https://noxsecure.com/blog/dmarc-einrichten-schritt-fuer-schritt/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>E-Mail-Schutz</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">E-Mail-Schutz</div><h1>DMARC einrichten: Schritt für Schritt zu p=reject</h1><p class="blead">DMARC sicher einführen: Wie KMU mit SPF und DKIM starten, Berichte auswerten und Schritt für Schritt zu p=reject wechseln, ohne echte Mails zu verlieren.</p><div class="meta"><span class="cat">E-Mail-Schutz</span><i>·</i><time datetime="2027-01-01T11:35:14.269Z">1. Jan. 2027</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/dmarc-einrichten-schritt-fuer-schritt.jpg" alt="Aufgeräumter Holztisch von oben mit Laptop, Notizbuch und versiegelten Briefumschlägen" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p>Wer <strong>DMARC einrichten</strong> will, hat meist ein klares Ziel: Niemand soll mehr E-Mails im Namen der eigenen Firma verschicken können. Der Weg dorthin ist kein grosses Projekt, aber er braucht eine Reihenfolge. Diese Anleitung führt Sie in fünf Schritten von null bis zur strengsten Stufe <code>p=reject</code>, ohne dass dabei echte Mails im Spam landen.</p>
+<h2 id="warum-dmarc-heute-dazugehoert">Warum DMARC heute dazugehört</h2>
+<p>Die Absenderadresse einer E-Mail lässt sich ohne Schutz beliebig fälschen. Genau darauf bauen viele Betrugsversuche auf: eine Rechnung «vom Lieferanten», eine dringende Zahlung «von der Geschäftsleitung». DMARC (festgelegt in <a href="https://www.rfc-editor.org/rfc/rfc7489" rel="noopener" target="_blank">RFC 7489</a>) sagt empfangenden Mailservern, was mit Mails passieren soll, die Ihre Domain nur vortäuschen.</p>
+<p>Dazu kommt ein praktischer Grund: Grosse Postfachanbieter verlangen es zunehmend. Google und Yahoo schreiben seit Februar 2024 für Absender mit mehr als 5000 Mails pro Tag SPF, DKIM und DMARC vor (<a href="https://support.google.com/mail/answer/81126" rel="noopener" target="_blank">Google-Richtlinien für Absender</a>). Microsoft hat für Outlook.com ab Mai 2025 nachgezogen (<a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730" rel="noopener" target="_blank">Microsoft Tech Community</a>). Auch wenn Ihr KMU diese Menge nie erreicht: Wer sauber authentifiziert, kommt verlässlicher im Posteingang an.</p>
+<h2 id="schritt-1-alle-absender-auflisten">Schritt 1: Alle Absender auflisten</h2>
+<p>Bevor Sie einen einzigen DNS-Eintrag ändern, brauchen Sie eine Liste. Wer verschickt alles Mails mit Ihrer Domain?</p>
+<ul><li>Ihr Mailsystem (zum Beispiel Microsoft 365, Google Workspace oder der Hoster)</li><li>Newsletter-Tools und Marketing-Software</li><li>Buchhaltung, CRM und Ticketsystem, die Rechnungen oder Antworten senden</li><li>Website-Formulare und Webshop</li><li>Geräte wie Drucker oder Scanner, die Mails verschicken</li></ul>
+<p>Fragen Sie im Zweifel die Buchhaltung und das Marketing. Vergessene Absender sind der häufigste Grund, weshalb DMARC später echte Mails blockiert.</p>
+<h2 id="schritt-2-spf-und-dkim-sauber-aufsetzen">Schritt 2: SPF und DKIM sauber aufsetzen</h2>
+<p>DMARC prüft nicht selbst, sondern stützt sich auf SPF und DKIM.</p>
+<p><strong>SPF</strong> ist ein TXT-Eintrag, der erlaubte Server auflistet, zum Beispiel <code>v=spf1 include:spf.protection.outlook.com -all</code>. Pro Domain gibt es genau einen SPF-Eintrag, und er darf höchstens zehn DNS-Abfragen auslösen. Jedes <code>include</code> zählt mit.</p>
+<p><strong>DKIM</strong> signiert jede Mail mit einem Schlüssel. Den öffentlichen Teil legen Sie als DNS-Eintrag ab, den Ihnen Ihr Mailanbieter nennt. Aktivieren Sie DKIM für jeden Dienst aus Ihrer Liste, der es anbietet, und wählen Sie wenn möglich 2048-Bit-Schlüssel.</p>
+<p>Wichtig für DMARC ist die Übereinstimmung: Die Domain, die SPF oder DKIM bestätigt, muss zur sichtbaren Absenderdomain passen.</p>
+<h2 id="schritt-3-dmarc-im-beobachtungsmodus-starten">Schritt 3: DMARC im Beobachtungsmodus starten</h2>
+<p>Jetzt kommt der eigentliche DMARC-Eintrag, ein TXT-Eintrag unter <code>_dmarc.ihredomain.ch</code>:</p>
+<pre><code>v=DMARC1; p=none; rua=mailto:dmarc@ihredomain.ch</code></pre>
+<p><code>p=none</code> bedeutet: noch nichts blockieren, nur berichten. Über <code>rua</code> erhalten Sie täglich zusammengefasste Berichte der grossen Anbieter. Richten Sie dafür ein eigenes Postfach ein oder nutzen Sie einen Dienst, der die XML-Berichte lesbar aufbereitet.</p>
+<h2 id="schritt-4-berichte-zwei-bis-vier-wochen-auswerten">Schritt 4: Berichte zwei bis vier Wochen auswerten</h2>
+<p>Die Berichte zeigen, welche Server in Ihrem Namen senden und ob SPF und DKIM bestehen. Sie finden dort typischerweise drei Gruppen:</p>
+<ol><li><strong>Eigene Dienste, die bestehen:</strong> alles in Ordnung.</li><li><strong>Eigene Dienste, die scheitern:</strong> hier fehlt ein SPF-Include oder DKIM. Nachbessern.</li><li><strong>Fremde Server:</strong> das sind Fälschungsversuche oder Weiterleitungen. Genau diese soll DMARC später stoppen.</li></ol>
+<p>Erst wenn Gruppe 2 leer ist, geht es weiter.</p>
+<h2 id="schritt-5-stufenweise-verschaerfen">Schritt 5: Stufenweise verschärfen</h2>
+<p>Wechseln Sie nicht direkt auf die strengste Stufe. Bewährt hat sich diese Reihenfolge:</p>
+<ol><li><code>p=quarantine; pct=25</code>: ein Viertel der durchgefallenen Mails landet im Spam.</li><li><code>p=quarantine; pct=100</code>: alle durchgefallenen Mails landen im Spam.</li><li><code>p=reject</code>: gefälschte Mails werden gar nicht mehr zugestellt.</li></ol>
+<p>Lassen Sie jede Stufe mindestens eine Woche laufen und prüfen Sie die Berichte. Tauchen neue eigene Absender auf, ergänzen Sie SPF oder DKIM, bevor Sie weitergehen. Behalten Sie <code>rua</code> auch nach <code>p=reject</code> bei, damit Sie neue Dienste früh bemerken.</p>
+<h2 id="haeufige-stolpersteine">Häufige Stolpersteine</h2>
+<ul><li><strong>Mehrere SPF-Einträge:</strong> Dann ist SPF ungültig. Zusammenführen.</li><li><strong>Subdomains vergessen:</strong> Mit <code>sp=</code> legen Sie eine eigene Regel für Subdomains fest.</li><li><strong>Weiterleitungen:</strong> Weitergeleitete Mails scheitern oft an SPF. DKIM hilft, weil die Signatur die Weiterleitung meist übersteht.</li><li><strong>Domains ohne Mailversand:</strong> Auch sie brauchen Schutz. <code>v=spf1 -all</code> und <code>v=DMARC1; p=reject</code> verhindern, dass jemand sie missbraucht.</li></ul>
+<h2 id="wer-im-betrieb-was-uebernimmt">Wer im Betrieb was übernimmt</h2>
+<p>DMARC scheitert selten an der Technik, öfter an unklaren Zuständigkeiten. Klären Sie vor dem Start drei Rollen:</p>
+<ul><li><strong>Wer ändert das DNS?</strong> Das ist meist der Hoster oder der IT-Partner. Halten Sie fest, wie schnell Änderungen umgesetzt werden, damit Sie in der Verschärfungsphase nicht wochenlang warten.</li><li><strong>Wer liest die Berichte?</strong> Eine Person, die Absender einordnen kann. Sie muss nicht technisch sein, aber wissen, welche Tools die Firma nutzt.</li><li><strong>Wer meldet neue Tools?</strong> Jede neue Software, die Mails verschickt, gehört vor dem Start auf die Absenderliste. Am einfachsten ist eine Regel: Kein neues Tool versendet unter der Firmendomain, bevor SPF und DKIM eingerichtet sind.</li></ul>
+<p>Notieren Sie die Werte aller Einträge mit Datum in einem kurzen Dokument. Wechselt der IT-Partner oder der Mailanbieter, wissen alle, was warum gesetzt ist.</p>
+<h2 id="was-in-den-berichten-wirklich-steht">Was in den Berichten wirklich steht</h2>
+<p>Ein DMARC-Bericht ist eine XML-Datei. Darin steht pro sendendem Server: die IP-Adresse, wie viele Mails kamen, ob SPF und DKIM bestanden und ob die Domains übereinstimmten. Mehr nicht. Inhalte von Mails, Empfänger oder Betreffzeilen stehen in den zusammengefassten Berichten nicht.</p>
+<p>Lesen Sie die Berichte darum mit einer einfachen Frage im Kopf: Kenne ich diesen Absender? Gehört eine IP zu Ihrem Mailanbieter oder einem Ihrer Tools, prüfen Sie dort die Einstellungen. Gehört sie niemandem, den Sie kennen, ist es mit hoher Wahrscheinlichkeit ein Fälschungsversuch, und genau den wollen Sie mit <code>p=reject</code> stoppen.</p>
+<h2 id="fazit">Fazit</h2>
+<p>DMARC ist kein Schalter, sondern ein kurzer, geordneter Weg: Absender kennen, SPF und DKIM sauber setzen, beobachten, dann verschärfen. Nach vier bis acht Wochen sind die meisten KMU bei <code>p=reject</code> und damit gegen gefälschte Absender geschützt. Ob Ihre Domain heute schon so weit ist, zeigt Ihnen der kostenlose <a href="https://noxsecure.com/#check">Schnell-Check</a> in wenigen Sekunden. Wie Nox die Einträge bewertet, lesen Sie in der <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<ul class="tags" aria-label="Stichworte"><li>DMARC einrichten</li><li>DMARC p=reject</li><li>SPF DKIM DMARC</li><li>E-Mail-Spoofing verhindern</li><li>DMARC KMU</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#warum-dmarc-heute-dazugehoert">Warum DMARC heute dazugehört</a></li><li><a href="#schritt-1-alle-absender-auflisten">Schritt 1: Alle Absender auflisten</a></li><li><a href="#schritt-2-spf-und-dkim-sauber-aufsetzen">Schritt 2: SPF und DKIM sauber aufsetzen</a></li><li><a href="#schritt-3-dmarc-im-beobachtungsmodus-starten">Schritt 3: DMARC im Beobachtungsmodus starten</a></li><li><a href="#schritt-4-berichte-zwei-bis-vier-wochen-auswerten">Schritt 4: Berichte zwei bis vier Wochen auswerten</a></li><li><a href="#schritt-5-stufenweise-verschaerfen">Schritt 5: Stufenweise verschärfen</a></li><li><a href="#haeufige-stolpersteine">Häufige Stolpersteine</a></li><li><a href="#wer-im-betrieb-was-uebernimmt">Wer im Betrieb was übernimmt</a></li><li><a href="#was-in-den-berichten-wirklich-steht">Was in den Berichten wirklich steht</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/device-code-phishing-microsoft-365/" data-cat="e-mail-schutz"><div class="bimg"><img src="/img/blog/device-code-phishing-microsoft-365.png" alt="Hände halten ein Smartphone über einem aufgeklappten Laptop auf einem hellen Holztisch in einem Besprechungsraum" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">E-Mail-Schutz</span><i>·</i><time datetime="2026-12-28T06:30:00.000Z">28. Dez. 2026</time></div><h3>Device-Code-Phishing: Kontoübernahme ohne Passwort</h3><p>Device-Code-Phishing nutzt die echte Microsoft-Anmeldung, um Konten zu übernehmen. So erkennen KMU die Masche und sperren den Anmeldeweg.</p></div></a><a class="card" href="/blog/rechnungsbetrug-bankverbindung-geaendert/" data-cat="lieferanten-risiko"><div class="bimg"><img src="/img/blog/rechnungsbetrug-bankverbindung-geaendert.png" alt="Person in der Buchhaltung hält einen Telefonhörer und prüft einen Stapel Rechnungen, daneben ein Taschenrechner" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Lieferanten-Risiko</span><i>·</i><time datetime="2027-01-01T06:30:00.000Z">1. Jan. 2027</time></div><h3>Rechnungsbetrug: Wenn sich die Bankverbindung ändert</h3><p>Gefälschte Lieferantenrechnungen mit neuer IBAN treffen auch KMU. So funktioniert die Masche und so sichern Sie Ihre Zahlungsprozesse wirksam ab.</p></div></a><a class="card" href="/blog/meldepflicht-cyberangriffe-schweiz-kmu/" data-cat="datenschutz-und-recht"><div class="bimg"><img src="/img/blog/meldepflicht-cyberangriffe-schweiz-kmu.png" alt="Hände auf einem Klemmbrett mit Checkliste auf einem Schreibtisch, daneben ein zugeklappter Laptop und ein Bürotelefon" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">Datenschutz und Recht</span><i>·</i><time datetime="2026-12-31T06:30:00.000Z">31. Dez. 2026</time></div><h3>Meldepflicht für Cyberangriffe: Gilt sie für Ihr KMU?</h3><p>Seit April 2025 müssen kritische Infrastrukturen Cyberangriffe innert 24 Stunden dem BACS melden. Wer betroffen ist und wie sich KMU vorbereiten.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=36c04adb83"></script>
+</body>
+</html>
