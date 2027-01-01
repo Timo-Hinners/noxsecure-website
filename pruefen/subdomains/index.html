@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subdomains finden: alle Hosts einer Domain prüfen | Nox Security</title>
+<meta name="description" content="Kostenlos sehen, welche Subdomains und Hosts zu Ihrer Domain gehören: aus Zertifikatsregistern und DNS, mit Anbieter, Land und Zertifikat. Bericht als PDF.">
+<link rel="canonical" href="https://noxsecure.com/pruefen/subdomains/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subdomains finden: alle Hosts einer Domain prüfen | Nox Security">
+<meta property="og:description" content="Kostenlos sehen, welche Subdomains und Hosts zu Ihrer Domain gehören: aus Zertifikatsregistern und DNS, mit Anbieter, Land und Zertifikat. Bericht als PDF.">
+<meta property="og:url" content="https://noxsecure.com/pruefen/subdomains/">
+<meta property="og:image" content="https://noxsecure.com/img/laptop.jpg">
+<meta property="og:image:alt" content="Subdomains finden: alle Hosts einer Domain prüfen | Nox Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subdomains finden: alle Hosts einer Domain prüfen | Nox Security">
+<meta name="twitter:description" content="Kostenlos sehen, welche Subdomains und Hosts zu Ihrer Domain gehören: aus Zertifikatsregistern und DNS, mit Anbieter, Land und Zertifikat. Bericht als PDF.">
+<meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=272b144fc2">
+<script src="/pruefen/pruefen.js?v=3cd1c454f4" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=cbb070c0ec">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Subdomain-Check von Nox Security","url":"https://noxsecure.com/pruefen/subdomains/","description":"Kostenlos sehen, welche Subdomains und Hosts zu Ihrer Domain gehören: aus Zertifikatsregistern und DNS, mit Anbieter, Land und Zertifikat. Bericht als PDF.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie finde ich alle Subdomains meiner Domain?","acceptedAnswer":{"@type":"Answer","text":"Domain oben eingeben und nach der Prüfung die E-Mail-Adresse angeben. Der Bericht nennt die Anzahl der gefundenen Hosts und zeigt die ersten fünf im Detail. Alle Hosts stehen im Report."}},{"@type":"Question","name":"Sind meine Subdomains öffentlich sichtbar?","acceptedAnswer":{"@type":"Answer","text":"Meist ja. Jedes öffentlich ausgestellte Zertifikat wird mit seinen Namen in öffentlichen Protokollen eingetragen. Auch DNS-Einträge kann jeder abfragen. Ein unauffälliger Name ist deshalb kein Schutz."}},{"@type":"Question","name":"Was ist eine Subdomain-Übernahme?","acceptedAnswer":{"@type":"Answer","text":"Ein DNS-Eintrag zeigt auf einen Dienst, den es nicht mehr gibt. Belegt jemand anderes den frei gewordenen Namen bei diesem Dienst, erscheinen seine Inhalte unter Ihrer Adresse. Abhilfe: den alten DNS-Eintrag löschen."}},{"@type":"Question","name":"Scannt Nox dabei Ports?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Check nutzt öffentliche Zertifikatsregister, öffentliches DNS und normale Aufrufe über HTTPS, so wie ein Besucher."}},{"@type":"Question","name":"Warum zeigt der kostenlose Bericht nur fünf Hosts?","acceptedAnswer":{"@type":"Answer","text":"Der kostenlose Bericht gibt den Überblick: die Anzahl und fünf Hosts im Detail. Die vollständige Liste gehört zum Report."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Gratis prüfen","item":"https://noxsecure.com/pruefen/"},{"@type":"ListItem","position":3,"name":"Subdomain-Check","item":"https://noxsecure.com/pruefen/subdomains/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog pz">
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>Subdomain-Check</span></div>
+<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>Subdomains finden</h1><p>Zeigt, welche Hosts und Subdomains öffentlich zu Ihrer Domain gehören: aus Zertifikatsregistern und DNS, mit Hosting-Anbieter, Land und Zertifikat. Kostenlos erhalten Sie die Anzahl und die ersten fünf Hosts als PDF-Bericht per E-Mail.</p>
+<form class="pf" data-tool="flaechen-scan" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-send" novalidate>
+<div class="capture"><input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-domain.ch" required maxlength="253" aria-label="Domain"><button class="btn btn--p" type="submit">Domain prüfen</button></div>
+<p class="pf-err" role="alert" hidden></p>
+<p class="pf-n">Der Bericht umfasst die Grundprüfung mit Note: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Dazu kommt der Abschnitt «Angriffsfläche» mit der Anzahl der Hosts und den ersten fünf im Detail. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
+</form>
+<div class="pr" id="pr" hidden></div>
+</section>
+<div class="pbody">
+<article class="bprose">
+<h2>Warum Subdomains zählen</h2>
+<p>Zu einer Domain gehört fast nie nur die Website. Über die Jahre kommen Adressen dazu: shop, mail, intern, test, eine Kampagnenseite, das Portal eines Dienstleisters. Jede dieser Adressen ist ein Host, den jeder im Internet aufrufen kann. Zusammen bilden sie Ihre Angriffsfläche.</p>
+<p>Das Problem ist selten die Hauptseite. Sie wird gepflegt. Heikel sind die vergessenen Adressen: das alte Testsystem, die Seite einer früheren Kampagne, der Eintrag für einen Dienst, den es nicht mehr gibt. Was niemand mehr auf der Liste hat, wird auch nicht aktualisiert.</p>
+
+<h2>Woher Nox die Hosts kennt</h2>
+<ul>
+<li><b>Zertifikatsregister</b>: Jedes öffentlich ausgestellte TLS-Zertifikat wird in öffentlichen Protokollen eingetragen (Certificate Transparency). Darin stehen die Namen, für die es gilt. Diese Protokolle kann jeder durchsuchen.</li>
+<li><b>DNS</b>: Nox fragt gängige Namen wie www, mail oder shop im öffentlichen DNS ab.</li>
+</ul>
+<p>Beides sind öffentliche Quellen. Nox scannt keine Ports und sucht nicht nach versteckten Dateien.</p>
+
+<h2>Was der Check zeigt</h2>
+<ul>
+<li><b>Anzahl der Hosts</b>: wie viele Adressen öffentlich zu Ihrer Domain gehören.</li>
+<li><b>Hosting-Anbieter und Land</b>: bei wem und wo ein Host betrieben wird. So fallen Dienste auf, von denen Sie nichts wussten.</li>
+<li><b>Erreichbarkeit im Web</b>: ob der Host auf einen normalen Aufruf über HTTPS antwortet.</li>
+<li><b>Zertifikat je Host</b>: Aussteller und verbleibende Tage bis zum Ablauf.</li>
+<li><b>Verwaiste Einträge</b>: DNS-Einträge, die auf einen Dienst zeigen, den es nicht mehr gibt.</li>
+</ul>
+<p>Im kostenlosen Bericht stehen die Anzahl und die ersten fünf Hosts im Detail. Alle Hosts stehen im <a href="/#preise">Report</a>.</p>
+
+<h2>Was ein verwaister Eintrag ist</h2>
+<p>Ein Beispiel: Für eine Aktion wurde aktion.ihre-firma.ch eingerichtet und per DNS auf einen Cloud-Dienst geleitet. Nach der Aktion wurde das Konto beim Cloud-Dienst gelöscht, der DNS-Eintrag aber nicht. Die Adresse zeigt nun ins Leere. Kann jemand anderes den frei gewordenen Namen beim Cloud-Dienst neu belegen, erscheinen seine Inhalte unter Ihrer Adresse. Fachleute sprechen von einer Subdomain-Übernahme.</p>
+<p>Die Folge können Phishing-Seiten unter Ihrem Namen sein, mit gültigem Zertifikat. Die Abhilfe ist einfach: DNS-Einträge löschen, sobald der Dienst dahinter nicht mehr gebraucht wird. Nox erkennt solche Einträge und belegt sie. Ausprobiert oder übernommen wird nichts.</p>
+
+<h2>So räumen Sie auf</h2>
+<ul>
+<li><b>Liste führen</b>: Jeder Host hat einen Zweck und eine zuständige Person. Was beides nicht hat, ist ein Kandidat zum Abschalten.</li>
+<li><b>Alte Einträge löschen</b>: Testsysteme, Kampagnenseiten und Adressen früherer Dienstleister zuerst.</li>
+<li><b>Test- und Verwaltungssysteme schützen</b>: Sie gehören hinter ein Login oder ein VPN, nicht offen ins Internet.</li>
+<li><b>Zertifikate automatisch erneuern</b>: Abgelaufene Zertifikate auf Nebenadressen fallen oft zuerst den Kunden auf.</li>
+<li><b>Regelmässig nachsehen</b>: Neue Hosts entstehen laufend, etwa durch Marketing-Tools oder neue Dienstleister.</li>
+</ul>
+
+<h2>Was der Check nicht findet</h2>
+<p>Gefunden wird, was in öffentlichen Registern steht oder auf einen gängigen Namen hört. Ein Host ohne eigenes Zertifikat und mit ungewöhnlichem Namen kann fehlen. Auch hinter einem Platzhalter-Zertifikat (Wildcard) bleiben einzelne Namen verborgen. Systeme, die nur im Firmennetz erreichbar sind, sieht der Check nicht. Welche Dienste auf einem Host laufen, prüft er ebenfalls nicht: Nox scannt keine Ports. Eine kurze Liste ist deshalb kein Beweis, dass es nicht mehr gibt.</p>
+<h2>Häufige Fragen</h2>
+<div class="pzfaq"><details><summary>Wie finde ich alle Subdomains meiner Domain?</summary><p>Domain oben eingeben und nach der Prüfung die E-Mail-Adresse angeben. Der Bericht nennt die Anzahl der gefundenen Hosts und zeigt die ersten fünf im Detail. Alle Hosts stehen im Report.</p></details><details><summary>Sind meine Subdomains öffentlich sichtbar?</summary><p>Meist ja. Jedes öffentlich ausgestellte Zertifikat wird mit seinen Namen in öffentlichen Protokollen eingetragen. Auch DNS-Einträge kann jeder abfragen. Ein unauffälliger Name ist deshalb kein Schutz.</p></details><details><summary>Was ist eine Subdomain-Übernahme?</summary><p>Ein DNS-Eintrag zeigt auf einen Dienst, den es nicht mehr gibt. Belegt jemand anderes den frei gewordenen Namen bei diesem Dienst, erscheinen seine Inhalte unter Ihrer Adresse. Abhilfe: den alten DNS-Eintrag löschen.</p></details><details><summary>Scannt Nox dabei Ports?</summary><p>Nein. Der Check nutzt öffentliche Zertifikatsregister, öffentliches DNS und normale Aufrufe über HTTPS, so wie ein Besucher.</p></details><details><summary>Warum zeigt der kostenlose Bericht nur fünf Hosts?</summary><p>Der kostenlose Bericht gibt den Überblick: die Anzahl und fünf Hosts im Detail. Die vollständige Liste gehört zum Report.</p></details></div>
+</article>
+<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/dmarc/">DMARC-Check<span>Schutz vor gefälschten Absendern</span></a><a href="/pruefen/spf/">SPF-Check<span>Welche Server senden dürfen</span></a><a href="/pruefen/dkim/">DKIM-Check<span>Signatur ausgehender E-Mails</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a><a href="/pruefen/header/">Header-Check<span>Schutz im Browser der Besucher</span></a><a href="/pruefen/post-quanten/">Post-Quanten-Check<span>Schutz vor künftigen Quantenrechnern</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">So sieht ein Bericht aus</h2><p>Gesamtnote von A bis F, Teilnoten für sechs Bereiche und zu jedem offenen Punkt die passende Massnahme. Die Vorschau zeigt ihn am Beispiel einer erfundenen Firma.</p></div><a class="btn" href="/#beispielbericht">Bericht-Vorschau ansehen</a></section>
+</div>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Passende Artikel</h2><div class="grid"><a class="card" href="/blog/domain-schutz-kmu-ablauf-registrar/"><div class="bimg"><img src="/img/blog/domain-schutz-kmu-ablauf-registrar.png" alt="Ruhiges Büro mit verschlossenem Schlüsselkasten an der Wand, Holzschreibtisch und Ordnerregal, Blick auf ein Bergdorf" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>Domain-Schutz: So bleibt Ihre Firmendomain sicher</h3><p>Abgelaufene oder gekaperte Domains legen Website und E-Mail lahm. Fünf Schritte, mit denen KMU Ablauf, Registrar-Konto und Änderungen absichern.</p></div></a><a class="card" href="/blog/mta-sts-e-mail-transport-absichern/"><div class="bimg"><img src="/img/blog/mta-sts-e-mail-transport-absichern.png" alt="Geöffneter Netzwerkschrank mit geordneten blauen Kabeln und Statuslichtern in einem hellen Büroraum" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>MTA-STS: E-Mails auf dem Transportweg absichern</h3><p>MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.</p></div></a><a class="card" href="/blog/dnssec-caa-dns-schutz/"><div class="bimg"><img src="/img/blog/dnssec-caa-dns-schutz.jpg" alt="Ruhiger Gang in einem Serverraum mit Reihen von Server-Racks und geordneten Kabeln" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz</h3><p>DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=abcab3db8d"></script>
+</body>
+</html>

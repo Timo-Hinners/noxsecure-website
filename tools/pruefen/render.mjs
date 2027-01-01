@@ -23,10 +23,10 @@ const relatedPosts = (t, posts) => posts.filter((p) => t.match.test([p.title, p.
 const postCard = (p) => `<a class="card" href="/blog/${esc(p.slug)}/">${p.image_url ? `<div class="bimg"><img src="${esc(p.image_url)}" alt="${esc(p.image_alt || "")}" width="1600" height="900" loading="lazy" decoding="async"></div>` : `<div class="bimg"></div>`}<div class="tx"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div></a>`;
 
 function form(t) {
-  return `<form class="pf" data-tool="${t.slug}" data-endpoint="${ENDPOINT}" novalidate>
+  return `<form class="pf" data-tool="${t.tool || t.slug}" data-endpoint="${ENDPOINT}" novalidate>
 <div class="capture"><input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-domain.ch" required maxlength="253" aria-label="Domain"><button class="btn btn--p" type="submit">Domain prüfen</button></div>
 <p class="pf-err" role="alert" hidden></p>
-<p class="pf-n">Der Bericht umfasst ${esc(t.covers)} und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
+<p class="pf-n">${t.covers ? `Der Bericht umfasst ${esc(t.covers)} und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software.` : "Der Bericht umfasst die Grundprüfung mit Note: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software."} ${t.plus ? esc(t.plus) + " " : ""}Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
 </form>
 <div class="pr" id="pr" hidden></div>`;
 }
@@ -63,7 +63,7 @@ ${rel.length ? `<section class="rel" aria-labelledby="rel-h"><div class="wrap"><
 function hubPage(v) {
   const url = `${SITE}/pruefen/`;
   const title = "Gratis Sicherheits-Checks für Domain und Website | Nox Security";
-  const description = "Kostenlose Einzelprüfungen für Ihre Domain: DMARC, SPF, DKIM, SSL-Zertifikat und Sicherheits-Header. Ohne Konto, der Bericht kommt als PDF per E-Mail.";
+  const description = "Kostenlose Einzelprüfungen für Ihre Domain: DMARC, SPF, DKIM, SSL-Zertifikat, Sicherheits-Header und mehr. Ohne Konto, der Bericht kommt als PDF per E-Mail.";
   const ld = [
     { "@context": "https://schema.org", "@type": "CollectionPage", name: "Gratis prüfen", url, description, inLanguage: "de-CH", publisher: PUBLISHER,
       hasPart: TOOLS.map((t) => ({ "@type": "WebApplication", name: t.name, url: `${SITE}/pruefen/${t.slug}/` })) },
@@ -74,9 +74,9 @@ function hubPage(v) {
 <main class="blog pz">
 <div class="wrap">
 ${crumbs([["/", "Startseite"], ["", "Gratis prüfen"]])}
-<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>Die eigene Domain prüfen.<br><span>Kostenlos, Bericht per E-Mail.</span></h1><p>Fünf Einstiege zu den häufigsten Schwachstellen einer Firmen-Domain. Egal, wo Sie starten: Sie erhalten immer denselben vollständigen Bericht als PDF, mit einer Gesamtnote und den nächsten Schritten. Ohne Konto, ohne Installation.</p></section>
+<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>Die eigene Domain prüfen.<br><span>Kostenlos, Bericht per E-Mail.</span></h1><p>${["Null", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn"][TOOLS.length] || TOOLS.length} Einstiege zu den häufigsten Schwachstellen einer Firmen-Domain. Egal, wo Sie starten: Sie erhalten immer denselben Bericht als PDF, mit derselben Gesamtnote und den nächsten Schritten, dazu einen Zusatzabschnitt zum Thema der Prüfung. Ohne Konto, ohne Installation.</p></section>
 <div class="ptools">${TOOLS.map((t) => `<a class="ptool" href="/pruefen/${t.slug}/"><span class="ptool-n">${esc(t.short)}</span><h2>${esc(t.h1)}</h2><p>${esc(t.lead)}</p><span class="bmore">Prüfen →</span></a>`).join("")}<a class="ptool ptool--all" href="/#check"><span class="ptool-n">Schnell-Check</span><h2>Alles auf einmal</h2><p>Website, Verschlüsselung, E-Mail und DNS in einem Durchgang, mit Gesamtnote A bis F. Der Bericht kommt als PDF per E-Mail.</p><span class="bmore">Domain prüfen →</span></a></div>
-<section class="pinfo"><h2>So prüfen wir</h2><p>Alle Werkzeuge lesen nur, was jeder im Internet sehen kann: öffentliche DNS-Einträge, die Antwort Ihrer Startseite und das öffentliche Register aller ausgestellten Zertifikate. Es gibt keine Port-Scans und keine Angriffe. Domain und E-Mail-Adresse brauchen wir, um den Bericht zu erstellen und zu senden. Was wir wie lange speichern, steht in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p></section>
+<section class="pinfo"><h2>So prüfen wir</h2><p>Alle Werkzeuge lesen nur, was jeder im Internet sehen kann: öffentliche DNS-Einträge, die Antworten Ihrer Website, eine TLS-Verbindung wie von einem Browser und öffentliche Register. Es gibt keine Port-Scans und keine Angriffe. Domain und E-Mail-Adresse brauchen wir, um den Bericht zu erstellen und zu senden. Was wir wie lange speichern, steht in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p></section>
 </div>
 </main>` + pageFooter();
 }

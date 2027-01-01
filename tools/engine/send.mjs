@@ -96,13 +96,13 @@ export function handler({ env, connect, pdfLib, fontkit }) {
           const up = await db(`check_scans?id=eq.${s.id}`, { method: "PATCH", body: JSON.stringify({ result: s.result }), headers: { Prefer: "return=minimal" } });
           if (!up.ok) console.error("extra save", up.status, (await up.text()).slice(0, 200));
         }
-        if (b.step === "scan") return json(o, { ok: true, id: s.id, domain: s.domain, facts: facts(s.result.checks, module === "leaks" ? ["Infostealer-Protokolle werden abgeglichen", "Bekannte Datenlecks werden abgeglichen"] : result ? teaser(module, result) : []) });
+        if (b.step === "scan") return json(o, { ok: true, id: s.id, domain: s.domain, facts: facts(s.result.checks, result ? teaser(module, result) : []) });
       }
 
       const x = s.result.extra, dark = x?.tool === "darkweb-scan" || b.source === "darkweb-scan";
       if (dark) {
         const at = email.split("@")[1] || "";
-        if (FREEMAIL.has(s.domain) || !(at === s.domain || at.endsWith(`.${s.domain}`))) return json(o, { error: "email_domain", message: `Den Bericht zu Datenlecks senden wir nur an eine Adresse derselben Domain, zum Beispiel name@${s.domain}.` }, 400);
+        if (FREEMAIL.has(s.domain) || FREEMAIL.has(at) || !(at === s.domain || at.endsWith(`.${s.domain}`) || (at.split(".").length >= 2 && s.domain.endsWith(`.${at}`)))) return json(o, { error: "email_domain", message: `Den Bericht zu Datenlecks senden wir nur an eine Adresse derselben Domain, zum Beispiel name@${s.domain}.` }, 400);
         if (!x?.result) {
           const r = await extra("leaks", s.domain);
           s.result = { ...s.result, extra: { tool: "darkweb-scan", module: "leaks", result: r } };

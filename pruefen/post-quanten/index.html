@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Quanten-Check: TLS auf X25519MLKEM768 prüfen | Nox Security</title>
+<meta name="description" content="Kostenlos prüfen, ob Ihr Webserver den Post-Quanten-Schlüsselaustausch X25519MLKEM768 anbietet. Dazu TLS-Versionen und Zertifikat. Bericht als PDF.">
+<link rel="canonical" href="https://noxsecure.com/pruefen/post-quanten/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Post-Quanten-Check: TLS auf X25519MLKEM768 prüfen | Nox Security">
+<meta property="og:description" content="Kostenlos prüfen, ob Ihr Webserver den Post-Quanten-Schlüsselaustausch X25519MLKEM768 anbietet. Dazu TLS-Versionen und Zertifikat. Bericht als PDF.">
+<meta property="og:url" content="https://noxsecure.com/pruefen/post-quanten/">
+<meta property="og:image" content="https://noxsecure.com/img/laptop.jpg">
+<meta property="og:image:alt" content="Post-Quanten-Check: TLS auf X25519MLKEM768 prüfen | Nox Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Post-Quanten-Check: TLS auf X25519MLKEM768 prüfen | Nox Security">
+<meta name="twitter:description" content="Kostenlos prüfen, ob Ihr Webserver den Post-Quanten-Schlüsselaustausch X25519MLKEM768 anbietet. Dazu TLS-Versionen und Zertifikat. Bericht als PDF.">
+<meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=272b144fc2">
+<script src="/pruefen/pruefen.js?v=3cd1c454f4" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=cbb070c0ec">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Post-Quanten-Check von Nox Security","url":"https://noxsecure.com/pruefen/post-quanten/","description":"Kostenlos prüfen, ob Ihr Webserver den Post-Quanten-Schlüsselaustausch X25519MLKEM768 anbietet. Dazu TLS-Versionen und Zertifikat. Bericht als PDF.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was bedeutet Post-Quanten-Kryptografie?","acceptedAnswer":{"@type":"Answer","text":"Verschlüsselungsverfahren, die auch einem künftigen Quantenrechner standhalten sollen. Sie laufen auf normalen Computern und Servern. Ein Quantenrechner ist dafür nicht nötig."}},{"@type":"Question","name":"Was ist X25519MLKEM768?","acceptedAnswer":{"@type":"Answer","text":"Ein kombinierter Schlüsselaustausch für TLS 1.3. Er verbindet das bewährte X25519 mit dem neuen Standard ML-KEM. Solange eines der beiden Verfahren sicher ist, bleibt die Verbindung geschützt."}},{"@type":"Question","name":"Muss ich dafür ein neues Zertifikat kaufen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Schlüsselaustausch hängt nicht vom Zertifikat ab. Nötig sind TLS 1.3 und eine aktuelle TLS-Bibliothek auf dem Server oder beim Anbieter."}},{"@type":"Question","name":"Gibt es schon Quantenrechner, die Verschlüsselung brechen?","acceptedAnswer":{"@type":"Answer","text":"Nach heutigem öffentlichem Wissen nicht. Das Risiko liegt darin, dass heute mitgeschnittene Daten später entschlüsselt werden könnten."}},{"@type":"Question","name":"Bleibt meine Website für ältere Browser erreichbar?","acceptedAnswer":{"@type":"Answer","text":"Ja. Browser ohne Unterstützung verwenden weiter den klassischen Schlüsselaustausch."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Gratis prüfen","item":"https://noxsecure.com/pruefen/"},{"@type":"ListItem","position":3,"name":"Post-Quanten-Check","item":"https://noxsecure.com/pruefen/post-quanten/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog pz">
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>Post-Quanten-Check</span></div>
+<section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>Post-Quanten-Check</h1><p>Prüft, ob Ihr Webserver den Post-Quanten-Schlüsselaustausch anbietet, welche TLS-Versionen er zulässt und wie das Zertifikat aufgebaut ist. Das Ergebnis erhalten Sie als PDF-Bericht per E-Mail.</p>
+<form class="pf" data-tool="pqc-check" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-send" novalidate>
+<div class="capture"><input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-domain.ch" required maxlength="253" aria-label="Domain"><button class="btn btn--p" type="submit">Domain prüfen</button></div>
+<p class="pf-err" role="alert" hidden></p>
+<p class="pf-n">Der Bericht umfasst die Grundprüfung mit Note: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Dazu kommt der Abschnitt «Verschlüsselung und Post-Quanten» mit Schlüsselaustausch, TLS-Versionen und Zertifikat. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
+</form>
+<div class="pr" id="pr" hidden></div>
+</section>
+<div class="pbody">
+<article class="bprose">
+<h2>Worum es geht</h2>
+<p>Heutige Verschlüsselung im Internet beruht auf Rechenaufgaben, die für normale Computer praktisch unlösbar sind. Ein genügend grosser Quantenrechner könnte einen Teil dieser Aufgaben lösen. Solche Rechner gibt es noch nicht, und niemand weiss genau, wann es so weit ist.</p>
+<p>Warum ist das trotzdem heute ein Thema? Wegen eines einfachen Angriffs: «Jetzt speichern, später entschlüsseln». Wer verschlüsselten Datenverkehr heute mitschneidet, kann ihn aufbewahren und entschlüsseln, sobald die Technik dafür reif ist. Betroffen sind Daten, die in zehn oder zwanzig Jahren noch vertraulich sein müssen: Verträge, Patientendaten, Konstruktionspläne, Zugangsdaten.</p>
+
+<h2>Was Post-Quanten-Schlüsselaustausch ist</h2>
+<p>Bei jeder HTTPS-Verbindung einigen sich Browser und Server zuerst auf einen geheimen Schlüssel. Dieser Schritt heisst Schlüsselaustausch, und genau er ist durch Quantenrechner gefährdet. Die Antwort sind neue Verfahren, die auch einem Quantenrechner standhalten sollen. Das US-Institut NIST hat das Verfahren ML-KEM im August 2024 als Standard veröffentlicht (FIPS 203).</p>
+<p>Im Web wird ML-KEM nicht allein eingesetzt, sondern zusammen mit dem bewährten Verfahren X25519. Diese Kombination heisst <b>X25519MLKEM768</b>. Solange eines der beiden Verfahren sicher ist, bleibt die Verbindung geschützt.</p>
+<p>Aktuelle Versionen von Chrome, Edge und Firefox bieten X25519MLKEM768 von sich aus an. Ob eine Verbindung so geschützt ist, entscheidet deshalb meist der Server.</p>
+
+<h2>Was der Check prüft</h2>
+<ul>
+<li><b>Post-Quanten-Schlüsselaustausch</b>: Nox beginnt eine TLS-Verbindung auf Port 443 und bietet X25519MLKEM768 an. Nimmt der Server das Verfahren an, ist der Schlüsselaustausch geschützt.</li>
+<li><b>TLS-Versionen</b>: Welche Versionen lässt der Server zu? TLS 1.3 und 1.2 sind in Ordnung. TLS 1.0 und 1.1 gelten als veraltet und sollten abgeschaltet sein.</li>
+<li><b>Zertifikat</b>: Algorithmus, Schlüssellänge, Signatur, Ablaufdatum und ob es zur Adresse passt.</li>
+</ul>
+<p>Die Verbindung wird nur begonnen, so wie es jeder Browser tut. Es werden keine Inhalte abgerufen und keine anderen Ports geprüft.</p>
+
+<h2>So aktivieren Sie das Verfahren</h2>
+<p>Post-Quanten-Schlüsselaustausch setzt TLS 1.3 voraus. Der Rest hängt davon ab, wo Ihre Website läuft:</p>
+<ul>
+<li><b>CDN oder grosser Hoster</b>: Bei vielen Anbietern ist das Verfahren bereits aktiv oder lässt sich einschalten. Cloudflare bietet es für Verbindungen von Besuchern von sich aus an. Ein Blick in die Dokumentation oder eine Anfrage beim Support klärt es.</li>
+<li><b>Eigener Server</b>: Entscheidend ist die TLS-Bibliothek. OpenSSL unterstützt X25519MLKEM768 ab Version 3.5. Webserver wie nginx und Apache nutzen das Verfahren in der Regel, sobald sie mit einer solchen Version laufen.</li>
+<li><b>Verwaltetes Hosting</b>: Fragen Sie den Anbieter, ab wann X25519MLKEM768 unterstützt wird.</li>
+</ul>
+<p>Ältere Browser sind kein Hindernis. Sie verwenden weiter den klassischen Schlüsselaustausch, die Website bleibt für alle erreichbar.</p>
+
+<h2>Was der Check nicht sagt</h2>
+<p>Der Check betrifft den Schlüsselaustausch der Website. Zertifikate mit Post-Quanten-Signaturen sind im öffentlichen Web noch nicht üblich. Ihr Fehlen ist deshalb kein Mangel. E-Mail-Server, VPN und interne Systeme prüft der Check nicht. Ein bestandener Check heisst auch nicht, dass gespeicherte Daten geschützt sind. Er zeigt, dass neue Verbindungen zu Ihrer Website gegen späteres Entschlüsseln abgesichert sind.</p>
+
+<h2>Wie dringend ist das?</h2>
+<p>Für die meisten KMU ist es kein Notfall, aber ein Punkt, der sich oft mit wenig Aufwand erledigen lässt: mit einem Update oder einem Schalter beim Anbieter. Wer Daten überträgt, die lange vertraulich bleiben müssen, etwa im Gesundheitswesen, in der Finanzbranche oder in der Industrie, sollte früher handeln. Die Note im Bericht ändert sich durch diesen Punkt nicht. Er steht im Zusatzabschnitt. Veraltete TLS-Versionen und Zertifikate prüft auch der <a href="/pruefen/ssl/">SSL-Check</a>.</p>
+<h2>Häufige Fragen</h2>
+<div class="pzfaq"><details><summary>Was bedeutet Post-Quanten-Kryptografie?</summary><p>Verschlüsselungsverfahren, die auch einem künftigen Quantenrechner standhalten sollen. Sie laufen auf normalen Computern und Servern. Ein Quantenrechner ist dafür nicht nötig.</p></details><details><summary>Was ist X25519MLKEM768?</summary><p>Ein kombinierter Schlüsselaustausch für TLS 1.3. Er verbindet das bewährte X25519 mit dem neuen Standard ML-KEM. Solange eines der beiden Verfahren sicher ist, bleibt die Verbindung geschützt.</p></details><details><summary>Muss ich dafür ein neues Zertifikat kaufen?</summary><p>Nein. Der Schlüsselaustausch hängt nicht vom Zertifikat ab. Nötig sind TLS 1.3 und eine aktuelle TLS-Bibliothek auf dem Server oder beim Anbieter.</p></details><details><summary>Gibt es schon Quantenrechner, die Verschlüsselung brechen?</summary><p>Nach heutigem öffentlichem Wissen nicht. Das Risiko liegt darin, dass heute mitgeschnittene Daten später entschlüsselt werden könnten.</p></details><details><summary>Bleibt meine Website für ältere Browser erreichbar?</summary><p>Ja. Browser ohne Unterstützung verwenden weiter den klassischen Schlüsselaustausch.</p></details></div>
+</article>
+<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/dmarc/">DMARC-Check<span>Schutz vor gefälschten Absendern</span></a><a href="/pruefen/spf/">SPF-Check<span>Welche Server senden dürfen</span></a><a href="/pruefen/dkim/">DKIM-Check<span>Signatur ausgehender E-Mails</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a><a href="/pruefen/header/">Header-Check<span>Schutz im Browser der Besucher</span></a><a href="/pruefen/subdomains/">Subdomain-Check<span>Alle Hosts Ihrer Domain</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">So sieht ein Bericht aus</h2><p>Gesamtnote von A bis F, Teilnoten für sechs Bereiche und zu jedem offenen Punkt die passende Massnahme. Die Vorschau zeigt ihn am Beispiel einer erfundenen Firma.</p></div><a class="btn" href="/#beispielbericht">Bericht-Vorschau ansehen</a></section>
+</div>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Passende Artikel</h2><div class="grid"><a class="card" href="/blog/mta-sts-e-mail-transport-absichern/"><div class="bimg"><img src="/img/blog/mta-sts-e-mail-transport-absichern.png" alt="Geöffneter Netzwerkschrank mit geordneten blauen Kabeln und Statuslichtern in einem hellen Büroraum" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>MTA-STS: E-Mails auf dem Transportweg absichern</h3><p>MTA-STS und TLS-RPT sorgen dafür, dass E-Mails an Ihre Domain nur verschlüsselt ankommen. So richten KMU beides sicher und schrittweise ein.</p></div></a><a class="card" href="/blog/dnssec-caa-dns-schutz/"><div class="bimg"><img src="/img/blog/dnssec-caa-dns-schutz.jpg" alt="Ruhiger Gang in einem Serverraum mit Reihen von Server-Racks und geordneten Kabeln" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>DNSSEC und CAA: Zwei DNS-Einträge für mehr Schutz</h3><p>DNSSEC schützt vor gefälschten DNS-Antworten, CAA vor falsch ausgestellten Zertifikaten. Was beide tun und wie KMU sie in wenigen Schritten einrichten.</p></div></a><a class="card" href="/blog/tls-zertifikate-kuerzere-laufzeit/"><div class="bimg"><img src="/img/blog/tls-zertifikate-kuerzere-laufzeit.jpg" alt="Altes Vorhängeschloss mit Schlüssel und Sanduhr auf einer hellen Betonfläche" width="1600" height="900" loading="lazy" decoding="async"></div><div class="tx"><h3>TLS-Zertifikate laufen kürzer: So bleiben Sie bereit</h3><p>TLS-Zertifikate gelten seit März 2026 höchstens 200 Tage, bis 2029 nur noch 47. Was das für KMU bedeutet und wie Sie Ausfälle sicher vermeiden.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=abcab3db8d"></script>
+</body>
+</html>

@@ -29,7 +29,7 @@
   },
   "tools": {
     "tools": "an", "ki-richtlinie": "an", "vorlagen": "an", "check": "an", "mail-check": "an",
-    "webscan": "bald", "flaechen-scan": "bald", "darkweb-scan": "bald", "pqc-check": "bald", "sicherheitsberichte": "bald"
+    "webscan": "an", "flaechen-scan": "an", "darkweb-scan": "an", "pqc-check": "an", "sicherheitsberichte": "bald"
   },
   "unternehmen": {
     "ueber-uns": "an", "karriere": "an", "kontakt": "an", "sicherheit": "an",

@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="DKIM kostenlos prüfen: Nox sucht unter gängigen Selektoren nach dem DKIM-Schlüssel Ihrer Domain. Der Bericht kommt als PDF per E-Mail.">
 <meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
 <link rel="stylesheet" href="/pruefen/pruefen.css?v=272b144fc2">
-<script src="/pruefen/pruefen.js?v=78449ab18f" defer></script>
+<script src="/pruefen/pruefen.js?v=3cd1c454f4" defer></script>
 <link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,7 +67,7 @@
 <form class="pf" data-tool="dkim" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-send" novalidate>
 <div class="capture"><input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-domain.ch" required maxlength="253" aria-label="Domain"><button class="btn btn--p" type="submit">Domain prüfen</button></div>
 <p class="pf-err" role="alert" hidden></p>
-<p class="pf-n">Der Bericht umfasst DKIM und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
+<p class="pf-n">Der Bericht umfasst DKIM und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Dazu kommt der Abschnitt «E-Mail-Schutz» mit den fertigen DNS-Einträgen zum Kopieren. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
 </form>
 <div class="pr" id="pr" hidden></div>
 </section>
@@ -106,7 +106,7 @@
 <h2>Häufige Fragen</h2>
 <div class="pzfaq"><details><summary>Was bedeutet DKIM?</summary><p>DKIM steht für DomainKeys Identified Mail. Ausgehende E-Mails werden digital signiert, und Empfänger prüfen die Signatur mit dem öffentlichen Schlüssel aus Ihrem DNS.</p></details><details><summary>Warum findet der Check meinen DKIM-Schlüssel nicht?</summary><p>Weil Selektoren nicht öffentlich auflistbar sind. Der Check probiert gängige Namen. Nutzt Ihr Anbieter einen eigenen Namen, finden Sie ihn in den Kopfzeilen einer gesendeten E-Mail nach s=. DKIM ist dann im Bericht nur als Hinweis vermerkt.</p></details><details><summary>Reichen 1024 Bit?</summary><p>Nicht mehr. 1024-Bit-RSA gilt als veraltet. Stellen Sie bei Ihrem Anbieter auf 2048 Bit um.</p></details><details><summary>Brauche ich DKIM, wenn ich SPF habe?</summary><p>Ja. SPF bricht bei Weiterleitungen, DKIM nicht. Für eine strenge DMARC-Richtlinie ist DKIM deshalb sehr wichtig.</p></details></div>
 </article>
-<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/dmarc/">DMARC-Check<span>Schutz vor gefälschten Absendern</span></a><a href="/pruefen/spf/">SPF-Check<span>Welche Server senden dürfen</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a><a href="/pruefen/header/">Header-Check<span>Schutz im Browser der Besucher</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
+<aside class="pside"><nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div><a href="/pruefen/dmarc/">DMARC-Check<span>Schutz vor gefälschten Absendern</span></a><a href="/pruefen/spf/">SPF-Check<span>Welche Server senden dürfen</span></a><a href="/pruefen/ssl/">SSL-Check<span>Zertifikat, Ablauf und HTTPS</span></a><a href="/pruefen/header/">Header-Check<span>Schutz im Browser der Besucher</span></a><a href="/pruefen/post-quanten/">Post-Quanten-Check<span>Schutz vor künftigen Quantenrechnern</span></a><a href="/pruefen/subdomains/">Subdomain-Check<span>Alle Hosts Ihrer Domain</span></a></div></nav><div class="pmore"><b>Begriffe nachschlagen</b><p>Was heisst DMARC, HSTS oder CSP? Kurz erklärt im <a href="/#glossar">Glossar</a>.</p></div></aside>
 </div>
 <section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">So sieht ein Bericht aus</h2><p>Gesamtnote von A bis F, Teilnoten für sechs Bereiche und zu jedem offenen Punkt die passende Massnahme. Die Vorschau zeigt ihn am Beispiel einer erfundenen Firma.</p></div><a class="btn" href="/#beispielbericht">Bericht-Vorschau ansehen</a></section>
 </div>
@@ -125,6 +125,6 @@
   </div>
 </footer>
 <script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
-<script>window.NOX_SHELL=true</script><script src="/app.js?v=7e5ddde868"></script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=abcab3db8d"></script>
 </body>
 </html>

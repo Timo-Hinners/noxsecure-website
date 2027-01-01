@@ -1,11 +1,14 @@
 // Texts of the free check pages (/pruefen/…). Own wording, Swiss spelling (ss), written for KMU in CH, DE and AT.
 // Each tool: slug, name (short), h1, title, description (≤ 160), lead, placeholder, match (regex for related blog posts),
 // body (HTML, 500–900 words), faq ([question, answer]), covers (what the report says about this topic).
+// Optional: tool (value sent to nox-send when it differs from the slug), plus (one sentence about the extra section of the report).
+// covers may be left out when the topic is not one of the six areas of the base check (post-quanten, subdomains).
 
 export const TOOLS = [
   {
     slug: "dmarc", short: "Schutz vor gefälschten Absendern", name: "DMARC-Check", icon: "mail",
     covers: "DMARC",
+    plus: "Dazu kommt der Abschnitt «E-Mail-Schutz» mit den fertigen DNS-Einträgen zum Kopieren.",
     h1: "DMARC-Check",
     title: "DMARC-Check: DMARC-Eintrag kostenlos prüfen | Nox Security",
     description: "DMARC-Eintrag Ihrer Domain kostenlos prüfen: Richtlinie, Anteil und Berichte. Der Bericht kommt als PDF per E-Mail, mit Note und Massnahmen.",
@@ -56,6 +59,7 @@ export const TOOLS = [
   {
     slug: "spf", short: "Welche Server senden dürfen", name: "SPF-Check", icon: "check",
     covers: "SPF",
+    plus: "Dazu kommt der Abschnitt «E-Mail-Schutz» mit den fertigen DNS-Einträgen zum Kopieren.",
     h1: "SPF-Check",
     title: "SPF-Check: SPF-Eintrag prüfen und Fehler finden | Nox Security",
     description: "SPF-Eintrag kostenlos prüfen: vorhanden, Abschluss mit -all oder ~all, DNS-Abfragen, veraltete Mechanismen. Bericht als PDF per E-Mail.",
@@ -107,6 +111,7 @@ export const TOOLS = [
   {
     slug: "dkim", short: "Signatur ausgehender E-Mails", name: "DKIM-Check", icon: "lock",
     covers: "DKIM",
+    plus: "Dazu kommt der Abschnitt «E-Mail-Schutz» mit den fertigen DNS-Einträgen zum Kopieren.",
     h1: "DKIM-Check",
     title: "DKIM-Check: DKIM-Schlüssel der Domain prüfen | Nox Security",
     description: "DKIM kostenlos prüfen: Nox sucht unter gängigen Selektoren nach dem DKIM-Schlüssel Ihrer Domain. Der Bericht kommt als PDF per E-Mail.",
@@ -153,6 +158,7 @@ export const TOOLS = [
   {
     slug: "ssl", short: "Zertifikat, Ablauf und HTTPS", name: "SSL-Check", icon: "shield",
     covers: "Zertifikat und HTTPS",
+    plus: "Dazu kommt der Abschnitt «Verschlüsselung und Post-Quanten» mit TLS-Versionen und Zertifikat.",
     h1: "SSL-Zertifikat prüfen",
     title: "SSL-Zertifikat prüfen: Ablaufdatum, Aussteller, HTTPS | Nox Security",
     description: "SSL-Zertifikat Ihrer Website kostenlos prüfen: gültig, Ablaufdatum, www-Adresse und Weiterleitung auf HTTPS. Bericht als PDF per E-Mail.",
@@ -183,10 +189,13 @@ export const TOOLS = [
 <li><b>Gemischte Inhalte</b>: Die Seite selbst ist verschlüsselt, lädt aber Bilder oder Skripte über http://. Browser blockieren das teilweise.</li>
 </ul>
 
+<h2>Was der Zusatzabschnitt zeigt</h2>
+<p>Zum Bericht gehört der Abschnitt «Verschlüsselung und Post-Quanten». Er zeigt, welche TLS-Versionen Ihr Server anbietet, auch veraltete wie TLS 1.0 und 1.1, wie das Zertifikat aufgebaut ist (Algorithmus, Schlüssellänge, Ablauf) und ob der Server den <a href="/pruefen/post-quanten/">Post-Quanten-Schlüsselaustausch</a> unterstützt. Dafür beginnt Nox eine TLS-Verbindung auf Port 443, so wie ein Browser.</p>
+
 <h2>Was dieser Check nicht prüft</h2>
-<p>Der Check verbindet sich nur mit modernen Protokollen (TLS 1.2 und 1.3). Ob ein Server zusätzlich veraltete Versionen oder schwache Verschlüsselungsverfahren anbietet, prüft er nicht: Dafür wären aktive Tests nötig, und die führen wir nur mit Zustimmung des Inhabers durch. Weitere Punkte wie <a href="/pruefen/header/">Sicherheits-Header</a> und E-Mail-Schutz deckt der Schnell-Check in einem Durchgang ab.</p>`,
+<p>Einzelne Verschlüsselungsverfahren (Cipher Suites) zählt der Check nicht auf, und andere Ports als 443 prüft er nicht. Weitere Punkte wie <a href="/pruefen/header/">Sicherheits-Header</a> und E-Mail-Schutz deckt der Schnell-Check in einem Durchgang ab.</p>`,
     faq: [
-      ["Wie prüfe ich, wann mein SSL-Zertifikat abläuft?", "Domain oben eingeben und nach der Prüfung die E-Mail-Adresse angeben. Der Check liest das Ablaufdatum aus dem öffentlichen Zertifikatsregister, die verbleibenden Tage stehen im Bericht."],
+      ["Wie prüfe ich, wann mein SSL-Zertifikat abläuft?", "Domain oben eingeben und nach der Prüfung die E-Mail-Adresse angeben. Das Ablaufdatum und die verbleibenden Tage stehen im Bericht."],
       ["Was ist der Unterschied zwischen SSL und TLS?", "TLS ist der Nachfolger von SSL. Im Alltag sagt man noch SSL-Zertifikat, technisch wird heute aber TLS verwendet, idealerweise in Version 1.2 oder 1.3."],
       ["Ist ein kostenloses Zertifikat von Let's Encrypt sicher?", "Ja. Für die Verschlüsselung macht es keinen Unterschied, ob ein Zertifikat gekauft oder kostenlos ist. Wichtig ist, dass es automatisch erneuert wird."],
       ["Warum zeigt mein Browser eine Warnung, obwohl ich ein Zertifikat habe?", "Häufige Gründe: Das Zertifikat ist abgelaufen, gilt nicht für die aufgerufene Adresse (zum Beispiel www) oder die Seite lädt Inhalte über unverschlüsseltes HTTP."],
@@ -233,6 +242,107 @@ export const TOOLS = [
       ["Kann ein Sicherheits-Header meine Website kaputt machen?", "Die meisten nicht. Eine zu strenge Content-Security-Policy kann aber Skripte, Schriften oder eingebettete Inhalte blockieren. Testen Sie sie zuerst im Report-Only-Modus."],
       ["Wie setze ich Header in WordPress?", "Über die .htaccess-Datei, ein Sicherheits-Plugin oder die Einstellungen Ihres Hosters. Viele Schweizer Hoster bieten die wichtigsten Header direkt an."],
       ["Was ist HSTS?", "HTTP Strict Transport Security. Der Header weist Browser an, Ihre Seite für eine bestimmte Zeit nur noch über HTTPS aufzurufen, auch wenn jemand http:// eintippt."],
+    ],
+  },
+  {
+    slug: "post-quanten", tool: "pqc-check", short: "Schutz vor künftigen Quantenrechnern", name: "Post-Quanten-Check", icon: "shield",
+    plus: "Dazu kommt der Abschnitt «Verschlüsselung und Post-Quanten» mit Schlüsselaustausch, TLS-Versionen und Zertifikat.",
+    h1: "Post-Quanten-Check",
+    title: "Post-Quanten-Check: TLS auf X25519MLKEM768 prüfen | Nox Security",
+    description: "Kostenlos prüfen, ob Ihr Webserver den Post-Quanten-Schlüsselaustausch X25519MLKEM768 anbietet. Dazu TLS-Versionen und Zertifikat. Bericht als PDF.",
+    lead: "Prüft, ob Ihr Webserver den Post-Quanten-Schlüsselaustausch anbietet, welche TLS-Versionen er zulässt und wie das Zertifikat aufgebaut ist. Das Ergebnis erhalten Sie als PDF-Bericht per E-Mail.",
+    match: /post-quanten|quanten|pqc|tls|verschlüssel|zertifikat/i,
+    body: `
+<h2>Worum es geht</h2>
+<p>Heutige Verschlüsselung im Internet beruht auf Rechenaufgaben, die für normale Computer praktisch unlösbar sind. Ein genügend grosser Quantenrechner könnte einen Teil dieser Aufgaben lösen. Solche Rechner gibt es noch nicht, und niemand weiss genau, wann es so weit ist.</p>
+<p>Warum ist das trotzdem heute ein Thema? Wegen eines einfachen Angriffs: «Jetzt speichern, später entschlüsseln». Wer verschlüsselten Datenverkehr heute mitschneidet, kann ihn aufbewahren und entschlüsseln, sobald die Technik dafür reif ist. Betroffen sind Daten, die in zehn oder zwanzig Jahren noch vertraulich sein müssen: Verträge, Patientendaten, Konstruktionspläne, Zugangsdaten.</p>
+
+<h2>Was Post-Quanten-Schlüsselaustausch ist</h2>
+<p>Bei jeder HTTPS-Verbindung einigen sich Browser und Server zuerst auf einen geheimen Schlüssel. Dieser Schritt heisst Schlüsselaustausch, und genau er ist durch Quantenrechner gefährdet. Die Antwort sind neue Verfahren, die auch einem Quantenrechner standhalten sollen. Das US-Institut NIST hat das Verfahren ML-KEM im August 2024 als Standard veröffentlicht (FIPS 203).</p>
+<p>Im Web wird ML-KEM nicht allein eingesetzt, sondern zusammen mit dem bewährten Verfahren X25519. Diese Kombination heisst <b>X25519MLKEM768</b>. Solange eines der beiden Verfahren sicher ist, bleibt die Verbindung geschützt.</p>
+<p>Aktuelle Versionen von Chrome, Edge und Firefox bieten X25519MLKEM768 von sich aus an. Ob eine Verbindung so geschützt ist, entscheidet deshalb meist der Server.</p>
+
+<h2>Was der Check prüft</h2>
+<ul>
+<li><b>Post-Quanten-Schlüsselaustausch</b>: Nox beginnt eine TLS-Verbindung auf Port 443 und bietet X25519MLKEM768 an. Nimmt der Server das Verfahren an, ist der Schlüsselaustausch geschützt.</li>
+<li><b>TLS-Versionen</b>: Welche Versionen lässt der Server zu? TLS 1.3 und 1.2 sind in Ordnung. TLS 1.0 und 1.1 gelten als veraltet und sollten abgeschaltet sein.</li>
+<li><b>Zertifikat</b>: Algorithmus, Schlüssellänge, Signatur, Ablaufdatum und ob es zur Adresse passt.</li>
+</ul>
+<p>Die Verbindung wird nur begonnen, so wie es jeder Browser tut. Es werden keine Inhalte abgerufen und keine anderen Ports geprüft.</p>
+
+<h2>So aktivieren Sie das Verfahren</h2>
+<p>Post-Quanten-Schlüsselaustausch setzt TLS 1.3 voraus. Der Rest hängt davon ab, wo Ihre Website läuft:</p>
+<ul>
+<li><b>CDN oder grosser Hoster</b>: Bei vielen Anbietern ist das Verfahren bereits aktiv oder lässt sich einschalten. Cloudflare bietet es für Verbindungen von Besuchern von sich aus an. Ein Blick in die Dokumentation oder eine Anfrage beim Support klärt es.</li>
+<li><b>Eigener Server</b>: Entscheidend ist die TLS-Bibliothek. OpenSSL unterstützt X25519MLKEM768 ab Version 3.5. Webserver wie nginx und Apache nutzen das Verfahren in der Regel, sobald sie mit einer solchen Version laufen.</li>
+<li><b>Verwaltetes Hosting</b>: Fragen Sie den Anbieter, ab wann X25519MLKEM768 unterstützt wird.</li>
+</ul>
+<p>Ältere Browser sind kein Hindernis. Sie verwenden weiter den klassischen Schlüsselaustausch, die Website bleibt für alle erreichbar.</p>
+
+<h2>Was der Check nicht sagt</h2>
+<p>Der Check betrifft den Schlüsselaustausch der Website. Zertifikate mit Post-Quanten-Signaturen sind im öffentlichen Web noch nicht üblich. Ihr Fehlen ist deshalb kein Mangel. E-Mail-Server, VPN und interne Systeme prüft der Check nicht. Ein bestandener Check heisst auch nicht, dass gespeicherte Daten geschützt sind. Er zeigt, dass neue Verbindungen zu Ihrer Website gegen späteres Entschlüsseln abgesichert sind.</p>
+
+<h2>Wie dringend ist das?</h2>
+<p>Für die meisten KMU ist es kein Notfall, aber ein Punkt, der sich oft mit wenig Aufwand erledigen lässt: mit einem Update oder einem Schalter beim Anbieter. Wer Daten überträgt, die lange vertraulich bleiben müssen, etwa im Gesundheitswesen, in der Finanzbranche oder in der Industrie, sollte früher handeln. Die Note im Bericht ändert sich durch diesen Punkt nicht. Er steht im Zusatzabschnitt. Veraltete TLS-Versionen und Zertifikate prüft auch der <a href="/pruefen/ssl/">SSL-Check</a>.</p>`,
+    faq: [
+      ["Was bedeutet Post-Quanten-Kryptografie?", "Verschlüsselungsverfahren, die auch einem künftigen Quantenrechner standhalten sollen. Sie laufen auf normalen Computern und Servern. Ein Quantenrechner ist dafür nicht nötig."],
+      ["Was ist X25519MLKEM768?", "Ein kombinierter Schlüsselaustausch für TLS 1.3. Er verbindet das bewährte X25519 mit dem neuen Standard ML-KEM. Solange eines der beiden Verfahren sicher ist, bleibt die Verbindung geschützt."],
+      ["Muss ich dafür ein neues Zertifikat kaufen?", "Nein. Der Schlüsselaustausch hängt nicht vom Zertifikat ab. Nötig sind TLS 1.3 und eine aktuelle TLS-Bibliothek auf dem Server oder beim Anbieter."],
+      ["Gibt es schon Quantenrechner, die Verschlüsselung brechen?", "Nach heutigem öffentlichem Wissen nicht. Das Risiko liegt darin, dass heute mitgeschnittene Daten später entschlüsselt werden könnten."],
+      ["Bleibt meine Website für ältere Browser erreichbar?", "Ja. Browser ohne Unterstützung verwenden weiter den klassischen Schlüsselaustausch."],
+    ],
+  },
+  {
+    slug: "subdomains", tool: "flaechen-scan", short: "Alle Hosts Ihrer Domain", name: "Subdomain-Check", icon: "layers",
+    plus: "Dazu kommt der Abschnitt «Angriffsfläche» mit der Anzahl der Hosts und den ersten fünf im Detail.",
+    h1: "Subdomains finden",
+    title: "Subdomains finden: alle Hosts einer Domain prüfen | Nox Security",
+    description: "Kostenlos sehen, welche Subdomains und Hosts zu Ihrer Domain gehören: aus Zertifikatsregistern und DNS, mit Anbieter, Land und Zertifikat. Bericht als PDF.",
+    lead: "Zeigt, welche Hosts und Subdomains öffentlich zu Ihrer Domain gehören: aus Zertifikatsregistern und DNS, mit Hosting-Anbieter, Land und Zertifikat. Kostenlos erhalten Sie die Anzahl und die ersten fünf Hosts als PDF-Bericht per E-Mail.",
+    match: /subdomain|angriffsfläche|schatten-it|dns|zertifikat/i,
+    body: `
+<h2>Warum Subdomains zählen</h2>
+<p>Zu einer Domain gehört fast nie nur die Website. Über die Jahre kommen Adressen dazu: shop, mail, intern, test, eine Kampagnenseite, das Portal eines Dienstleisters. Jede dieser Adressen ist ein Host, den jeder im Internet aufrufen kann. Zusammen bilden sie Ihre Angriffsfläche.</p>
+<p>Das Problem ist selten die Hauptseite. Sie wird gepflegt. Heikel sind die vergessenen Adressen: das alte Testsystem, die Seite einer früheren Kampagne, der Eintrag für einen Dienst, den es nicht mehr gibt. Was niemand mehr auf der Liste hat, wird auch nicht aktualisiert.</p>
+
+<h2>Woher Nox die Hosts kennt</h2>
+<ul>
+<li><b>Zertifikatsregister</b>: Jedes öffentlich ausgestellte TLS-Zertifikat wird in öffentlichen Protokollen eingetragen (Certificate Transparency). Darin stehen die Namen, für die es gilt. Diese Protokolle kann jeder durchsuchen.</li>
+<li><b>DNS</b>: Nox fragt gängige Namen wie www, mail oder shop im öffentlichen DNS ab.</li>
+</ul>
+<p>Beides sind öffentliche Quellen. Nox scannt keine Ports und sucht nicht nach versteckten Dateien.</p>
+
+<h2>Was der Check zeigt</h2>
+<ul>
+<li><b>Anzahl der Hosts</b>: wie viele Adressen öffentlich zu Ihrer Domain gehören.</li>
+<li><b>Hosting-Anbieter und Land</b>: bei wem und wo ein Host betrieben wird. So fallen Dienste auf, von denen Sie nichts wussten.</li>
+<li><b>Erreichbarkeit im Web</b>: ob der Host auf einen normalen Aufruf über HTTPS antwortet.</li>
+<li><b>Zertifikat je Host</b>: Aussteller und verbleibende Tage bis zum Ablauf.</li>
+<li><b>Verwaiste Einträge</b>: DNS-Einträge, die auf einen Dienst zeigen, den es nicht mehr gibt.</li>
+</ul>
+<p>Im kostenlosen Bericht stehen die Anzahl und die ersten fünf Hosts im Detail. Alle Hosts stehen im <a href="/#preise">Report</a>.</p>
+
+<h2>Was ein verwaister Eintrag ist</h2>
+<p>Ein Beispiel: Für eine Aktion wurde aktion.ihre-firma.ch eingerichtet und per DNS auf einen Cloud-Dienst geleitet. Nach der Aktion wurde das Konto beim Cloud-Dienst gelöscht, der DNS-Eintrag aber nicht. Die Adresse zeigt nun ins Leere. Kann jemand anderes den frei gewordenen Namen beim Cloud-Dienst neu belegen, erscheinen seine Inhalte unter Ihrer Adresse. Fachleute sprechen von einer Subdomain-Übernahme.</p>
+<p>Die Folge können Phishing-Seiten unter Ihrem Namen sein, mit gültigem Zertifikat. Die Abhilfe ist einfach: DNS-Einträge löschen, sobald der Dienst dahinter nicht mehr gebraucht wird. Nox erkennt solche Einträge und belegt sie. Ausprobiert oder übernommen wird nichts.</p>
+
+<h2>So räumen Sie auf</h2>
+<ul>
+<li><b>Liste führen</b>: Jeder Host hat einen Zweck und eine zuständige Person. Was beides nicht hat, ist ein Kandidat zum Abschalten.</li>
+<li><b>Alte Einträge löschen</b>: Testsysteme, Kampagnenseiten und Adressen früherer Dienstleister zuerst.</li>
+<li><b>Test- und Verwaltungssysteme schützen</b>: Sie gehören hinter ein Login oder ein VPN, nicht offen ins Internet.</li>
+<li><b>Zertifikate automatisch erneuern</b>: Abgelaufene Zertifikate auf Nebenadressen fallen oft zuerst den Kunden auf.</li>
+<li><b>Regelmässig nachsehen</b>: Neue Hosts entstehen laufend, etwa durch Marketing-Tools oder neue Dienstleister.</li>
+</ul>
+
+<h2>Was der Check nicht findet</h2>
+<p>Gefunden wird, was in öffentlichen Registern steht oder auf einen gängigen Namen hört. Ein Host ohne eigenes Zertifikat und mit ungewöhnlichem Namen kann fehlen. Auch hinter einem Platzhalter-Zertifikat (Wildcard) bleiben einzelne Namen verborgen. Systeme, die nur im Firmennetz erreichbar sind, sieht der Check nicht. Welche Dienste auf einem Host laufen, prüft er ebenfalls nicht: Nox scannt keine Ports. Eine kurze Liste ist deshalb kein Beweis, dass es nicht mehr gibt.</p>`,
+    faq: [
+      ["Wie finde ich alle Subdomains meiner Domain?", "Domain oben eingeben und nach der Prüfung die E-Mail-Adresse angeben. Der Bericht nennt die Anzahl der gefundenen Hosts und zeigt die ersten fünf im Detail. Alle Hosts stehen im Report."],
+      ["Sind meine Subdomains öffentlich sichtbar?", "Meist ja. Jedes öffentlich ausgestellte Zertifikat wird mit seinen Namen in öffentlichen Protokollen eingetragen. Auch DNS-Einträge kann jeder abfragen. Ein unauffälliger Name ist deshalb kein Schutz."],
+      ["Was ist eine Subdomain-Übernahme?", "Ein DNS-Eintrag zeigt auf einen Dienst, den es nicht mehr gibt. Belegt jemand anderes den frei gewordenen Namen bei diesem Dienst, erscheinen seine Inhalte unter Ihrer Adresse. Abhilfe: den alten DNS-Eintrag löschen."],
+      ["Scannt Nox dabei Ports?", "Nein. Der Check nutzt öffentliche Zertifikatsregister, öffentliches DNS und normale Aufrufe über HTTPS, so wie ein Besucher."],
+      ["Warum zeigt der kostenlose Bericht nur fünf Hosts?", "Der kostenlose Bericht gibt den Überblick: die Anzahl und fünf Hosts im Detail. Die vollständige Liste gehört zum Report."],
     ],
   },
 ];

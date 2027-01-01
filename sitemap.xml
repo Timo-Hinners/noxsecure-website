@@ -31,4 +31,6 @@
 <url><loc>https://noxsecure.com/pruefen/dkim/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://noxsecure.com/pruefen/ssl/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://noxsecure.com/pruefen/header/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/pruefen/post-quanten/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://noxsecure.com/pruefen/subdomains/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

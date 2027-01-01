@@ -1,5 +1,7 @@
 /* Nox · the check as the visitor sees it: domain → live check → e-mail → sent. Shared by the app (bundled) and /pruefen/ (joined by render.mjs).
-   Every line stands for a lookup the server really makes (nox-check); lines only turn to "Antwort" once the server has answered.
+   Every line stands for a lookup the server really makes (nox-check, plus the module of the tool); lines only turn to "Antwort" once the server has answered.
+   o.source is the tool (check, mail-check, dmarc, spf, dkim, ssl, header, pqc-check, flaechen-scan, webscan, darkweb-scan): it goes along as `tool` with the scan
+   and as `source` with the send step. facts.extra (neutral lines from the server, no findings) is shown as «Fund» rows.
    No grade and no finding is shown: they are in the PDF. */
 const scanFlow = (() => {
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -26,27 +28,35 @@ const scanFlow = (() => {
 .sx-c input:focus-visible{outline:2px solid #0b0d0e;outline-offset:2px}.sx-c input:checked{background:#0b0d0e;border-color:#0b0d0e}
 .sx-c input:checked::after{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .sx-c small{display:block;color:#636a72;font-size:12.5px;margin-top:3px}
-.sx-m .sx-err{color:#b42323;font-size:14px}.sx-m .sx-s{font-size:13px;color:#636a72}.sx-m .sx-s a{color:#0b0d0e;text-decoration:underline;text-underline-offset:2px}
+.sx-m .sx-err{color:#b42323;font-size:14px}.sx-m .sx-own b{color:#0b0d0e;font-weight:500}.sx-m .sx-s{font-size:13px;color:#636a72}.sx-m .sx-s a{color:#0b0d0e;text-decoration:underline;text-underline-offset:2px}
 .sx-ok{position:relative;width:36px;height:36px;background:#17703f}.sx-ok::after{content:"";position:absolute;left:13px;top:8px;width:8px;height:15px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .sx-m .btn--g{margin-top:6px}
 @media(max-width:600px){.sx-g{height:236px}.sx-m .capture{flex-direction:column;align-items:stretch;padding:6px}.sx-m .capture input{flex:none;padding:0 14px}.sx-m .capture .btn{width:100%}.sx-l li{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}.sx-l li em{max-width:110px}}
 @media(prefers-reduced-motion:reduce){.sx-l li,.sx-m{animation:none}.sx-g,.sx-l{transition:none}}`;
   const DKIM = ["default", "selector1", "selector2", "google", "k1", "k2", "s1", "s2", "mail", "dkim", "mxvault", "hostpoint", "sig1", "smtp", "zoho", "protonmail"];
-  const NODES = ["DNS", "E-Mail", "Webserver", "Zertifikate"];
+  const MAIL_TOOLS = ["mail-check", "dmarc", "spf", "dkim"], TLS_TOOLS = ["ssl", "pqc-check"], REG_TOOLS = ["flaechen-scan", "webscan", "darkweb-scan"];
+  const nodesOf = (tool) => ["DNS", "E-Mail", "Webserver", REG_TOOLS.includes(tool) ? "Register" : "Zertifikate"];
+  /* what the module of a tool looks up in addition to the basic check */
+  const more = (d, tool) => MAIL_TOOLS.includes(tool) ? [[1, "SPF", `include-Ketten von ${d}`, 320], [1, "HTTPS", `mta-sts.${d}/.well-known/mta-sts.txt`, 180], [1, "TXT", `default._bimi.${d}`, 90]]
+    : TLS_TOOLS.includes(tool) ? [[2, "TLS 1.3", `${d}:443, X25519MLKEM768`, 520], [2, "TLS 1.2", `${d}:443, Zertifikat`, 280], [2, "TLS 1.1", `${d}:443`, 110], [2, "TLS 1.0", `${d}:443`, 140]]
+    : tool === "flaechen-scan" ? [[3, "CT-Log", `Hosts unter ${d}`, 820], [0, "DNS", `gängige Namen unter ${d}`, 460], [3, "Netz", "Anbieter und Land je Host", 360], [2, "HTTPS", "gefundene Hosts", 640]]
+    : tool === "webscan" ? [[2, "HTTPS", `verlinkte Unterseiten von ${d}`, 620], [3, "OSV", "bekannte Schwachstellen je Software", 480], [3, "EOL", "Support-Ende je Software", 300]]
+    : [];   // darkweb-scan: the leak sources are only asked once the address of the recipient belongs to the domain (step send)
   const rnd = (a, b) => a + Math.random() * (b - a), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* [node, kind, query, pause afterwards in ms, key of a neutral answer] */
-  const plan = (d) => [
+  const plan = (d, tool) => [
     [0, "NS", d, 420, "ns"], [0, "A", d, 90], [0, "AAAA", d, 70], [0, "DNSKEY", d, 260], [0, "CAA", d, 80], [0, "CNAME", `www.${d}`, 60], [0, "A", `www.${d}`, 520],
     [1, "MX", d, 380, "mx"], [1, "TXT", d, 110], [1, "TXT", `_dmarc.${d}`, 460], [1, "TXT", `_mta-sts.${d}`, 70], [1, "TXT", `_smtp._tls.${d}`, 300],
     [2, "HTTPS", d, 640], [2, "HTTP", d, 130],
     ...DKIM.map((s, i) => [1, "DKIM", `${s}._domainkey.${d}`, i === 6 ? 340 : i === 15 ? 480 : rnd(24, 70)]),
     [2, "HTTPS", `www.${d}`, 180], [2, "HTTPS", `${d}/.well-known/security.txt`, 420], [3, "CT-Log", `Zertifikate für ${d}`, 900, "issuer"],
+    ...more(d, tool),
   ];
 
   /* The domain is drawn in small squares. With every lookup a handful of them drops into the tray of its source and piles up;
      when the rules are compared they fly out again and set the lines of the report. Each square knows where it is and where it goes,
      positions are relative to the current size, so the scene survives a resize. The pointer pushes the squares aside. */
-  function scene(cv, still, domain, total) {
+  function scene(cv, still, domain, total, NODES) {
     const c = cv.getContext("2d"), S = { W: 0, H: 0, stop: false, lines: [], page: 0, shake: [0, 0, 0, 0] }, P = [], mouse = { x: -999, y: -999 };
     const INK = "#0b0d0e", RED = "#e5383b", font = (px, w = 500) => `${w} ${px}px Inter,system-ui,sans-serif`;
     const size = () => { const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); S.W = r.width; S.H = r.height; cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); c.setTransform(k, 0, 0, k, 0, 0); };
@@ -143,15 +153,15 @@ const scanFlow = (() => {
       const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.message || "Die Prüfung ist gerade nicht erreichbar. Bitte später erneut versuchen."); return j;
     };
     o.host.innerHTML = `<div class="sx"><div class="sx-g" aria-hidden="true"><canvas></canvas></div><div class="sx-h"><span data-c>Start</span></div><div class="sx-l" aria-hidden="true"><ol></ol></div></div>`;
-    const el = o.host.firstElementChild, ol = el.querySelector("ol"), cnt = el.querySelector("[data-c]"), list = plan(d);
+    const el = o.host.firstElementChild, ol = el.querySelector("ol"), cnt = el.querySelector("[data-c]"), tool = o.tool || o.source || "check", list = plan(d, tool);
     const say = document.createElement("p"); say.setAttribute("role", "status"); say.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"; say.textContent = `${d} wird geprüft.`; el.append(say);
     el.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
     let res = null, bad = null;
-    const req = post({ step: "scan", domain: d }).then((j) => (res = j), (e) => (bad = e));
+    const req = post({ step: "scan", domain: d, tool }).then((j) => (res = j), (e) => (bad = e));
     const row = (a, b, t) => { const li = document.createElement("li"); li.innerHTML = `<i>${esc(a)}</i><b>${esc(b)}</b><em>${esc(t)}</em>`; ol.append(li); while (ol.children.length > 14) ol.firstElementChild.remove(); return li; };
     const ok = (li, t) => { li.classList.add("ok"); li.lastElementChild.textContent = t; };
     await Promise.race([document.fonts?.load("600 40px Inter") ?? 0, sleep(400)]).catch(() => 0);
-    const S = scene(el.querySelector("canvas"), still, d, list.length), open = [];
+    const S = scene(el.querySelector("canvas"), still, d, list.length, nodesOf(tool)), open = [];
     await sleep(850 * sp);
     const settle = async (gap) => { while (open.length) { const [li, k] = open.shift(); ok(li, (k && res.facts?.[k]) || "Antwort"); if (gap) await sleep(rnd(8, gap)); } };
     for (let i = 0; i < list.length; i++) {
@@ -166,6 +176,8 @@ const scanFlow = (() => {
     await req;
     if (bad) { S.stop = true; o.host.innerHTML = ""; o.onFail(bad.message); return; }
     await settle(28);
+    // neutral lines from the server about what the module found (counts, names of sources), never a grade or a finding
+    for (const line of (Array.isArray(res.facts?.extra) ? res.facts.extra : []).slice(0, 6)) { ok(row("Fund", String(line).slice(0, 120), ""), "notiert"); await sleep(rnd(160, 340) * sp); }
     // comparison with the rules, in bursts: some take longer, several run at once
     const rules = res.facts?.rules || [], n = rules.length; S.plan(n);
     const order = rules.map((_, i) => i).sort(() => Math.random() - .5); let fin = 0, next = 0;
@@ -179,8 +191,9 @@ const scanFlow = (() => {
     }));
     await sleep(420 * sp);
     await sleep(500 * sp); cnt.textContent = "Fertig"; el.classList.add("end");
+    const own = tool === "darkweb-scan";
     const f = document.createElement("form"); f.className = "sx-m"; f.noValidate = true; f.dataset.own = "";
-    f.innerHTML = `<h3>Ihr Bericht ist fertig.</h3><p>Wohin dürfen wir den Sicherheitsbericht für <b>${esc(res.domain)}</b> senden?</p><div class="sx-e capture"><input type="email" name="email" placeholder="name@firma.ch" autocomplete="email" maxlength="254" aria-label="E-Mail-Adresse"><button class="btn btn--p" type="submit">Bericht als PDF senden</button></div><p class="sx-err" role="alert" hidden></p><label class="sx-c"><input type="checkbox" name="optin"><span>Ja, senden Sie mir zu meinem Ergebnis für ${esc(res.domain)} in den nächsten zwei Wochen zwei kurze E-Mails mit den nächsten Schritten. Ich kann mich jederzeit mit einem Klick abmelden.<small>Freiwillig. Den Bericht erhalten Sie auch ohne Häkchen.</small></span></label><p class="sx-s">Kostenlos, ohne Konto. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>`;
+    f.innerHTML = `<h3>Ihr Bericht ist fertig.</h3><p>Wohin dürfen wir den Sicherheitsbericht für <b>${esc(res.domain)}</b> senden?</p><div class="sx-e capture"><input type="email" name="email" placeholder="${own ? `name@${esc(res.domain)}` : "name@firma.ch"}" autocomplete="email" maxlength="254" aria-label="E-Mail-Adresse"><button class="btn btn--p" type="submit">Bericht als PDF senden</button></div>${own ? `<p class="sx-s sx-own">Bitte eine Adresse Ihrer Domain angeben. Der Abgleich mit Datenlecks und Infostealer-Protokollen läuft erst dann, und das Ergebnis geht nur an <b>${esc(res.domain)}</b> selbst.</p>` : ""}<p class="sx-err" role="alert" hidden></p><label class="sx-c"><input type="checkbox" name="optin"><span>Ja, senden Sie mir zu meinem Ergebnis für ${esc(res.domain)} in den nächsten zwei Wochen zwei kurze E-Mails mit den nächsten Schritten. Ich kann mich jederzeit mit einem Klick abmelden.<small>Freiwillig. Den Bericht erhalten Sie auch ohne Häkchen.</small></span></label><p class="sx-s">Kostenlos, ohne Konto. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>`;
     say.textContent = "Prüfung fertig. Bitte E-Mail-Adresse angeben."; el.append(f);
         setTimeout(() => { f.email.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); }, still ? 0 : 750);
     f.addEventListener("submit", async (e) => {
@@ -188,8 +201,9 @@ const scanFlow = (() => {
       const err = f.querySelector(".sx-err"), btn = f.querySelector("button"), mail = f.email.value.trim(), no = (t) => { err.textContent = t; err.hidden = false; btn.disabled = false; btn.textContent = "Bericht als PDF senden"; f.email.focus(); };
       err.hidden = true;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return no("Bitte eine gültige E-Mail-Adresse eingeben.");
+      if (own) { const md = mail.split("@").pop().toLowerCase(), dd = String(res.domain).toLowerCase(); if (md !== dd && !md.endsWith("." + dd) && !dd.endsWith("." + md)) return no(`Bitte eine Adresse Ihrer Domain angeben, zum Beispiel name@${dd}.`); }
       btn.disabled = true; btn.textContent = "Wird gesendet";
-      try { await post({ step: "send", id: res.id, email: mail, source: o.source, tips: f.optin.checked }); } catch (x) { return no(x.message); }
+      try { await post({ step: "send", id: res.id, email: mail, source: tool, tips: f.optin.checked }); } catch (x) { return no(x.message); }
       const done = document.createElement("div"); done.className = "sx-m"; done.setAttribute("role", "status");
       done.innerHTML = `<span class="sx-ok" aria-hidden="true"></span><h3>Ihr Bericht ist unterwegs.</h3><p>Der Sicherheitsbericht für <b>${esc(res.domain)}</b> kommt als PDF an <b>${esc(mail)}</b>.</p><p class="sx-s">Nichts angekommen? Schauen Sie nach ein paar Minuten im Spam-Ordner nach.${f.optin.checked ? " Für die Tipps erhalten Sie eine zweite E-Mail mit einem Link zum Bestätigen." : ""}</p><button class="btn btn--g" type="button">Andere Domain prüfen</button>`;
       f.replaceWith(done); done.querySelector("button").addEventListener("click", o.onAgain); o.onSent?.(mail);
