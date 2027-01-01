@@ -144,7 +144,7 @@ ${(p.keywords || []).length ? `<ul class="tags" aria-label="Stichworte">${p.keyw
 </div>
 ${toc}
 </div>
-<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos, ohne Installation, in rund einer Minute.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos und ohne Installation. Der Bericht kommt als PDF per E-Mail.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
 </div>
 </article>
 ${related.length ? `<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid">${related.map(card).join("")}</div></div></section>` : ""}
