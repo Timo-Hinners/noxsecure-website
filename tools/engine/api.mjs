@@ -155,7 +155,7 @@ export function handler({ env, connect, pdfLib, fontkit }) {
         const domain = cleanDomain(b.domain); if (!domain) throw new Fail("invalid");
         let mods = Array.isArray(b.modules) && b.modules.length ? [...new Set(b.modules.filter((x) => MODULES.includes(x)))] : [...MODULES]; if (!mods.includes("base")) mods.unshift("base");
         const ns = await dns(domain, "NS"), aRec = await dns(domain, "A"); if (ns.status === 3 || (!ns.data.length && !aRec.data.length)) throw new Fail("domain", 404);
-        await db(`nox_scans?status=eq.running&started_at=lt.${new Date(Date.now() - 15 * 60e3).toISOString()}`, { method: "PATCH", body: { status: "error", finished_at: new Date().toISOString() } });
+        await db(`nox_scans?kind=eq.team&status=eq.running&started_at=lt.${new Date(Date.now() - 3 * 60e3).toISOString()}`, { method: "PATCH", body: { status: "error", finished_at: new Date().toISOString() } });
         if ((await rows(`nox_scans?select=id&domain=eq.${encodeURIComponent(domain)}&status=eq.running`)).length) throw new Fail("busy", 409);
         const d = (await rows(`nox_domains?domain=eq.${encodeURIComponent(domain)}`))[0] || (await rows("nox_domains", { method: "POST", body: { domain, created_by: email } }))[0];
         const scan = (await rows("nox_scans", { method: "POST", body: { domain, domain_id: d.id, kind: "team", modules: mods, created_by: email } }))[0];
