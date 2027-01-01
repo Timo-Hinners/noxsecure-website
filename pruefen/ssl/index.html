@@ -20,14 +20,14 @@
 <meta name="twitter:title" content="SSL-Zertifikat prüfen: Ablaufdatum, Aussteller, HTTPS | Nox Security">
 <meta name="twitter:description" content="SSL-Zertifikat Ihrer Website kostenlos prüfen: gültig, Ablaufdatum, www-Adresse und Weiterleitung auf HTTPS. Bericht als PDF per E-Mail.">
 <meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
-<link rel="stylesheet" href="/pruefen/pruefen.css?v=4c26aa9d2c">
-<script src="/pruefen/pruefen.js?v=3d3084c211" defer></script>
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=8113fd737f">
+<script src="/pruefen/pruefen.js?v=daad52fb21" defer></script>
 <link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=b05a7ff709">
+<link rel="stylesheet" href="/site.css?v=cbb070c0ec">
 <link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SSL-Check von Nox Security","url":"https://noxsecure.com/pruefen/ssl/","description":"SSL-Zertifikat Ihrer Website kostenlos prüfen: gültig, Ablaufdatum, www-Adresse und Weiterleitung auf HTTPS. Bericht als PDF per E-Mail.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie prüfe ich, wann mein SSL-Zertifikat abläuft?","acceptedAnswer":{"@type":"Answer","text":"Domain oben eingeben und nach der Prüfung die E-Mail-Adresse angeben. Der Check liest das Ablaufdatum aus dem öffentlichen Zertifikatsregister, die verbleibenden Tage stehen im Bericht."}},{"@type":"Question","name":"Was ist der Unterschied zwischen SSL und TLS?","acceptedAnswer":{"@type":"Answer","text":"TLS ist der Nachfolger von SSL. Im Alltag sagt man noch SSL-Zertifikat, technisch wird heute aber TLS verwendet, idealerweise in Version 1.2 oder 1.3."}},{"@type":"Question","name":"Ist ein kostenloses Zertifikat von Let's Encrypt sicher?","acceptedAnswer":{"@type":"Answer","text":"Ja. Für die Verschlüsselung macht es keinen Unterschied, ob ein Zertifikat gekauft oder kostenlos ist. Wichtig ist, dass es automatisch erneuert wird."}},{"@type":"Question","name":"Warum zeigt mein Browser eine Warnung, obwohl ich ein Zertifikat habe?","acceptedAnswer":{"@type":"Answer","text":"Häufige Gründe: Das Zertifikat ist abgelaufen, gilt nicht für die aufgerufene Adresse (zum Beispiel www) oder die Seite lädt Inhalte über unverschlüsseltes HTTP."}}]}</script>
@@ -65,7 +65,7 @@
 <div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>SSL-Check</span></div>
 <section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>SSL-Zertifikat prüfen</h1><p>Prüft das Zertifikat Ihrer Website: ob es gültig ist, wann es abläuft, ob auch www funktioniert und ob HTTP sauber auf HTTPS umleitet. Das Ergebnis erhalten Sie als PDF-Bericht per E-Mail.</p>
 <form class="pf" data-tool="ssl" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-send" novalidate>
-<div class="pf-row pf-row--1"><label>Domain<input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"></label><button class="btn btn--p" type="submit">Domain prüfen</button></div>
+<div class="capture"><input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-domain.ch" required maxlength="253" aria-label="Domain"><button class="btn btn--p" type="submit">Domain prüfen</button></div>
 <p class="pf-err" role="alert" hidden></p>
 <p class="pf-n">Der Bericht umfasst Zertifikat und HTTPS und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
 </form>
@@ -121,6 +121,6 @@
   </div>
 </footer>
 <script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
-<script>window.NOX_SHELL=true</script><script src="/app.js?v=3f4c7bdf1a"></script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=3be5775179"></script>
 </body>
 </html>

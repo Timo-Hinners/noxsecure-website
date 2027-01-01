@@ -24,7 +24,7 @@ const postCard = (p) => `<a class="card" href="/blog/${esc(p.slug)}/">${p.image_
 
 function form(t) {
   return `<form class="pf" data-tool="${t.slug}" data-endpoint="${ENDPOINT}" novalidate>
-<div class="pf-row pf-row--1"><label>Domain<input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"></label><button class="btn btn--p" type="submit">Domain prüfen</button></div>
+<div class="capture"><input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-domain.ch" required maxlength="253" aria-label="Domain"><button class="btn btn--p" type="submit">Domain prüfen</button></div>
 <p class="pf-err" role="alert" hidden></p>
 <p class="pf-n">Der Bericht umfasst ${esc(t.covers)} und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
 </form>

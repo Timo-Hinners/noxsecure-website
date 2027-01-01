@@ -80,5 +80,8 @@
 @media (max-width:620px){.ptools{grid-template-columns:1fr}.pf-row{grid-template-columns:minmax(0,1fr)}.pf .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.pr-card{animation:none}.pr-spin{animation-duration:2s}}
 
-.pf-row--1{grid-template-columns:minmax(0,1fr) auto;align-items:end}
-@media(max-width:600px){.pf-row--1{grid-template-columns:minmax(0,1fr)}.pf-row--1 .btn{width:100%;justify-content:center}}
+/* the same bar as on the start page */
+.pf{grid-template-columns:minmax(0,1fr)}
+.pf .capture{margin:0;width:min(100%,560px);padding:6px 6px 6px 22px}
+.pf .capture input{height:50px;font-size:16px}.pf .capture .btn{height:50px;padding:0 24px;width:auto;flex:none}
+@media(max-width:420px){.pf .capture{padding-left:14px}.pf .capture .btn{padding:0 15px}}

@@ -6,8 +6,8 @@ const scanFlow = (() => {
   const CSS = `
 .sx{border:1px solid rgba(11,13,14,.14);background:#fff;text-align:left;color:#0b0d0e;width:100%;overflow:hidden}
 .sx-h{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(11,13,14,.1);font-size:14px}
-.sx-h b{font-weight:600;overflow-wrap:anywhere}.sx-h span{color:#636a72;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sx-g{position:relative;height:250px;background:#fafaf9;border-bottom:1px solid rgba(11,13,14,.1);transition:height .7s cubic-bezier(.22,.8,.24,1)}
+.sx-h b{font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sx-h span{color:#636a72;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sx-g{position:relative;height:264px;background:#fafaf9;touch-action:pan-y;border-bottom:1px solid rgba(11,13,14,.1);transition:height .7s cubic-bezier(.22,.8,.24,1)}
 .sx-g canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sx-l{height:186px;overflow:hidden;position:relative;padding:0 18px;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%);transition:height .7s cubic-bezier(.22,.8,.24,1)}
 .sx-l ol{list-style:none;margin:0;padding:0 0 12px;position:absolute;left:18px;right:18px;bottom:0}
@@ -15,7 +15,7 @@ const scanFlow = (() => {
 .sx-l li i{font-style:normal;color:#636a72}.sx-l li b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sx-l li em{font-style:normal;color:#9aa0a8;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .sx-l li.ok em{color:#0b0d0e}
 @keyframes sxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.sx.end .sx-g{height:96px}.sx.end .sx-l{height:0}
+.sx.end .sx-g{height:168px}.sx.end .sx-l{height:0}
 .sx-m{display:grid;gap:14px;padding:22px 18px 20px;border-top:1px solid rgba(11,13,14,.1);animation:sxin .6s .25s both}
 .sx-m h3{font-size:24px;line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:0}.sx-m p{margin:0;font-size:15px;line-height:1.55;color:#3a4046;overflow-wrap:anywhere}
 .sx-m .sx-e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
@@ -30,10 +30,10 @@ const scanFlow = (() => {
 .sx-m .sx-err{color:#b42323;font-size:14px}.sx-m .sx-s{font-size:13px;color:#636a72}.sx-m .sx-s a{color:#0b0d0e;text-decoration:underline;text-underline-offset:2px}
 .sx-ok{position:relative;width:36px;height:36px;background:#17703f}.sx-ok::after{content:"";position:absolute;left:13px;top:8px;width:8px;height:15px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .sx-m .btn--g{justify-self:start}
-@media(max-width:600px){.sx-g{height:220px}.sx-m .sx-e{grid-template-columns:minmax(0,1fr)}.sx-l li{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}.sx-l li em{max-width:110px}}
+@media(max-width:600px){.sx-g{height:236px}.sx-m .sx-e{grid-template-columns:minmax(0,1fr)}.sx-l li{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}.sx-l li em{max-width:110px}}
 @media(prefers-reduced-motion:reduce){.sx-l li,.sx-m{animation:none}.sx-g,.sx-l{transition:none}}`;
   const DKIM = ["default", "selector1", "selector2", "google", "k1", "k2", "s1", "s2", "mail", "dkim", "mxvault", "hostpoint", "sig1", "smtp", "zoho", "protonmail"];
-  const NODES = ["DNS", "E-Mail-Einträge", "Webserver", "Zertifikatsregister"];
+  const NODES = ["DNS", "E-Mail", "Webserver", "Zertifikate"];
   const rnd = (a, b) => a + Math.random() * (b - a), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* [node, kind, query, pause afterwards in ms, key of a neutral answer] */
   const plan = (d) => [
@@ -44,49 +44,94 @@ const scanFlow = (() => {
     [2, "HTTPS", `www.${d}`, 180], [2, "HTTPS", `${d}/.well-known/security.txt`, 420], [3, "CT-Log", `Zertifikate für ${d}`, 900, "issuer"],
   ];
 
-  function scene(cv, still) {
-    const c = cv.getContext("2d"), S = { on: [0, 0, 0, 0], packets: [], cells: [], n: 0, end: 0, stop: false, W: 0, H: 0 };
+  /* The domain is drawn in small squares. With every lookup a handful of them drops into the tray of its source and piles up;
+     when the rules are compared they fly out again and set the lines of the report. Each square knows where it is and where it goes,
+     positions are relative to the current size, so the scene survives a resize. The pointer pushes the squares aside. */
+  function scene(cv, still, domain, total) {
+    const c = cv.getContext("2d"), S = { W: 0, H: 0, stop: false, lines: [], page: 0, shake: [0, 0, 0, 0] }, P = [], mouse = { x: -999, y: -999 };
+    const INK = "#0b0d0e", RED = "#e5383b", font = (px, w = 500) => `${w} ${px}px Inter,system-ui,sans-serif`;
     const size = () => { const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); S.W = r.width; S.H = r.height; cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); c.setTransform(k, 0, 0, k, 0, 0); };
-    const font = "500 12px Inter,system-ui,sans-serif";
-    const geo = () => { const m = S.W < 520, top = 30, gap = (S.H - 60) / 3; return { m, x0: m ? 26 : 44, x1: S.W * (m ? .34 : .36), y: (i) => top + i * gap, x2: S.W * (m ? .72 : .7), cy: S.H / 2 }; };
-    // right-angled route from the domain to a source and on to the comparison grid
-    const along = (pts, t) => { let L = 0; const seg = pts.slice(1).map((p, i) => { const l = Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]); L += l; return l; }); let d = t * L; for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const k = seg[i] ? Math.min(1, d / seg[i]) : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; } d -= seg[i]; } };
-    const line = (pts) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); };
+    size();
+    // squares of the domain
+    const off = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    let px = S.W < 520 ? 52 : 76; off.font = font(px, 600); px = Math.max(15, Math.min(px, px * (S.W - 56) / off.measureText(domain).width));
+    const step = px > 60 ? 4 : px > 30 ? 3 : 2, tw = Math.ceil((off.font = font(px, 600), off.measureText(domain).width)) + 4, th = Math.ceil(px * 1.35);
+    off.canvas.width = tw; off.canvas.height = th; off.font = font(px, 600); off.textBaseline = "middle"; off.fillText(domain, 2, th / 2);
+    const im = off.getImageData(0, 0, tw, th).data;
+    for (let y = 0; y < th; y += step) for (let x = 0; x < tw; x += step) { const q = (Math.min(th - 1, y + (step >> 1)) * tw + Math.min(tw - 1, x + (step >> 1))) * 4 + 3; if (im[q] > 110) P.push({ u: x - tw / 2, v: y - th / 2, at: ["t"], go: null, t: 1, d: 1, w: 0, dx: 0, dy: 0, red: Math.random() < .09 }); }
+    const sq = Math.max(1.6, step - .8), G = Math.max(3, step);
+    // which squares leave first: loosely from the right, so the word crumbles instead of blinking out
+    const queue = P.map((_, i) => i).sort((a, b) => (P[b].u + rnd(-60, 60)) - (P[a].u + rnd(-60, 60)));
+    let left = total; const pile = [0, 0, 0, 0];
+    const trayW = () => Math.min(118, (S.W - 40) / 4 - 12), trayX = (i) => S.W / 2 + (i - 1.5) * ((S.W - 40) / 4 > 170 ? 160 : (S.W - 40) / 4), base = () => S.H - 30;
+    const pageH = () => Math.min(S.H - 22, 232), pageW = () => pageH() * .707;
+    const pos = (p, a) => {
+      if (a[0] === "t") return [S.W / 2 + p.u, S.H * .27 + p.v];
+      if (a[0] === "b") { const n = Math.max(4, Math.floor(trayW() / G)), k = a[2]; return [trayX(a[1]) - (n * G) / 2 + (k % n) * G, base() - G * (1 + Math.floor(k / n))]; }
+      const h = pageH(), w = pageW(), x0 = S.W / 2 - w / 2, y0 = (S.H - h) / 2; return [x0 + a[1] * w, y0 + a[2] * h];
+    };
+    const send = (p, to, d, w = 0, lift = 0) => { p.from = p.go ? p.go : p.at; p.go = to; p.t = 0; p.d = d; p.w = w; p.lift = lift; };
+    S.ask = (i) => {
+      const n = Math.ceil(queue.length / Math.max(1, left--));
+      for (const k of queue.splice(0, n)) { const s = pile[i]++; send(P[k], ["b", i, s], still ? 1 : rnd(520, 980), still ? 0 : rnd(0, 260), 0); }
+    };
+    S.idle = () => { const i = Math.floor(rnd(0, 4)), own = P.filter((p) => !p.go && p.at[0] === "b" && p.at[1] === i); for (const p of own.slice(-14)) if (Math.random() < .6) send(p, p.at, rnd(420, 760), rnd(0, 160), rnd(18, 46)); };
+    // the report: 32 or so lines in sections; every finished rule sets one of them
+    S.plan = (n) => {
+      const free = P.map((p) => p).sort(() => Math.random() - .5), per = free.length / n, top = .3, gap = (.93 - top) / n;
+      S.lines = Array.from({ length: n }, (_, i) => ({ st: 0, y: top + i * gap, x: .36, w: i % 5 === 4 ? rnd(.2, .34) : rnd(.42, .54), head: i % 5 === 0, mine: free.slice(Math.floor(i * per), Math.floor((i + 1) * per)) }));
+      S.page = .001;
+    };
+    S.set = (i) => { const l = S.lines[i], m = l.mine, hn = l.head ? Math.ceil(m.length * .3) : 0; l.st = 2; m.forEach((p, k) => { const inHead = k < hn; const u = inHead ? .1 + (k / Math.max(1, hn)) * .17 : l.x + ((k - hn) / Math.max(1, m.length - hn)) * l.w; send(p, ["p", u, l.y, inHead ? .17 / hn : l.w / Math.max(1, m.length - hn)], still ? 1 : rnd(420, 820), still ? 0 : rnd(0, 180), rnd(6, 34)); }); };
+    cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    cv.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+    const drop = (t) => (t < .78 ? Math.pow(t / .78, 2.1) : 1 - Math.sin(((t - .78) / .22) * Math.PI) * .07), glide = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let last = 0;
     function draw(now) {
       if (S.stop || !cv.isConnected) return;
-      const dt = Math.min(50, now - last || 16); last = now;
+      const dt = Math.min(48, now - last || 16); last = now;
       const r = cv.getBoundingClientRect(); if (Math.abs(r.width - S.W) > .5 || Math.abs(r.height - S.H) > .5) size();
       const { W, H } = S; c.clearRect(0, 0, W, H);
-      const g = geo(), fade = Math.max(0, 1 - S.end * 2); if (S.end) S.end = Math.min(1, S.end + dt / 700);
-      const mid = g.x0 + (g.x1 - g.x0) * .5, out = (i) => [[g.x0, g.cy], [mid, g.cy], [mid, g.y(i)], [g.x1, g.y(i)]];
-      c.globalAlpha = fade;
-      c.font = font; c.textBaseline = "middle";
-      const back = (i) => { const w = c.measureText(NODES[i]).width, xe = g.x1 + 14 + w + 10, xm = Math.max(xe + 8, g.x2 - 26); if (g.m) { const q = g.x2 - 7; return [[Math.min(xe, q), g.y(i)], [q, g.y(i)], [q, g.cy]]; } return [[xe, g.y(i)], [xm, g.y(i)], [xm, g.cy], [g.x2 - 8, g.cy]]; };
-      NODES.forEach((t, i) => {
-        S.on[i] = Math.max(0, S.on[i] - dt / 900);
-        c.lineWidth = 1; c.strokeStyle = `rgba(11,13,14,${.12 + S.on[i] * .35})`; line(out(i)); if (!g.m) line(back(i));
-        const q = 4 + S.on[i] * 2.5; c.fillStyle = S.on[i] > .05 ? "#0b0d0e" : "#b9bdc2"; c.fillRect(g.x1 - q, g.y(i) - q, q * 2, q * 2);
-        c.fillStyle = S.on[i] > .05 ? "#0b0d0e" : "#737a82"; c.fillText(t, g.x1 + 14, g.y(i) + .5);
-      });
-      const pu = 9 + Math.sin(now / 420) * 1.2; c.fillStyle = "#0b0d0e"; c.fillRect(g.x0 - pu, g.cy - pu, pu * 2, pu * 2);
-      S.packets = S.packets.filter((p) => { p.t += dt / p.d; if (p.t >= 1) { if (!p.b) { S.on[p.i] = 1; S.packets2.push({ i: p.i, t: 0, d: rnd(480, 1050), b: 1 }); } return false; } const [x, y] = along(p.b ? back(p.i) : out(p.i), p.t); c.fillStyle = p.b ? "#e5383b" : "#0b0d0e"; c.fillRect(x - 2.5, y - 2.5, 5, 5); return true; });
-      S.packets.push(...S.packets2.splice(0));
-      // comparison grid: one cell per rule; while a rule is worked on, its cell flickers through values
-      c.globalAlpha = 1;
-      const n = S.cells.length || 32, e = S.end ? 1 - Math.pow(1 - S.end, 3) : 0;
-      const colsA = g.m ? 4 : 6, rowsA = Math.ceil(n / colsA), room = W - g.x2 - (g.m ? 16 : 30), pa = Math.min(room / colsA, (H - 40) / rowsA, 27), pb = Math.min((W - 36) / n, 22);
-      for (let i = 0; i < n; i++) {
-        const k = S.cells[i], ax = g.x2 + (i % colsA) * pa, ay = S.H / 2 - (rowsA * pa) / 2 + Math.floor(i / colsA) * pa, bx = (W - n * pb) / 2 + i * pb, by = H / 2 - pb / 2;
-        const x = ax + (bx - ax) * e, y = ay + (by - ay) * e, p = pa + (pb - pa) * e, s = p - Math.max(2, p * .16);
-        if (!k || !k.st) { c.strokeStyle = "rgba(11,13,14,.16)"; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, s - 1, s - 1); if (k && Math.random() < .01) k.v = Math.random(); continue; }
-        if (k.st === 1) { if (now > (k.nx || 0)) { k.v = Math.random(); k.nx = now + rnd(40, 150); } c.fillStyle = `rgba(229,56,59,${.15 + k.v * .75})`; c.fillRect(x, y, s, s * k.v); c.strokeStyle = "#0b0d0e"; c.strokeRect(x + .5, y + .5, s - 1, s - 1); }
-        else { c.fillStyle = "#0b0d0e"; c.fillRect(x, y, s, s); }
+      if (S.page) S.page = Math.min(1, S.page + dt / 620);
+      const pg = glide(S.page), tray = 1 - pg;
+      // trays with their names
+      if (tray > .01) { c.globalAlpha = tray; c.font = font(W < 520 ? 11.5 : 13); c.textAlign = "center"; c.textBaseline = "top"; NODES.forEach((t, i) => { const w = trayW(), x = trayX(i); S.shake[i] = Math.max(0, S.shake[i] - dt / 500); c.fillStyle = S.shake[i] > .02 ? INK : "rgba(11,13,14,.22)"; c.fillRect(x - w / 2, base(), w, 1.5); c.fillStyle = S.shake[i] > .02 ? INK : "#737a82"; c.fillText(t, x, base() + 9); }); c.globalAlpha = 1; }
+      const rest = (p) => !p.go && p.at[0] === "b", behind = (p) => rest(p) || (p.go && p.w > 0 && p.from[0] === "b");
+      P.forEach((p) => { if (behind(p)) paint(p, dt, pg); });
+      // the sheet
+      if (pg > .01) {
+        const h = pageH(), w = pageW(), x = W / 2 - w / 2, y = (H - h) / 2 + (1 - pg) * 36; c.globalAlpha = pg;
+        c.fillStyle = "rgba(11,13,14,.07)"; c.fillRect(x + 5, y + 6, w, h); c.fillStyle = "#fff"; c.fillRect(x, y, w, h); c.strokeStyle = "rgba(11,13,14,.22)"; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, w - 1, h - 1);
+        c.fillStyle = INK; c.textAlign = "left"; c.textBaseline = "middle"; c.font = font(h * .034, 600); c.fillText("Nox Security", x + w * .1, y + h * .075);
+        c.textAlign = "right"; c.font = font(h * .1); c.fillText("Bericht", x + w * .9, y + h * .185); c.fillStyle = "rgba(11,13,14,.18)"; c.fillRect(x + w * .1, y + h * .25, w * .8, 1);
+        for (const l of S.lines) if (l.st === 1) { c.fillStyle = `rgba(229,56,59,${.25 + .5 * Math.abs(Math.sin(now / 130 + l.y * 40))})`; c.fillRect(x + w * l.x, y + h * l.y, w * l.w * (.3 + .7 * Math.abs(Math.sin(now / 310 + l.y * 90))), Math.max(1.5, h * .009)); }
+        c.globalAlpha = 1;
       }
+      P.forEach((p) => { if (!p.seen) paint(p, dt, pg); p.seen = false; });
       requestAnimationFrame(draw);
     }
-    S.packets2 = []; size(); requestAnimationFrame(draw);
-    S.ask = (i) => { if (still) S.on[i] = 1; else S.packets.push({ i, t: 0, d: rnd(260, 620) }); };
+    function paint(p, dt, pg) {
+      p.seen = true;
+      {
+        let x, y, fly = false;
+        if (p.go) {
+          if (p.w > 0) { p.w -= dt; [x, y] = pos(p, p.from); }
+          else {
+            p.t = Math.min(1, p.t + dt / p.d); const a = pos(p, p.from), b = pos(p, p.go), down = p.go[0] === "b" && p.from[0] === "t", ex = glide(Math.min(1, p.t * 1.25)), ey = down ? drop(p.t) : glide(p.t);
+            x = a[0] + (b[0] - a[0]) * ex; y = a[1] + (b[1] - a[1]) * ey - Math.sin(p.t * Math.PI) * (p.lift || 0); fly = p.t < 1;
+            if (p.t >= 1) { if (p.go[0] === "b") S.shake[p.go[1]] = 1; p.at = p.go; p.go = null; }
+          }
+        } else [x, y] = pos(p, p.at);
+        const mx = x + p.dx - mouse.x, my = y + p.dy - mouse.y, d2 = mx * mx + my * my;
+        if (d2 < 1700) { const d = Math.sqrt(d2) || 1, f = (41 - d) * .22; p.dx += (mx / d) * f; p.dy += (my / d) * f; }
+        p.dx *= .9; p.dy *= .9;
+        // on the sheet a square stretches until its neighbours touch: dots become lines of text
+        const to = (p.go || p.at), set = to[0] === "p" ? (p.go ? (p.w > 0 ? 0 : glide(Math.max(0, p.t * 2 - 1))) : 1) : 0, lh = Math.max(1.4, pageH() * .0105);
+        c.fillStyle = fly && p.red ? RED : INK;
+        c.fillRect(x + p.dx, y + p.dy, sq + (pageW() * (to[3] || 0) + .6 - sq) * set, sq + (lh - sq) * set);
+      }
+    }
+    requestAnimationFrame(draw);
     return S;
   }
 
@@ -99,14 +144,16 @@ const scanFlow = (() => {
       const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.message || "Die Prüfung ist gerade nicht erreichbar. Bitte später erneut versuchen."); return j;
     };
     o.host.innerHTML = `<div class="sx"><div class="sx-h"><b>${esc(d)}</b><span data-c>Start</span></div><div class="sx-g" aria-hidden="true"><canvas></canvas></div><div class="sx-l" aria-hidden="true"><ol></ol></div></div>`;
-    const el = o.host.firstElementChild, ol = el.querySelector("ol"), cnt = el.querySelector("[data-c]"), S = scene(el.querySelector("canvas"), still);
+    const el = o.host.firstElementChild, ol = el.querySelector("ol"), cnt = el.querySelector("[data-c]"), list = plan(d);
     const say = document.createElement("p"); say.setAttribute("role", "status"); say.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"; say.textContent = `${d} wird geprüft.`; el.append(say);
     el.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
     let res = null, bad = null;
     const req = post({ step: "scan", domain: d }).then((j) => (res = j), (e) => (bad = e));
     const row = (a, b, t) => { const li = document.createElement("li"); li.innerHTML = `<i>${esc(a)}</i><b>${esc(b)}</b><em>${esc(t)}</em>`; ol.append(li); while (ol.children.length > 14) ol.firstElementChild.remove(); return li; };
     const ok = (li, t) => { li.classList.add("ok"); li.lastElementChild.textContent = t; };
-    const list = plan(d), open = [];
+    await Promise.race([document.fonts?.load("600 40px Inter") ?? 0, sleep(400)]).catch(() => 0);
+    const S = scene(el.querySelector("canvas"), still, d, list.length), open = [];
+    await sleep(850 * sp);
     const settle = async (gap) => { while (open.length) { const [li, k] = open.shift(); ok(li, (k && res.facts?.[k]) || "Antwort"); if (gap) await sleep(rnd(8, gap)); } };
     for (let i = 0; i < list.length; i++) {
       const [node, kind, q, wait, key] = list[i];
@@ -116,28 +163,27 @@ const scanFlow = (() => {
       if (bad) break;
       if (res && open.length > 1) { const keep = open.pop(); await settle(0); open.push(keep); }
     }
-    if (!res && !bad) { cnt.textContent = "Warte auf Antworten"; while (!res && !bad) { S.ask(Math.floor(rnd(0, 4))); await sleep(rnd(160, 520)); } }
+    if (!res && !bad) { cnt.textContent = "Warte auf Antworten"; while (!res && !bad) { S.idle(); await sleep(rnd(160, 420)); } }
     await req;
     if (bad) { S.stop = true; o.host.innerHTML = ""; o.onFail(bad.message); return; }
     await settle(28);
     // comparison with the rules, in bursts: some take longer, several run at once
-    const rules = res.facts?.rules || [], n = rules.length; S.cells = rules.map(() => ({ st: 0, v: 0 }));
+    const rules = res.facts?.rules || [], n = rules.length; S.plan(n);
     const order = rules.map((_, i) => i).sort(() => Math.random() - .5); let fin = 0, next = 0;
-    cnt.textContent = `Abgleich 0 von ${n}`; await sleep(260 * sp);
+    cnt.textContent = `Abgleich 0 von ${n}`; await sleep(620 * sp);
     await Promise.all(Array.from({ length: 4 }, async () => {
       while (next < n) {
-        const i = order[next++], k = S.cells[i]; k.st = 1; const li = row("Abgleich", rules[i], "rechnet");
+        const i = order[next++], k = S.lines[i]; k.st = 1; const li = row("Abgleich", rules[i], "rechnet");
         await sleep((Math.random() < .2 ? rnd(700, 1300) : rnd(110, 420)) * sp);
-        k.st = 2; ok(li, "fertig"); cnt.textContent = `Abgleich ${++fin} von ${n}`;
+        S.set(i); ok(li, "fertig"); cnt.textContent = `Abgleich ${++fin} von ${n}`;
       }
     }));
     await sleep(420 * sp);
-    cnt.textContent = "Fertig"; S.end = .001; el.classList.add("end");
+    await sleep(500 * sp); cnt.textContent = "Fertig"; el.classList.add("end");
     const f = document.createElement("form"); f.className = "sx-m"; f.noValidate = true; f.dataset.own = "";
     f.innerHTML = `<h3>Ihr Bericht ist fertig.</h3><p>Wohin dürfen wir den Sicherheitsbericht für <b>${esc(res.domain)}</b> senden?</p><div class="sx-e"><input type="email" name="email" placeholder="name@firma.ch" autocomplete="email" maxlength="254" aria-label="E-Mail-Adresse"><button class="btn btn--p" type="submit">Bericht als PDF senden</button></div><p class="sx-err" role="alert" hidden></p><label class="sx-c"><input type="checkbox" name="optin"><span>Ja, senden Sie mir zu meinem Ergebnis für ${esc(res.domain)} in den nächsten zwei Wochen zwei kurze E-Mails mit den nächsten Schritten. Ich kann mich jederzeit mit einem Klick abmelden.<small>Freiwillig. Den Bericht erhalten Sie auch ohne Häkchen.</small></span></label><p class="sx-s">Kostenlos, ohne Konto. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>`;
     say.textContent = "Prüfung fertig. Bitte E-Mail-Adresse angeben."; el.append(f);
-    setTimeout(() => { S.stop = true; }, 2500);
-    setTimeout(() => { f.email.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); }, still ? 0 : 750);
+        setTimeout(() => { f.email.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); }, still ? 0 : 750);
     f.addEventListener("submit", async (e) => {
       e.preventDefault(); e.stopPropagation();
       const err = f.querySelector(".sx-err"), btn = f.querySelector("button"), mail = f.email.value.trim(), no = (t) => { err.textContent = t; err.hidden = false; btn.disabled = false; btn.textContent = "Bericht als PDF senden"; f.email.focus(); };
