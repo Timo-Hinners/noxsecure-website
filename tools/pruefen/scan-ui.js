@@ -4,33 +4,32 @@
 export const scanFlow = (() => {
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CSS = `
-.sx{border:1px solid rgba(11,13,14,.14);background:#fff;text-align:left;color:#0b0d0e;width:100%;overflow:hidden}
-.sx-h{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(11,13,14,.1);font-size:14px}
-.sx-h b{font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sx-h span{color:#636a72;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sx-g{position:relative;height:264px;background:#fafaf9;touch-action:pan-y;border-bottom:1px solid rgba(11,13,14,.1);transition:height .7s cubic-bezier(.22,.8,.24,1)}
+.sx{position:relative;text-align:left;color:#0b0d0e;width:100%}
+.sx-h{text-align:center;font-size:14px;line-height:1.4;padding:14px 0 0}
+.sx-h span{color:#636a72;font-variant-numeric:tabular-nums}
+.sx-g{position:relative;height:264px;touch-action:pan-y;transition:height .7s cubic-bezier(.22,.8,.24,1)}
 .sx-g canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sx-l{height:186px;overflow:hidden;position:relative;padding:0 18px;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%);transition:height .7s cubic-bezier(.22,.8,.24,1)}
-.sx-l ol{list-style:none;margin:0;padding:0 0 12px;position:absolute;left:18px;right:18px;bottom:0}
+.sx-l{height:150px;width:min(100%,480px);margin:10px auto 0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);transition:height .7s cubic-bezier(.22,.8,.24,1),margin .7s cubic-bezier(.22,.8,.24,1)}
+.sx-l ol{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;bottom:0}
 .sx-l li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;font-size:13px;line-height:1.35;padding:4px 0;animation:sxin .28s both}
 .sx-l li i{font-style:normal;color:#636a72}.sx-l li b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sx-l li em{font-style:normal;color:#9aa0a8;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .sx-l li.ok em{color:#0b0d0e}
 @keyframes sxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.sx.end .sx-g{height:168px}.sx.end .sx-l{height:0}
-.sx-m{display:grid;gap:14px;padding:22px 18px 20px;border-top:1px solid rgba(11,13,14,.1);animation:sxin .6s .25s both}
-.sx-m h3{font-size:24px;line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:0}.sx-m p{margin:0;font-size:15px;line-height:1.55;color:#3a4046;overflow-wrap:anywhere}
-.sx-m .sx-e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-.sx-m input[type=email]{width:100%;min-width:0;height:50px;padding:0 14px;font:inherit;font-size:16px;color:#0b0d0e;background:#fff;border:1px solid rgba(11,13,14,.2);border-radius:0;-webkit-appearance:none;appearance:none}
-.sx-m input[type=email]:focus{outline:none;border-color:#0b0d0e;box-shadow:0 0 0 3px rgba(11,13,14,.08)}
+.sx.end .sx-g{height:210px}.sx.end .sx-l{height:0;margin-top:0}.sx.end .sx-h{display:none}
+.sx-m{display:grid;gap:14px;width:min(100%,560px);margin:14px auto 0;justify-items:center;text-align:center;animation:sxin .6s .25s both}
+.sx-m h3{font-size:30px;line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:0}.sx-m p{margin:0;font-size:15px;line-height:1.55;color:#3a4046;overflow-wrap:anywhere}
+.sx-m .capture{margin:4px 0 2px;width:100%;padding:6px 6px 6px 22px;text-align:left}.sx-m .capture input{height:50px;font-size:16px}
+.sx-m .capture .btn{padding:0 22px;width:auto;flex:none}
 .sx-m .btn{height:50px;justify-content:center}.sx-m .btn[disabled]{opacity:.55;pointer-events:none}
-.sx-c{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.5;color:#3a4046;cursor:pointer}
+.sx-c{text-align:left;display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.5;color:#3a4046;cursor:pointer}
 .sx-c input{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin:1px 0 0;border:1px solid rgba(11,13,14,.25);border-radius:0;background:#fff;display:grid;place-items:center;cursor:pointer}
 .sx-c input:focus-visible{outline:2px solid #0b0d0e;outline-offset:2px}.sx-c input:checked{background:#0b0d0e;border-color:#0b0d0e}
 .sx-c input:checked::after{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .sx-c small{display:block;color:#636a72;font-size:12.5px;margin-top:3px}
 .sx-m .sx-err{color:#b42323;font-size:14px}.sx-m .sx-s{font-size:13px;color:#636a72}.sx-m .sx-s a{color:#0b0d0e;text-decoration:underline;text-underline-offset:2px}
 .sx-ok{position:relative;width:36px;height:36px;background:#17703f}.sx-ok::after{content:"";position:absolute;left:13px;top:8px;width:8px;height:15px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.sx-m .btn--g{justify-self:start}
-@media(max-width:600px){.sx-g{height:236px}.sx-m .sx-e{grid-template-columns:minmax(0,1fr)}.sx-l li{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}.sx-l li em{max-width:110px}}
+.sx-m .btn--g{margin-top:6px}
+@media(max-width:600px){.sx-g{height:236px}.sx-m .capture{flex-direction:column;align-items:stretch;padding:6px}.sx-m .capture input{flex:none;padding:0 14px}.sx-m .capture .btn{width:100%}.sx-l li{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}.sx-l li em{max-width:110px}}
 @media(prefers-reduced-motion:reduce){.sx-l li,.sx-m{animation:none}.sx-g,.sx-l{transition:none}}`;
   const DKIM = ["default", "selector1", "selector2", "google", "k1", "k2", "s1", "s2", "mail", "dkim", "mxvault", "hostpoint", "sig1", "smtp", "zoho", "protonmail"];
   const NODES = ["DNS", "E-Mail", "Webserver", "Zertifikate"];
@@ -143,7 +142,7 @@ export const scanFlow = (() => {
       let r; try { r = await fetch(o.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); } catch { throw new Error("Keine Verbindung zum Prüfdienst. Bitte die Internetverbindung prüfen und erneut versuchen."); }
       const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.message || "Die Prüfung ist gerade nicht erreichbar. Bitte später erneut versuchen."); return j;
     };
-    o.host.innerHTML = `<div class="sx"><div class="sx-h"><b>${esc(d)}</b><span data-c>Start</span></div><div class="sx-g" aria-hidden="true"><canvas></canvas></div><div class="sx-l" aria-hidden="true"><ol></ol></div></div>`;
+    o.host.innerHTML = `<div class="sx"><div class="sx-g" aria-hidden="true"><canvas></canvas></div><div class="sx-h"><span data-c>Start</span></div><div class="sx-l" aria-hidden="true"><ol></ol></div></div>`;
     const el = o.host.firstElementChild, ol = el.querySelector("ol"), cnt = el.querySelector("[data-c]"), list = plan(d);
     const say = document.createElement("p"); say.setAttribute("role", "status"); say.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"; say.textContent = `${d} wird geprüft.`; el.append(say);
     el.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
@@ -181,7 +180,7 @@ export const scanFlow = (() => {
     await sleep(420 * sp);
     await sleep(500 * sp); cnt.textContent = "Fertig"; el.classList.add("end");
     const f = document.createElement("form"); f.className = "sx-m"; f.noValidate = true; f.dataset.own = "";
-    f.innerHTML = `<h3>Ihr Bericht ist fertig.</h3><p>Wohin dürfen wir den Sicherheitsbericht für <b>${esc(res.domain)}</b> senden?</p><div class="sx-e"><input type="email" name="email" placeholder="name@firma.ch" autocomplete="email" maxlength="254" aria-label="E-Mail-Adresse"><button class="btn btn--p" type="submit">Bericht als PDF senden</button></div><p class="sx-err" role="alert" hidden></p><label class="sx-c"><input type="checkbox" name="optin"><span>Ja, senden Sie mir zu meinem Ergebnis für ${esc(res.domain)} in den nächsten zwei Wochen zwei kurze E-Mails mit den nächsten Schritten. Ich kann mich jederzeit mit einem Klick abmelden.<small>Freiwillig. Den Bericht erhalten Sie auch ohne Häkchen.</small></span></label><p class="sx-s">Kostenlos, ohne Konto. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>`;
+    f.innerHTML = `<h3>Ihr Bericht ist fertig.</h3><p>Wohin dürfen wir den Sicherheitsbericht für <b>${esc(res.domain)}</b> senden?</p><div class="sx-e capture"><input type="email" name="email" placeholder="name@firma.ch" autocomplete="email" maxlength="254" aria-label="E-Mail-Adresse"><button class="btn btn--p" type="submit">Bericht als PDF senden</button></div><p class="sx-err" role="alert" hidden></p><label class="sx-c"><input type="checkbox" name="optin"><span>Ja, senden Sie mir zu meinem Ergebnis für ${esc(res.domain)} in den nächsten zwei Wochen zwei kurze E-Mails mit den nächsten Schritten. Ich kann mich jederzeit mit einem Klick abmelden.<small>Freiwillig. Den Bericht erhalten Sie auch ohne Häkchen.</small></span></label><p class="sx-s">Kostenlos, ohne Konto. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>`;
     say.textContent = "Prüfung fertig. Bitte E-Mail-Adresse angeben."; el.append(f);
         setTimeout(() => { f.email.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); }, still ? 0 : 750);
     f.addEventListener("submit", async (e) => {

@@ -28,7 +28,7 @@
 .pf-n a,.pinfo a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 
 /* sending and sent */
-.pr{max-width:780px;margin:28px 0 0}
+.pr{max-width:640px;margin:28px 0 0}
 .pr-card{border:1px solid var(--bl);background:#fff;padding:clamp(18px,2.6vw,30px);animation:prIn .7s var(--ez) both}
 @keyframes prIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .pr-wait{display:flex;align-items:center;gap:12px;color:var(--muted);overflow-wrap:anywhere}
