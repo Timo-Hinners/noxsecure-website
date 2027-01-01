@@ -1,6 +1,6 @@
 // Static pages of the free checks: /pruefen/ (overview) and /pruefen/<tool>/.
 // Built by tools/blog/build.mjs together with the blog, so header, menus and footer are the website's own (shell mode).
-// The check itself runs in the browser: /pruefen/pruefen.js sends domain and e-mail to the edge function nox-send. No result is shown on the page, the report goes out as a PDF.
+// The check itself runs in the browser: /pruefen/pruefen.js runs the live check and then asks for the e-mail address (edge function nox-send). No result is shown on the page, the report goes out as a PDF.
 import { readFile, writeFile, mkdir, rm, copyFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,13 +24,11 @@ const postCard = (p) => `<a class="card" href="/blog/${esc(p.slug)}/">${p.image_
 
 function form(t) {
   return `<form class="pf" data-tool="${t.slug}" data-endpoint="${ENDPOINT}" novalidate>
-<div class="pf-row"><label>Domain<input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"></label><label>E-Mail<input name="email" type="email" autocomplete="email" placeholder="name@ihre-firma.ch" required maxlength="254"></label></div>
-<label class="pf-opt"><input type="checkbox" name="optin" value="1"><span>Ja, senden Sie mir zu meinem Ergebnis für <span data-dom>diese Domain</span> in den nächsten zwei Wochen zwei kurze E-Mails mit den nächsten Schritten. Ich kann mich jederzeit mit einem Klick abmelden.<small>Freiwillig. Sie bestätigen zuerst über einen Link in Ihrer E-Mail. Den Bericht erhalten Sie auch ohne Häkchen.</small></span></label>
+<div class="pf-row pf-row--1"><label>Domain<input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"></label><button class="btn btn--p" type="submit">Domain prüfen</button></div>
 <p class="pf-err" role="alert" hidden></p>
-<button class="btn btn--p" type="submit">Bericht anfordern</button>
 <p class="pf-n">Der Bericht umfasst ${esc(t.covers)} und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
 </form>
-<div class="pr" id="pr" aria-live="polite" hidden></div>`;
+<div class="pr" id="pr" hidden></div>`;
 }
 
 const others = (t) => `<nav class="po" aria-label="Weitere Prüfungen"><b>Weitere Gratis-Prüfungen</b><div>${TOOLS.filter((x) => x.slug !== t?.slug).map((x) => `<a href="/pruefen/${x.slug}/">${esc(x.name)}<span>${esc(x.short)}</span></a>`).join("")}</div></nav>`;
@@ -86,12 +84,12 @@ ${crumbs([["/", "Startseite"], ["", "Gratis prüfen"]])}
 /** writes /pruefen/** into OUT and returns the sitemap entries */
 export async function buildTools(OUT, posts) {
   const dir = join(OUT, "pruefen");
-  const css = await readFile(join(here, "pruefen.css")), js = await readFile(join(here, "pruefen.js"));
+  const css = await readFile(join(here, "pruefen.css")), js = Buffer.from((await readFile(join(here, "scan-ui.js"), "utf8")).replace(/^export /m, "") + "\n" + (await readFile(join(here, "pruefen.js"), "utf8")));
   const v = { css: hash10(css), js: hash10(js) };
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
   await copyFile(join(here, "pruefen.css"), join(dir, "pruefen.css"));
-  await copyFile(join(here, "pruefen.js"), join(dir, "pruefen.js"));
+  await writeFile(join(dir, "pruefen.js"), js);
   await writeFile(join(dir, "index.html"), hubPage(v));
   for (const t of TOOLS) {
     await mkdir(join(dir, t.slug), { recursive: true });

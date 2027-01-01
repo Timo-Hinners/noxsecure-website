@@ -79,3 +79,6 @@
 @media (max-width:980px){.pbody{grid-template-columns:1fr}.pside{position:static}.ptools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.ptools{grid-template-columns:1fr}.pf-row{grid-template-columns:minmax(0,1fr)}.pf .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.pr-card{animation:none}.pr-spin{animation-duration:2s}}
+
+.pf-row--1{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+@media(max-width:600px){.pf-row--1{grid-template-columns:minmax(0,1fr)}.pf-row--1 .btn{width:100%;justify-content:center}}

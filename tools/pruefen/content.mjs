@@ -50,7 +50,7 @@ export const TOOLS = [
       ["Reicht p=none?", "Nein. p=none beobachtet nur und hält keine Fälschung auf. Es ist der richtige Start, aber nach einigen Wochen sollte die Richtlinie auf quarantine und später auf reject wechseln."],
       ["Kann DMARC meine eigenen E-Mails blockieren?", "Ja, wenn ein Dienst in Ihrem Namen sendet, der weder in SPF steht noch mit DKIM signiert. Deshalb zuerst mit p=none und Berichten starten und erst verschärfen, wenn alle eigenen Absender sauber durchkommen."],
       ["Brauche ich DMARC, wenn ich SPF habe?", "Ja. SPF allein prüft nicht die Adresse, die der Empfänger sieht, und gibt keine Anweisung für Fälschungen. Erst DMARC verbindet SPF und DKIM mit der sichtbaren Absenderadresse."],
-      ["Ist der Check kostenlos?", "Ja. Sie geben Domain und E-Mail an und erhalten den Bericht als PDF. Es braucht kein Konto und keine Installation."],
+      ["Ist der Check kostenlos?", "Ja. Sie geben die Domain ein, die Prüfung läuft sofort, danach senden wir den Bericht als PDF an Ihre E-Mail-Adresse. Es braucht kein Konto und keine Installation."],
     ],
   },
   {
@@ -186,7 +186,7 @@ export const TOOLS = [
 <h2>Was dieser Check nicht prüft</h2>
 <p>Der Check verbindet sich nur mit modernen Protokollen (TLS 1.2 und 1.3). Ob ein Server zusätzlich veraltete Versionen oder schwache Verschlüsselungsverfahren anbietet, prüft er nicht: Dafür wären aktive Tests nötig, und die führen wir nur mit Zustimmung des Inhabers durch. Weitere Punkte wie <a href="/pruefen/header/">Sicherheits-Header</a> und E-Mail-Schutz deckt der Schnell-Check in einem Durchgang ab.</p>`,
     faq: [
-      ["Wie prüfe ich, wann mein SSL-Zertifikat abläuft?", "Domain und E-Mail oben eingeben. Der Check liest das Ablaufdatum aus dem öffentlichen Zertifikatsregister, die verbleibenden Tage stehen im Bericht."],
+      ["Wie prüfe ich, wann mein SSL-Zertifikat abläuft?", "Domain oben eingeben und nach der Prüfung die E-Mail-Adresse angeben. Der Check liest das Ablaufdatum aus dem öffentlichen Zertifikatsregister, die verbleibenden Tage stehen im Bericht."],
       ["Was ist der Unterschied zwischen SSL und TLS?", "TLS ist der Nachfolger von SSL. Im Alltag sagt man noch SSL-Zertifikat, technisch wird heute aber TLS verwendet, idealerweise in Version 1.2 oder 1.3."],
       ["Ist ein kostenloses Zertifikat von Let's Encrypt sicher?", "Ja. Für die Verschlüsselung macht es keinen Unterschied, ob ein Zertifikat gekauft oder kostenlos ist. Wichtig ist, dass es automatisch erneuert wird."],
       ["Warum zeigt mein Browser eine Warnung, obwohl ich ein Zertifikat habe?", "Häufige Gründe: Das Zertifikat ist abgelaufen, gilt nicht für die aufgerufene Adresse (zum Beispiel www) oder die Seite lädt Inhalte über unverschlüsseltes HTTP."],

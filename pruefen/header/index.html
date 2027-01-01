@@ -20,14 +20,14 @@
 <meta name="twitter:title" content="Security-Header-Check: HSTS, CSP und mehr prüfen | Nox Security">
 <meta name="twitter:description" content="Sicherheits-Header Ihrer Website kostenlos prüfen: HSTS, CSP, Schutz vor Einbettung, nosniff und weitere. Bericht als PDF per E-Mail.">
 <meta name="twitter:image" content="https://noxsecure.com/img/laptop.jpg">
-<link rel="stylesheet" href="/pruefen/pruefen.css?v=d21b38afb1">
-<script src="/pruefen/pruefen.js?v=c4dd38f5d3" defer></script>
+<link rel="stylesheet" href="/pruefen/pruefen.css?v=4c26aa9d2c">
+<script src="/pruefen/pruefen.js?v=3d3084c211" defer></script>
 <link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=d593b04364">
+<link rel="stylesheet" href="/site.css?v=b05a7ff709">
 <link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Header-Check von Nox Security","url":"https://noxsecure.com/pruefen/header/","description":"Sicherheits-Header Ihrer Website kostenlos prüfen: HSTS, CSP, Schutz vor Einbettung, nosniff und weitere. Bericht als PDF per E-Mail.","applicationCategory":"SecurityApplication","operatingSystem":"Browser","inLanguage":"de-CH","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"provider":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welche Sicherheits-Header braucht eine Website?","acceptedAnswer":{"@type":"Answer","text":"Mindestens Strict-Transport-Security, X-Content-Type-Options: nosniff und einen Schutz vor Einbettung (X-Frame-Options oder frame-ancestors). Dazu empfohlen: eine Content-Security-Policy, eine Referrer-Policy und eine Permissions-Policy."}},{"@type":"Question","name":"Kann ein Sicherheits-Header meine Website kaputt machen?","acceptedAnswer":{"@type":"Answer","text":"Die meisten nicht. Eine zu strenge Content-Security-Policy kann aber Skripte, Schriften oder eingebettete Inhalte blockieren. Testen Sie sie zuerst im Report-Only-Modus."}},{"@type":"Question","name":"Wie setze ich Header in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Über die .htaccess-Datei, ein Sicherheits-Plugin oder die Einstellungen Ihres Hosters. Viele Schweizer Hoster bieten die wichtigsten Header direkt an."}},{"@type":"Question","name":"Was ist HSTS?","acceptedAnswer":{"@type":"Answer","text":"HTTP Strict Transport Security. Der Header weist Browser an, Ihre Seite für eine bestimmte Zeit nur noch über HTTPS aufzurufen, auch wenn jemand http:// eintippt."}}]}</script>
@@ -65,13 +65,11 @@
 <div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/pruefen/">Gratis prüfen</a><span aria-hidden="true">›</span><span>Header-Check</span></div>
 <section class="pzh"><div class="beyebrow">Gratis prüfen</div><h1>Sicherheits-Header prüfen</h1><p>Prüft die HTTP-Sicherheits-Header Ihrer Startseite: HSTS, Content-Security-Policy, Schutz vor Einbettung und weitere. Das Ergebnis erhalten Sie als PDF-Bericht per E-Mail.</p>
 <form class="pf" data-tool="header" data-endpoint="https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-send" novalidate>
-<div class="pf-row"><label>Domain<input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"></label><label>E-Mail<input name="email" type="email" autocomplete="email" placeholder="name@ihre-firma.ch" required maxlength="254"></label></div>
-<label class="pf-opt"><input type="checkbox" name="optin" value="1"><span>Ja, senden Sie mir zu meinem Ergebnis für <span data-dom>diese Domain</span> in den nächsten zwei Wochen zwei kurze E-Mails mit den nächsten Schritten. Ich kann mich jederzeit mit einem Klick abmelden.<small>Freiwillig. Sie bestätigen zuerst über einen Link in Ihrer E-Mail. Den Bericht erhalten Sie auch ohne Häkchen.</small></span></label>
+<div class="pf-row pf-row--1"><label>Domain<input name="domain" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ihre-firma.ch" required maxlength="253"></label><button class="btn btn--p" type="submit">Domain prüfen</button></div>
 <p class="pf-err" role="alert" hidden></p>
-<button class="btn btn--p" type="submit">Bericht anfordern</button>
 <p class="pf-n">Der Bericht umfasst die Sicherheits-Header und die übrigen Bereiche: Website, Verschlüsselung, E-Mail, DNS, Offenlegung und Software. Er kommt als PDF per E-Mail, kostenlos und ohne Konto. Geprüft wird nur, was öffentlich sichtbar ist. Mehr in der <a href="/#datenschutz">Datenschutzerklärung</a>.</p>
 </form>
-<div class="pr" id="pr" aria-live="polite" hidden></div>
+<div class="pr" id="pr" hidden></div>
 </section>
 <div class="pbody">
 <article class="bprose">
@@ -124,6 +122,6 @@
   </div>
 </footer>
 <script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
-<script>window.NOX_SHELL=true</script><script src="/app.js?v=e47a715332"></script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=3f4c7bdf1a"></script>
 </body>
 </html>
