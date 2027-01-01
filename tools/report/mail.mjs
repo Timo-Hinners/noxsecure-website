@@ -1,26 +1,27 @@
-// Nox · Begleitmail zum PDF-Bericht, gleiche Gestaltung wie die übrigen Nox-Mails
+// Nox · Begleitmail zum PDF-Bericht: ein normaler, persönlicher Brief mit der Nox-Signatur. Der Inhalt steht im PDF.
+// Keine eingebetteten Bilder (cid): sonst verpackt der Versand alles als "related" und manche Mailprogramme zeigen das PDF nicht an.
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-export function mailHtml(domain, g, checks) {
-  const INK = "#0b0d0e", GREY = "#666c73", LINE = "#d9dadb", BODY = "#3d4146";
-  const F = "font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;";
-  const lab = { warn: "Verbessern", fail: "Handeln" }, col = { warn: "#8a5a00", fail: "#b3261e" };
-  const day = new Date().toLocaleDateString("de-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" });
-  const open = checks.filter((c) => (c.status === "fail" || c.status === "warn") && c.weight > 0).sort((x, y) => (x.status === "fail" ? 0 : 1) - (y.status === "fail" ? 0 : 1) || y.weight - x.weight);
-  const top = open.slice(0, 3), rest = open.length - top.length;
-  const row = (c, i) => `<tr><td style="${F}padding:16px 0;border-top:1px solid ${LINE};vertical-align:top;width:28px;font-size:14px;color:${GREY}">${i + 1}</td><td style="${F}padding:16px 0;border-top:1px solid ${LINE}"><div style="font-size:12px;font-weight:600;color:${col[c.status]}">${lab[c.status]}</div><div style="font-size:16px;font-weight:600;margin-top:2px;color:${INK}">${esc(c.name)}</div><div style="font-size:14px;line-height:1.55;color:${BODY};margin-top:4px">${esc(c.found)}</div><div style="font-size:14px;line-height:1.55;color:${BODY};margin-top:6px"><b style="color:${INK}">So beheben:</b> ${esc(c.fix)}</div></td></tr>`;
-  const bar = (q) => { const w = q.total ? Math.round((q.passed / q.total) * 100) : 0; return `<tr><td style="${F}padding:9px 0;border-top:1px solid ${LINE};font-size:14px;color:${INK}">${esc(q.name)}</td><td style="padding:9px 0 9px 14px;border-top:1px solid ${LINE};width:90px"><table role="presentation" width="90" cellpadding="0" cellspacing="0"><tr>${w ? `<td width="${w}%" height="6" style="background:${INK};font-size:0;line-height:0">&nbsp;</td>` : ""}${w < 100 ? `<td height="6" style="background:#e6e7e8;font-size:0;line-height:0">&nbsp;</td>` : ""}</tr></table></td><td style="${F}padding:9px 0;border-top:1px solid ${LINE};width:72px;text-align:right;font-size:13px;color:${GREY};white-space:nowrap">${q.passed} von ${q.total}</td></tr>`; };
-  const h2 = (t) => `<div style="${F}font-size:17px;font-weight:600;letter-spacing:-0.2px;margin:30px 0 10px;color:${INK}">${t}</div>`;
-  return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head>
-<body style="margin:0;padding:0;background:#f4f4f2"><div style="display:none;max-height:0;overflow:hidden">Note ${esc(g.letter)}, ${g.findings.fail} Punkte zum Handeln. Die wichtigsten Schritte auf einen Blick.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f2"><tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff"><tr><td style="${F}padding:34px 36px 30px;color:${INK}">
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="padding:0 8px 0 0;vertical-align:middle"><img src="cid:nox-mark" width="20" height="20" alt="Nox" style="display:block;border:0"></td><td style="${F}vertical-align:middle;font-size:15px;line-height:1;font-weight:600;letter-spacing:-0.3px">Nox Security</td></tr></table>
-<h1 style="${F}margin:0 0 6px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.4px">Ihr Sicherheitsbericht für ${esc(domain)}</h1>
-<div style="${F}font-size:14px;color:${GREY}">Schnell-Check von aussen, ${day}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 22px"><tr><td style="${F}width:96px;font-size:76px;line-height:1;font-weight:500;letter-spacing:-3px;vertical-align:middle">${esc(g.letter)}</td><td style="${F}vertical-align:middle;font-size:14px;line-height:1.6;color:${BODY}"><b style="font-size:16px;color:${INK}">${esc(g.score)} von 1000 Punkten</b><br>${g.findings.fail} zum Handeln, ${g.findings.warn} zum Verbessern, ${g.findings.ok} in Ordnung</td></tr></table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="${F}border:1px solid ${LINE};padding:14px 16px;font-size:14px;line-height:1.5;color:${BODY}"><b style="color:${INK}">Der vollständige Bericht liegt als PDF bei.</b><br>${checks.length} Prüfungen mit Befund, Massnahme und dem Ort, an dem Sie ansetzen.</td></tr></table>
-${top.length ? h2(top.length === 1 ? "Das zählt zuerst" : `Diese ${top.length} Punkte zählen zuerst`) + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${top.map(row).join("")}</table>${rest > 0 ? `<div style="${F}font-size:14px;color:${GREY};border-top:1px solid ${LINE};padding-top:12px">${rest === 1 ? "Ein weiterer Punkt steht" : `${rest} weitere Punkte stehen`} im PDF.</div>` : ""}` : ""}
-${h2("Bestandene Prüfungen nach Bereich")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${g.parts.map(bar).join("")}</table>
-<div style="${F}border-top:1px solid ${LINE};margin-top:28px;padding-top:16px;font-size:12px;line-height:1.55;color:${GREY}">Geprüft wurde nur, was öffentlich sichtbar ist. Sie erhalten diese E-Mail, weil dieser Bericht auf noxsecure.com angefordert wurde.<br>Nox Security · Hölibachstrasse 122b · 8912 Obfelden · Schweiz · <a href="https://noxsecure.com/#datenschutz" style="color:${GREY}">Datenschutz</a></div>
-</td></tr></table></td></tr></table></body></html>`;
+const INK = "#0b0d0e", GREY = "#666c73", LINE = "#d9dadb";
+const F = "font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;";
+const SIGNATURE = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;max-width:520px;margin-top:26px">
+<tr><td colspan="2" style="${F}font-size:15px;line-height:1.5;color:${INK};padding:0 0 14px">Freundliche Grüsse</td></tr>
+<tr><td colspan="2" style="${F}font-size:15px;line-height:1.4;font-weight:600;letter-spacing:-0.2px;color:${INK}">Timo Hinners</td></tr>
+<tr><td colspan="2" style="${F}font-size:13px;line-height:1.4;color:${GREY};padding:2px 0 0">Gründer</td></tr>
+<tr><td colspan="2" style="font-size:0;line-height:0;height:18px">&nbsp;</td></tr>
+<tr><td colspan="2" style="border-top:1px solid ${LINE};font-size:0;line-height:0;height:16px">&nbsp;</td></tr>
+<tr><td style="${F}vertical-align:top;padding:0 16px 0 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="padding:0 8px 0 0;vertical-align:middle"><img src="https://noxsecure.com/img/mail/nox-mark-64.png" width="20" height="20" alt="" style="display:block;width:20px;height:20px;border:0"></td><td style="${F}vertical-align:middle;font-size:15px;line-height:1;font-weight:600;letter-spacing:-0.3px;color:${INK};white-space:nowrap">Nox Security</td></tr><tr><td colspan="2" style="${F}padding:5px 0 0;font-size:12px;line-height:1.3;color:${GREY};white-space:nowrap">Der Blick von aussen</td></tr></table></td>
+<td style="${F}vertical-align:top;text-align:right;font-size:13px;line-height:1.5;white-space:nowrap;padding-top:2px"><a href="https://noxsecure.com" style="color:${INK};text-decoration:none;font-weight:500">noxsecure.com</a></td></tr>
+<tr><td colspan="2" style="${F}padding:16px 0 0;font-size:11px;line-height:1.4;color:${GREY}">Nox Security · Hölibachstrasse 122b · 8912 Obfelden · Schweiz</td></tr>
+</table>`;
+/** {subject, html, text}; link = download page of this report */
+export function reportMail(domain, g, at, link) {
+  const day = new Date(at).toLocaleDateString("de-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" });
+  const p = (t) => `<p style="${F}margin:0 0 16px;font-size:15px;line-height:1.6;color:${INK}">${t}</p>`;
+  const a = `im Anhang finden Sie den Sicherheitsbericht für `, b = `, den Sie am ${day} auf noxsecure.com angefordert haben. Die Gesamtnote ist ${g.letter}, mit ${g.score} von 1000 Punkten.`;
+  const c = "Im PDF steht zu jedem Befund, was wir von aussen gesehen haben und wie Sie ihn beheben.";
+  const q = "Haben Sie Fragen zum Bericht? Antworten Sie einfach auf diese E-Mail, ich helfe Ihnen gerne weiter.";
+  const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head>
+<body style="margin:0;padding:0;background:#ffffff"><div style="max-width:600px;padding:20px 16px">${p("Guten Tag")}${p(a + esc(domain) + esc(b))}${p(c)}${p(`Falls Sie den Anhang nicht sehen: <a href="${esc(link)}" style="color:${INK};text-decoration:underline">Bericht als PDF herunterladen</a>. Der Link gilt 30 Tage.`)}${p(q)}${SIGNATURE}</div></body></html>`;
+  const text = `Guten Tag\n\n${a}${domain}${b}\n\n${c}\n\nFalls Sie den Anhang nicht sehen, können Sie den Bericht hier herunterladen (30 Tage gültig):\n${link}\n\n${q}\n\nFreundliche Grüsse\n\nTimo Hinners\nGründer\n\nNox Security · Der Blick von aussen\nnoxsecure.com\nHölibachstrasse 122b · 8912 Obfelden · Schweiz`;
+  return { subject: `Ihr Sicherheitsbericht für ${domain}`, html, text };
 }
