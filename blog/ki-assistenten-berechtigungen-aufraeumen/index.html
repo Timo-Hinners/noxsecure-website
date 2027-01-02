@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Assistenten: Erst Berechtigungen aufräumen | Nox Security</title>
+<meta name="description" content="KI-Assistenten wie Copilot sehen alles, worauf Mitarbeitende Zugriff haben. Warum KMU vor der Einführung Freigaben und Gruppen prüfen sollten.">
+<link rel="canonical" href="https://noxsecure.com/blog/ki-assistenten-berechtigungen-aufraeumen/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Nox Security">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KI-Assistenten: Erst Berechtigungen aufräumen | Nox Security">
+<meta property="og:description" content="KI-Assistenten wie Copilot sehen alles, worauf Mitarbeitende Zugriff haben. Warum KMU vor der Einführung Freigaben und Gruppen prüfen sollten.">
+<meta property="og:url" content="https://noxsecure.com/blog/ki-assistenten-berechtigungen-aufraeumen/">
+<meta property="og:image" content="https://noxsecure.com/img/blog/ki-assistenten-berechtigungen-aufraeumen.png">
+<meta property="og:image:alt" content="Aufgeräumtes Büro mit Regalen voller Archivboxen, Schreibtisch mit zugeklapptem Laptop und Kaffeetasse am Fenster">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KI-Assistenten: Erst Berechtigungen aufräumen | Nox Security">
+<meta name="twitter:description" content="KI-Assistenten wie Copilot sehen alles, worauf Mitarbeitende Zugriff haben. Warum KMU vor der Einführung Freigaben und Gruppen prüfen sollten.">
+<meta name="twitter:image" content="https://noxsecure.com/img/blog/ki-assistenten-berechtigungen-aufraeumen.png">
+<meta property="article:published_time" content="2027-01-02T06:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T17:04:21.823Z">
+<meta property="article:section" content="KI-Sicherheit">
+<meta property="article:tag" content="KI-Assistenten">
+<meta property="article:tag" content="Microsoft 365 Copilot">
+<meta property="article:tag" content="Berechtigungen">
+<meta property="article:tag" content="Oversharing">
+<meta property="article:tag" content="Datenzugriff">
+<link rel="alternate" type="application/rss+xml" title="Nox Blog" href="https://noxsecure.com/blog/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2097.7%20100%22%3E%3Cpath%20fill%3D%22%230b0d0e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.3%200.0L61.0%2016.0L21.2%2026.6L0.0%2075.0L15.9%2070.8L45.1%2099.9L97.6%2094.1L86.0%2082.4L96.6%2042.5ZM61.1%2015.9L73.6%2033.0L67.2%2056.9L85.9%2082.5L65.0%2084.8L47.5%2067.3L15.9%2070.7L24.5%2051.4L48.3%2045.0Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=cbb070c0ec">
+<link rel="stylesheet" href="/blog/blog.css?v=97868c3bc8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"KI-Assistenten: Erst Berechtigungen aufräumen","description":"KI-Assistenten wie Copilot sehen alles, worauf Mitarbeitende Zugriff haben. Warum KMU vor der Einführung Freigaben und Gruppen prüfen sollten.","image":["https://noxsecure.com/img/blog/ki-assistenten-berechtigungen-aufraeumen.png"],"datePublished":"2027-01-02T06:30:00.000Z","dateModified":"2027-01-02T06:30:00.000Z","author":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/"},"publisher":{"@type":"Organization","name":"Nox Security","url":"https://noxsecure.com/","logo":{"@type":"ImageObject","url":"https://noxsecure.com/img/mail/nox-mark-96.png","width":96,"height":96}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://noxsecure.com/blog/ki-assistenten-berechtigungen-aufraeumen/"},"inLanguage":"de-CH","keywords":"KI-Assistenten, Microsoft 365 Copilot, Berechtigungen, Oversharing, Datenzugriff","articleSection":"KI-Sicherheit","wordCount":888}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://noxsecure.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://noxsecure.com/blog/"},{"@type":"ListItem","position":3,"name":"KI-Assistenten: Erst Berechtigungen aufräumen","item":"https://noxsecure.com/blog/ki-assistenten-berechtigungen-aufraeumen/"}]}</script>
+</head>
+<body data-menu="ressourcen">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Nox – Startseite">
+      <svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>
+      nox
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button type="button" data-menu="plattform" aria-expanded="false">Plattform <i class="chev"></i></button>
+      <button type="button" data-menu="loesungen" aria-expanded="false">Lösungen <i class="chev"></i></button>
+      <a href="/#preise">Preise</a>
+      <button type="button" data-menu="ressourcen" aria-expanded="false" class="cur">Ressourcen <i class="chev"></i></button>
+      <button type="button" data-menu="tools" aria-expanded="false">Tools <i class="chev"></i></button>
+      <a href="/#kunden">Kunden</a>
+      <button type="button" data-menu="unternehmen" aria-expanded="false">Unternehmen <i class="chev"></i></button>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--p btn--s" href="/#demo">Demo buchen</a>
+      <a class="nav-k" href="/#kontakt">Kontakt</a>
+      <a class="btn btn--g btn--s" href="/#login">Login</a>
+    </div>
+    <button class="burger" type="button" id="burger" aria-label="Menü" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mega" id="mega" aria-hidden="true"><div class="wrap" id="megaIn"></div></div>
+<div class="mnav" id="mnav"></div>
+<div class="scrim" id="scrim"></div>
+<main class="blog">
+<article>
+<div class="wrap">
+<div class="crumb"><a href="/">Startseite</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>KI-Sicherheit</span></div>
+<header class="ahead"><div class="in"><div class="beyebrow">KI-Sicherheit</div><h1>KI-Assistenten: Erst Berechtigungen aufräumen</h1><p class="blead">KI-Assistenten wie Copilot sehen alles, worauf Mitarbeitende Zugriff haben. Warum KMU vor der Einführung Freigaben und Gruppen prüfen sollten.</p><div class="meta"><span class="cat">KI-Sicherheit</span><i>·</i><time datetime="2027-01-02T06:30:00.000Z">2. Jan. 2027</time><i>·</i><span>5 Min. Lesezeit</span><i>·</i><span>Von Nox Security</span></div></div></header>
+<figure class="bfig"><img src="/img/blog/ki-assistenten-berechtigungen-aufraeumen.png" alt="Aufgeräumtes Büro mit Regalen voller Archivboxen, Schreibtisch mit zugeklapptem Laptop und Kaffeetasse am Fenster" width="1600" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="abody">
+<div class="bprose">
+<p>KI-Assistenten wie Microsoft 365 Copilot können E-Mails zusammenfassen, Dokumente durchsuchen und Präsentationen entwerfen. Damit das funktioniert, greifen sie auf die Daten zu, die im Unternehmen gespeichert sind. Bevor Sie KI-Assistenten im Betrieb einführen, sollten Sie deshalb klären, wer heute eigentlich worauf Zugriff hat. Dieser Artikel zeigt, warum Berechtigungen das eigentliche Sicherheitsthema sind und wie Sie sie mit vertretbarem Aufwand aufräumen.</p>
+<h2 id="warum-berechtigungen-bei-ki-assistenten-so-wichtig-sind">Warum Berechtigungen bei KI-Assistenten so wichtig sind</h2>
+<p>Microsoft beschreibt es klar: Copilot und Agenten holen Daten über Microsoft Graph und respektieren dabei die bestehenden Berechtigungen, Freigabeeinstellungen und Richtlinien (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management" rel="noopener" target="_blank">Microsoft Learn</a>). Das klingt beruhigend, hat aber eine Kehrseite. Der Assistent sieht alles, was die jeweilige Person sehen darf, auch Dinge, von denen diese Person gar nicht weiss, dass sie Zugriff darauf hat.</p>
+<p>In vielen KMU sind Berechtigungen über Jahre gewachsen. Ein Ordner mit Lohndaten wurde einmal «für alle» freigegeben, ein Projektteam hat einen Link an die ganze Firma verschickt, eine ehemalige Mitarbeiterin ist noch Mitglied in einer Gruppe. Solange niemand gezielt sucht, fällt das nicht auf. Ein KI-Assistent, der auf die Frage «Was verdient unser Team?» passende Dokumente findet, macht dieses Zuviel an Freigaben plötzlich sichtbar.</p>
+<p>Microsoft weist darauf hin, dass die Standard-Freigabeeinstellung in SharePoint die offenste Option ist, und empfiehlt, Freigaben anzupassen und den Zugriff auf sensible Inhalte einzuschränken.</p>
+<h2 id="typische-schwachstellen-in-kmu">Typische Schwachstellen in KMU</h2>
+<p>Microsoft nennt mehrere Risikosignale für zu breite Freigaben. Übertragen auf ein typisches KMU sind das:</p>
+<ul><li><strong>«Jeder»-Links:</strong> Freigabelinks, die ohne Anmeldung funktionieren.</li><li><strong>Grosse Gruppen mit zu vielen Rechten</strong>, etwa «Alle Mitarbeitenden» mit Bearbeitungsrechten auf sensiblen Ordnern.</li><li><strong>Unterbrochene Vererbung:</strong> Einzelne Ordner oder Dateien haben eigene Berechtigungen, die niemand mehr überblickt.</li><li><strong>Sensible Inhalte ohne Schutz</strong>, also etwa Personal- oder Finanzdaten in einer allgemein zugänglichen Ablage.</li><li><strong>Öffentliche oder nicht klassifizierte Teams-Bereiche und Sites.</strong></li></ul>
+<p>Hinzu kommen Klassiker, die mit KI nur indirekt zu tun haben: Konten ehemaliger Mitarbeitender, die nicht deaktiviert wurden, oder externe Gäste, die längst nicht mehr gebraucht werden.</p>
+<h2 id="in-fuenf-schritten-zu-sauberen-berechtigungen">In fünf Schritten zu sauberen Berechtigungen</h2>
+<p>Sie müssen nicht jede Datei einzeln prüfen. Ein pragmatisches Vorgehen für KMU:</p>
+<ol><li><strong>Sensible Bereiche bestimmen.</strong> Wo liegen Personal-, Lohn-, Finanz-, Kunden- und Vertragsdaten? Erstellen Sie eine kurze Liste mit den Ablageorten.</li><li><strong>Diese Bereiche zuerst prüfen.</strong> Wer hat Zugriff? Gibt es Freigabelinks für «Jeder» oder für die ganze Organisation? Entfernen Sie, was nicht nötig ist.</li><li><strong>Gruppen aufräumen.</strong> Ehemalige Mitarbeitende und nicht mehr benötigte Gäste entfernen. Gruppen mit sehr vielen Mitgliedern kritisch anschauen.</li><li><strong>Standard-Freigabe anpassen.</strong> Stellen Sie die Voreinstellung für neue Links so ein, dass sie nur für bestimmte Personen gelten statt für alle.</li><li><strong>Verantwortliche festlegen.</strong> Jeder Teams-Bereich und jede Site braucht eine Person, die für die Berechtigungen zuständig ist und sie regelmässig bestätigt.</li></ol>
+<p>Für Microsoft 365 beschreibt Microsoft zusätzliche Werkzeuge, etwa Berichte zu Berechtigungen und Freigabelinks oder die Funktion «Restricted Content Discovery», mit der Inhalte bestimmter Sites nicht in Copilot und in der organisationsweiten Suche erscheinen, ohne dass sich die Berechtigungen ändern. Welche Funktionen Ihnen zur Verfügung stehen, hängt von der Lizenz ab. Klären Sie das mit Ihrem IT-Partner.</p>
+<h2 id="regeln-fuer-die-nutzung-festhalten">Regeln für die Nutzung festhalten</h2>
+<p>Saubere Berechtigungen sind die technische Seite. Die organisatorische Seite sind klare Regeln für Mitarbeitende. Halten Sie fest:</p>
+<ul><li>Welche KI-Assistenten sind im Betrieb erlaubt, und mit welchem Konto?</li><li>Welche Daten dürfen in öffentlich verfügbare KI-Tools eingegeben werden, welche nicht?</li><li>Wer prüft KI-Ergebnisse, bevor sie an Kunden gehen?</li><li>An wen melden Mitarbeitende, wenn der Assistent Inhalte anzeigt, die sie nicht sehen sollten?</li></ul>
+<p>Der letzte Punkt ist besonders wertvoll: Mitarbeitende, die auf ein Zuviel an Zugriff stossen, sind Ihr bester Frühwarnmechanismus. Machen Sie es ihnen leicht: eine feste Ansprechperson, eine kurze Meldung per E-Mail genügt, und niemand muss befürchten, Ärger zu bekommen, weil er etwas gesehen hat, das nicht für ihn bestimmt war. Wie Sie solche Regeln formulieren, haben wir im Beitrag zu KI-Tools im Betrieb beschrieben.</p>
+<h2 id="schrittweise-einfuehren">Schrittweise einführen</h2>
+<p>Führen Sie KI-Assistenten nicht für alle gleichzeitig ein. Bewährt hat sich:</p>
+<ul><li><strong>Pilotgruppe</strong> mit wenigen Personen aus verschiedenen Bereichen.</li><li><strong>Gezielte Testfragen</strong> stellen, etwa nach Lohn, Verträgen oder Bewerbungen, um zu sehen, was der Assistent findet.</li><li><strong>Funde beheben</strong>, bevor der Kreis erweitert wird.</li><li><strong>Nach einigen Wochen auswerten</strong>, was gut funktioniert und wo Regeln fehlen.</li></ul>
+<p>So lernen Sie Ihr eigenes Berechtigungsbild kennen, bevor es zum Problem wird.</p>
+<p>Planen Sie auch nach der Einführung feste Termine ein. Berechtigungen veralten laufend: Neue Projekte entstehen, Mitarbeitende wechseln die Abteilung, externe Partner kommen und gehen. Eine kurze Prüfung pro Quartal, bei der die Verantwortlichen ihre Bereiche bestätigen, hält das Bild aktuell. Verknüpfen Sie zudem den Austritt von Mitarbeitenden fest mit der Deaktivierung ihrer Konten und der Übergabe ihrer Dateien. Gerade dieser Schritt wird in kleinen Firmen im Alltag leicht vergessen, und ein verwaistes Konto mit weitreichenden Rechten ist für Angreifer wie für KI-Assistenten gleichermassen ein offenes Fenster.</p>
+<h2 id="der-blick-von-aussen-ergaenzt-den-blick-nach-innen">Der Blick von aussen ergänzt den Blick nach innen</h2>
+<p>Berechtigungen sind ein internes Thema. Ein KMU, das KI einführt, sollte aber auch die Aussenseite im Blick behalten: Wenn Angreifer ein Konto übernehmen, nutzen sie dieselben Zugriffe wie der KI-Assistent. Mehr-Faktor-Authentifizierung und ein sauber konfigurierter E-Mail-Schutz bleiben deshalb die Basis. Der kostenlose <a href="https://noxsecure.com/#check">Schnell-Check</a> von Nox zeigt, wie Ihre Domain von aussen dasteht. Was wir dabei prüfen, steht in der <a href="https://noxsecure.com/#methodik">Methodik</a>.</p>
+<h2 id="fazit">Fazit</h2>
+<p>KI-Assistenten schaffen keine neuen Zugriffsrechte, aber sie machen bestehende sichtbar und nutzbar. Wer vor der Einführung die sensiblen Bereiche prüft, zu breite Freigaben entfernt, Gruppen aufräumt und klare Nutzungsregeln aufstellt, kann die Vorteile der KI nutzen, ohne dass vertrauliche Daten an der falschen Stelle auftauchen. Das Aufräumen lohnt sich übrigens auch ganz ohne KI.</p>
+<ul class="tags" aria-label="Stichworte"><li>KI-Assistenten</li><li>Microsoft 365 Copilot</li><li>Berechtigungen</li><li>Oversharing</li><li>Datenzugriff</li></ul>
+</div>
+<aside class="toc" aria-label="Inhalt"><b>Inhalt</b><ol><li><a href="#warum-berechtigungen-bei-ki-assistenten-so-wichtig-sind">Warum Berechtigungen bei KI-Assistenten so wichtig sind</a></li><li><a href="#typische-schwachstellen-in-kmu">Typische Schwachstellen in KMU</a></li><li><a href="#in-fuenf-schritten-zu-sauberen-berechtigungen">In fünf Schritten zu sauberen Berechtigungen</a></li><li><a href="#regeln-fuer-die-nutzung-festhalten">Regeln für die Nutzung festhalten</a></li><li><a href="#schrittweise-einfuehren">Schrittweise einführen</a></li><li><a href="#der-blick-von-aussen-ergaenzt-den-blick-nach-innen">Der Blick von aussen ergänzt den Blick nach innen</a></li><li><a href="#fazit">Fazit</a></li></ol></aside>
+</div>
+<section class="bcta" aria-labelledby="cta-h"><div><h2 id="cta-h">Wie steht Ihre Domain von aussen da?</h2><p>Der Schnell-Check prüft Website, Verschlüsselung, E-Mail-Schutz und DNS. Kostenlos und ohne Installation. Der Bericht kommt als PDF per E-Mail.</p></div><a class="btn" href="/#check">Domain kostenlos prüfen</a></section>
+</div>
+</article>
+<section class="rel" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Weitere Artikel</h2><div class="grid"><a class="card" href="/blog/ceo-betrug-ki-stimmen-kmu/" data-cat="ki-sicherheit"><div class="bimg"><img src="/img/blog/ceo-betrug-ki-stimmen-kmu.png" alt="Hand mit Kugelschreiber über einem Zahlungsformular, daneben Bürotelefon, Taschenrechner und Laptop" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">KI-Sicherheit</span><i>·</i><time datetime="2026-12-27T06:30:00.000Z">27. Dez. 2026</time></div><h3>CEO-Betrug mit KI-Stimmen: So schützen sich KMU</h3><p>Betrüger imitieren mit KI die Stimme der Chefin und fordern dringende Zahlungen. Welche Abläufe KMU wirksam vor CEO-Betrug schützen.</p></div></a><a class="card" href="/blog/ki-tools-regeln-mitarbeitende/" data-cat="ki-sicherheit"><div class="bimg"><img src="/img/blog/ki-tools-regeln-mitarbeitende.jpg" alt="Hände auf einer Laptoptastatur auf einem Holztisch, daneben Kaffeetasse und ein leeres Blatt" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">KI-Sicherheit</span><i>·</i><time datetime="2026-12-22T06:30:00.000Z">22. Dez. 2026</time></div><h3>KI-Tools im Betrieb: Klare Regeln für Mitarbeitende</h3><p>Viele Mitarbeitende nutzen KI-Tools längst im Alltag. Welche Regeln KMU brauchen, damit keine vertraulichen Daten abfliessen, und wie Sie sie einführen.</p></div></a><a class="card" href="/blog/dmarc-einrichten-schritt-fuer-schritt/" data-cat="e-mail-schutz"><div class="bimg"><img src="/img/blog/dmarc-einrichten-schritt-fuer-schritt.jpg" alt="Aufgeräumter Holztisch von oben mit Laptop, Notizbuch und versiegelten Briefumschlägen" width="1600" height="900" loading="lazy" decoding="async" sizes="(max-width:620px) 100vw, 33vw"></div><div class="tx"><div class="meta"><span class="cat">E-Mail-Schutz</span><i>·</i><time datetime="2027-01-01T11:35:14.269Z">1. Jan. 2027</time></div><h3>DMARC einrichten: Schritt für Schritt zu p=reject</h3><p>DMARC sicher einführen: Wie KMU mit SPF und DKIM starten, Berichte auswerten und Schritt für Schritt zu p=reject wechseln, ohne echte Mails zu verlieren.</p></div></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="/" aria-label="Nox – Startseite"><svg viewBox="0 0 97.7 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.3 0.0L61.0 16.0L21.2 26.6L0.0 75.0L15.9 70.8L45.1 99.9L97.6 94.1L86.0 82.4L96.6 42.5ZM61.1 15.9L73.6 33.0L67.2 56.9L85.9 82.5L65.0 84.8L47.5 67.3L15.9 70.7L24.5 51.4L48.3 45.0Z"/></svg>nox</a>
+        <p>Nox Security. Sicherheits-Ratings und Angriffsflächen-Überwachung für Unternehmen in der Schweiz, Deutschland und Österreich.</p>
+      </div>
+    </div>
+    <div class="f-cols" id="fcols"></div>
+    <div class="f-bot"><span>© 2026 Nox Security · noxsecure.com</span><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/blog/rss.xml">RSS</a></nav></div>
+  </div>
+</footer>
+<script>(()=>{try{var n=navigator;if(!/^(www.)?noxsecure.com$/.test(location.hostname)||n.doNotTrack==="1"||n.globalPrivacyControl===true)return;var b=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(!(n.sendBeacon&&n.sendBeacon("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",new Blob([b],{type:"text/plain;charset=UTF-8"}))))fetch("https://lkbsfctauvbzpyspkcdw.supabase.co/functions/v1/nox-track",{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}}).catch(()=>{})}catch(e){}})()</script>
+<script>window.NOX_SHELL=true</script><script src="/app.js?v=abcab3db8d"></script>
+</body>
+</html>

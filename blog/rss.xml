@@ -6,7 +6,16 @@
 <atom:link href="https://noxsecure.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Cybersicherheit für KMU in der Schweiz, Deutschland und Österreich.</description>
 <language>de-CH</language>
-<lastBuildDate>Fri, 01 Jan 2027 11:35:14 GMT</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 06:30:00 GMT</lastBuildDate>
+<item>
+<title>KI-Assistenten: Erst Berechtigungen aufräumen</title>
+<link>https://noxsecure.com/blog/ki-assistenten-berechtigungen-aufraeumen/</link>
+<guid isPermaLink="true">https://noxsecure.com/blog/ki-assistenten-berechtigungen-aufraeumen/</guid>
+<pubDate>Sat, 02 Jan 2027 06:30:00 GMT</pubDate>
+<description>KI-Assistenten wie Copilot sehen alles, worauf Mitarbeitende Zugriff haben. Warum KMU vor der Einführung Freigaben und Gruppen prüfen sollten.</description>
+<category>KI-Sicherheit</category>
+<enclosure url="https://noxsecure.com/img/blog/ki-assistenten-berechtigungen-aufraeumen.png" type="image/png" length="0"/>
+</item>
 <item>
 <title>DMARC einrichten: Schritt für Schritt zu p=reject</title>
 <link>https://noxsecure.com/blog/dmarc-einrichten-schritt-fuer-schritt/</link>
